@@ -1,6 +1,6 @@
 =================================================================
   QUANTAGRI MONTHLY STATISTICAL REPORT
-  Generated: 2026-11-01 14:41 UTC
+  Generated: 2026-12-02 05:19 UTC
 =================================================================
 
 [1] MONTHLY NDVI SUMMARY (latest month per region)
@@ -23,7 +23,6 @@
   ⚠️  corn/illinois_us Sep 2026  z=-2.06  SIGNIFICANT BELOW NORMAL
   ⚠️  wheat/kansas_us May 2026  z=-1.66  MODERATE BELOW NORMAL
   ⚠️  corn/illinois_us May 2026  z=-1.60  MODERATE BELOW NORMAL
-  ⚠️  soy/mato_grosso_br Nov 2026  z=-1.50  MODERATE BELOW NORMAL
 
 [3] NDVI → YIELD R² BY MONTH (which month predicts yield best)
 
@@ -38,7 +37,7 @@
   cotton   south_texas_us          velocity=-0.01340 ↓  trend=no trend  τ=0.4
   cotton   xinjiang_tarim_cn       velocity=-0.02140 ↓  trend=insufficient data  τ=nan
   soy      illinois_us             velocity=-0.13565 ↓  trend=no trend  τ=-0.6
-  soy      mato_grosso_br          velocity=0.03260 ↑  trend=insufficient data  τ=nan
+  soy      mato_grosso_br          velocity=0.07373 ↑  trend=no trend  τ=0.548
   wheat    kansas_us               velocity=0.00086 →  trend=no trend  τ=0.0
   wheat    rostov_ru               velocity=-0.01466 ↓  trend=no trend  τ=-0.6
 

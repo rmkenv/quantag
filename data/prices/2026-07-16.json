@@ -1,0 +1,238 @@
+{
+  "fetchedAt": "2026-07-16T08:02:27.118402+00:00",
+  "date": "2026-07-16",
+  "etfs": {
+    "CORN": {
+      "ticker": "CORN",
+      "name": "Teucrium Corn Fund",
+      "price": 17.79,
+      "weekChg": 3.13,
+      "high52w": 19.12,
+      "low52w": 16.47,
+      "pctOf52wH": 93.0,
+      "lastDate": "2026-07-15",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.72
+    },
+    "SOYB": {
+      "ticker": "SOYB",
+      "name": "Teucrium Soybean Fund",
+      "price": 25.52,
+      "weekChg": 1.67,
+      "high52w": 25.52,
+      "low52w": 21.07,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-07-15",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.11
+    },
+    "WEAT": {
+      "ticker": "WEAT",
+      "name": "Teucrium Wheat Fund",
+      "price": 24.92,
+      "weekChg": 8.11,
+      "high52w": 25.49,
+      "low52w": 19.88,
+      "pctOf52wH": 97.8,
+      "lastDate": "2026-07-15",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.22
+    },
+    "CANE": {
+      "ticker": "CANE",
+      "name": "Teucrium Sugar Fund",
+      "price": 9.81,
+      "weekChg": -1.6,
+      "high52w": 11.25,
+      "low52w": 9.02,
+      "pctOf52wH": 87.2,
+      "lastDate": "2026-07-15",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": -0.3
+    },
+    "TAGS": {
+      "ticker": "TAGS",
+      "name": "Teucrium Agricultural Fund",
+      "price": 25.32,
+      "weekChg": 2.84,
+      "high52w": 26.04,
+      "low52w": 22.56,
+      "pctOf52wH": 97.2,
+      "lastDate": "2026-07-15",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.69
+    },
+    "DBA": {
+      "ticker": "DBA",
+      "name": "Invesco DB Agriculture Fund",
+      "price": 27.98,
+      "weekChg": 0.97,
+      "high52w": 28.73,
+      "low52w": 24.7764,
+      "pctOf52wH": 97.4,
+      "lastDate": "2026-07-15",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.27
+    }
+  },
+  "futures": {
+    "ZS=F": {
+      "ticker": "ZS=F",
+      "name": "Soybeans (CBOT)",
+      "price": 1203.75,
+      "weekChg": 0.61,
+      "high52w": 1215.25,
+      "low52w": 961.5,
+      "pctOf52wH": 99.1,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.12
+    },
+    "ZC=F": {
+      "ticker": "ZC=F",
+      "name": "Corn (CBOT)",
+      "price": 471.5,
+      "weekChg": 7.65,
+      "high52w": 477.0,
+      "low52w": 371.5,
+      "pctOf52wH": 98.8,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 5.36
+    },
+    "ZW=F": {
+      "ticker": "ZW=F",
+      "name": "Wheat (CBOT)",
+      "price": 688.0,
+      "weekChg": 8.86,
+      "high52w": 688.0,
+      "low52w": 495.0,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.55
+    },
+    "SB=F": {
+      "ticker": "SB=F",
+      "name": "Sugar #11 (ICE)",
+      "price": 14.74,
+      "weekChg": -0.94,
+      "high52w": 16.94,
+      "low52w": 13.31,
+      "pctOf52wH": 87.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": -0.74
+    },
+    "CT=F": {
+      "ticker": "CT=F",
+      "name": "Cotton #2 (ICE)",
+      "price": 80.74,
+      "weekChg": 1.03,
+      "high52w": 87.77,
+      "low52w": 61.06,
+      "pctOf52wH": 92.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.22
+    },
+    "ZL=F": {
+      "ticker": "ZL=F",
+      "name": "Soybean Oil (CBOT)",
+      "price": 70.92,
+      "weekChg": 0.08,
+      "high52w": 79.09,
+      "low52w": 47.9,
+      "pctOf52wH": 89.7,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": -2.74
+    },
+    "ZM=F": {
+      "ticker": "ZM=F",
+      "name": "Soybean Meal (CBOT)",
+      "price": 321.3,
+      "weekChg": -0.56,
+      "high52w": 342.7,
+      "low52w": 260.7,
+      "pctOf52wH": 93.8,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.75
+    },
+    "KE=F": {
+      "ticker": "KE=F",
+      "name": "KC HRW Wheat (CBOT)",
+      "price": 726.25,
+      "weekChg": 9.62,
+      "high52w": 726.25,
+      "low52w": 479.75,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.87
+    }
+  },
+  "commodityPrices": {
+    "Soybeans": {
+      "ticker": "ZS=F",
+      "name": "Soybeans (CBOT)",
+      "price": 1203.75,
+      "weekChg": 0.61,
+      "high52w": 1215.25,
+      "low52w": 961.5,
+      "pctOf52wH": 99.1,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.12
+    },
+    "Corn": {
+      "ticker": "ZC=F",
+      "name": "Corn (CBOT)",
+      "price": 471.5,
+      "weekChg": 7.65,
+      "high52w": 477.0,
+      "low52w": 371.5,
+      "pctOf52wH": 98.8,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 5.36
+    },
+    "Wheat": {
+      "ticker": "ZW=F",
+      "name": "Wheat (CBOT)",
+      "price": 688.0,
+      "weekChg": 8.86,
+      "high52w": 688.0,
+      "low52w": 495.0,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.55
+    },
+    "Sugar": {
+      "ticker": "SB=F",
+      "name": "Sugar #11 (ICE)",
+      "price": 14.74,
+      "weekChg": -0.94,
+      "high52w": 16.94,
+      "low52w": 13.31,
+      "pctOf52wH": 87.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": -0.74
+    },
+    "Cotton": {
+      "ticker": "CT=F",
+      "name": "Cotton #2 (ICE)",
+      "price": 80.74,
+      "weekChg": 1.03,
+      "high52w": 87.77,
+      "low52w": 61.06,
+      "pctOf52wH": 92.0,
+      "lastDate": "2026-07-16",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.22
+    }
+  }
+}

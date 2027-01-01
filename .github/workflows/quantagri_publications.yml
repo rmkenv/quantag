@@ -1,0 +1,52 @@
+name: QuantAgri Publications
+
+on:
+  schedule:
+    - cron: '0 22 * * 5'    # Friday: remote sensing digest
+    - cron: '0 23 * * 5'    # Friday: newsletter
+    - cron: '0 10 1 * *'    # 1st of the month: podcast script
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to write
+        type: choice
+        options: [digest, newsletter, podcast]
+
+permissions:
+  contents: write
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+      OLLAMA_MODEL: gpt-oss:20b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Remote sensing digest
+        if: github.event.schedule == '0 22 * * 5' || inputs.what == 'digest'
+        env:
+          GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
+        run: |
+          python scripts/fetch_rs_news.py
+          python scripts/rs_newsletter.py
+      - name: Newsletter
+        if: github.event.schedule == '0 23 * * 5' || inputs.what == 'newsletter'
+        run: python scripts/newsletter.py
+      - name: Podcast script
+        if: github.event.schedule == '0 10 1 * *' || inputs.what == 'podcast'
+        run: python scripts/podcast.py
+      - name: Commit
+        run: |
+          git config user.name "QuantAgri Bot"
+          git config user.email "actions@github.com"
+          git add data
+          git diff --staged --quiet || git commit -m "publish: $(date -u '+%Y-%m-%d') [skip ci]"
+          git pull --rebase origin main
+          git push

@@ -75,3 +75,11 @@ summary { cursor: pointer; margin-top: 14px; font-size: .9375rem; }
   .cal .read { padding: 4px 0 2px; }
   .cal .months span:nth-child(even) { display: none; }
 }
+
+/* Newsletters */
+.prose { overflow-wrap: anywhere; }
+.prose h3 { font-size: 1.1rem; margin: 24px 0 6px; }
+.prose h4 { font-size: 1rem; margin: 18px 0 4px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.prose li { max-width: 68ch; margin-bottom: 6px; }
+.prose table { display: block; overflow-x: auto; }

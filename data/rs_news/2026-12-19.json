@@ -1,0 +1,167 @@
+{
+  "fetchedAt": "2026-12-19T01:05:01.724404+00:00",
+  "date": "2026-12-19",
+  "articleCount": 20,
+  "articles": [
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4408: A YOLOv11&ndash;SAM2 Cascaded Intelligent Landslide Recognition Method Enhanced by BiFPN and SCDown",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4408",
+      "summary": "Landslides are frequent hazards in southwestern China and require efficient remote sensing identification. Existing methods struggle with multiscale features, small landslides and boundary delineation, and with the automation of foundation models such as SAM. We propose a cascaded landslide identification model integrating improved YOLOv11 and fine-tuned SAM2. A Bidirectional Feature Pyramid Netwo",
+      "published": "2026-12-18T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4407: BATENet: Background-Aligned Temporal Enhancement for Multi-Frame Infrared Small Target Detection",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4407",
+      "summary": "Infrared small targets often occupy only a few pixels. In multi-frame observations, background displacement can be superimposed on target motion, causing inter-frame differences to contain responses from geometric misalignment. We propose BATENet (Background-Aligned Temporal Enhancement Network), which uses a structure-weighted search to compensate for the dominant translation of neighboring frame",
+      "published": "2026-12-18T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4406: Integrated InSAR&ndash;GNSS Kinematics of Central and Western Croatia: Regional Interseismic Deformation and the 2020 Zagreb Earthquake",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4406",
+      "summary": "Central and western Croatia lie within the Adriatic&ndash;Dinarides&ndash;Pannonian transition, where interseismic motions are small and difficult to resolve. We combine Sentinel-1 differential InSAR, LiCSBAS small-baseline time-series analysis, and CEGRN GNSS velocities to investigate regional kinematics and the 22 March 2020 Zagreb earthquake. Coseismic interferograms reveal a compact, centimetr",
+      "published": "2026-12-18T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4405: GTPU-Net: A Geometry-Aware Tri-Branch Network with Peak-Aware Feature Updates for Under-Ice Forward-Looking Sonar Image Denoising",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4405",
+      "summary": "Forward-looking sonar provides an important means of underwater target detection and environmental perception when optical imaging is limited. In under-ice sensing, the ice&ndash;water interface and complex acoustic propagation conditions intensify speckle and structured interference, which can obscure task-relevant echoes and make target echo preservation and interference suppression difficult to",
+      "published": "2026-12-18T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4404: Broad Learning GNSS Water Vapor Tomography: Direct Mapping from Slant Wet Delay to 3D Wet Refractivity",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4404",
+      "summary": "GNSS water vapor tomography is an effective approach for retrieving the three-dimensional (3D) distribution of tropospheric water vapor, supporting the study of extreme weather events. Traditional methods rely on explicit prior constraints, which often involve empirical choices and may limit transferability across regions. Although machine learning provides strong modeling capabilities, existing a",
+      "published": "2026-12-18T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4403: Satellite-Observed Multi-Temporal Variability of Dissolved Inorganic Nitrogen in a Highly Turbid Continental Shelf Sea",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4403",
+      "summary": "Dissolved inorganic nitrogen (DIN) is central to coastal nutrient cycling and eutrophication, yet its non-optically active nature complicates satellite retrieval in turbid waters. We applied a combined near-infrared and shortwave infrared band atmospheric correction method and used a machine-learning algorithm integrating satellite observations with in situ DIN measurements to reconstruct surface ",
+      "published": "2026-12-18T00:00:00+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Beyond Meat founder Ethan Brown exits CEO role, company cuts 7% of workforce",
+      "url": "https://agfundernews.com/beyond-meat-founder-ethan-brown-exits-ceo-role-company-cuts-7-of-workforce",
+      "summary": "Beyond Meat's board of directors cited financial and operational performance that has \"not met expectations.\" The post Beyond Meat founder Ethan Brown exits CEO role, company cuts 7% of workforce appeared first on AgFunderNews .",
+      "published": "2026-12-18T16:17:23+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "The race to build better crops: 15 plant breeding startups to watch in 2027",
+      "url": "https://agfundernews.com/the-race-to-build-better-crops-15-plant-breeding-startups-to-watch-in-2027",
+      "summary": "From designer enzymes that could enable gene editing in planta to tech that can precisely move large chunks of DNA around the genome, a new generation of startups is expanding the crop breeder\u2019s toolbox. The post The race to build better crops: 15 plant breeding startups to watch in 2027 appeared first on AgFunderNews .",
+      "published": "2026-12-18T11:00:30+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "AgriFood Signals: Planet A closes $214m second fund, gas fermentation gets $80m boost",
+      "url": "https://agfundernews.com/agrifood-signals-planet-a-closes-214m-second-fund-gas-fermentation-gets-80m-boost",
+      "summary": "Plus: Dubai's new Gigafarm The post AgriFood Signals: Planet A closes $214m second fund, gas fermentation gets $80m boost appeared first on AgFunderNews .",
+      "published": "2026-12-17T20:15:04+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Vivici bets on India to scale precision-fermented dairy proteins",
+      "url": "https://agfundernews.com/vivici-bets-on-india-to-scale-precision-fermented-dairy-proteins",
+      "summary": "\u201cBrands can now confidently launch innovative new consumer products knowing their supply is locked in,\" says Vivici CCO Simon Penfold. The post Vivici bets on India to scale precision-fermented dairy proteins appeared first on AgFunderNews .",
+      "published": "2026-12-17T08:00:29+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "The Yield Lab Europe hits \u20ac50m first close for fund two: \u2018Having a piece of software is no longer a moat\u2019",
+      "url": "https://agfundernews.com/the-yield-lab-europe-hits-e50m-first-close-for-fund-two-having-a-piece-of-software-is-no-longer-a-moat",
+      "summary": "\"In the old days, building software was hard, you had something no one else had,\" says David Bowles. \"That can now be built in a weekend.\" The post The Yield Lab Europe hits \u20ac50m first close for fund two: \u2018Having a piece of software is no longer a moat\u2019 appeared first on AgFunderNews .",
+      "published": "2026-12-17T05:01:33+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "In T\u00fcrkiye, Cargill and Doktar put farmer livelihoods ahead of technology",
+      "url": "https://agfundernews.com/in-turkiye-cargill-and-doktar-put-farmer-livelihoods-ahead-of-technology",
+      "summary": "The 1000 Farmers Endless Prosperity program provides a model on how to implement agtech that actually helps farmers. The post In T\u00fcrkiye, Cargill and Doktar put farmer livelihoods ahead of technology appeared first on AgFunderNews .",
+      "published": "2026-12-16T21:01:16+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "The Cost of America\u2019s Mega-Dairies Falls on Farmers and Rivers",
+      "url": "https://www.circleofblue.org/2026/agriculture/the-cost-of-americas-mega-dairies-falls-on-farmers-and-rivers/",
+      "summary": "WAHPETON, N.D. \u2013 Well before Riverview LLP decided to spend nearly $300 million to add two milk production facilities close to the Red River that will feed 37,500 cows, thousands of tons of toxic byproducts of manure and fertilizer were already draining from crop and livestock farms into the river\u2019s dark waters. Forming the boundary [&#8230;] The post The Cost of America\u2019s Mega-Dairies Falls on Fa",
+      "published": "2026-12-17T11:53:00+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "Gas plants, battery storage and now a data centre: inside Napanee\u2019s unknown energy boom",
+      "url": "https://www.circleofblue.org/2026/world/gas-plants-battery-storage-and-now-a-data-centre-inside-napanees-unknown-energy-boom/",
+      "summary": "This story was originally published by The Narwhal. This story is part of a series called Shockwave: Rising energy demand and the future of the Great Lakes. The Great Lakes region is in the midst of a seismic energy shakeup, from skyrocketing data centre demand and a nuclear energy boom, to expanding renewables and electrification. In 2026, [&#8230;] The post Gas plants, battery storage and now a ",
+      "published": "2026-12-14T17:12:07+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "JT Crop Announces Acquisition of Ascenza from Rovensa Group",
+      "url": "https://www.croplife.com/crop-inputs/biologicals/jt-crop-announces-acquisition-of-ascenza-from-rovensa-group/",
+      "summary": "Rovensa's planned sale of Ascenza to JT Crop signals a major shift toward biological solutions. The post JT Crop Announces Acquisition of Ascenza from Rovensa Group appeared first on CropLife .",
+      "published": "2026-12-17T15:39:08+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Regulatory Clarity for Biostimulants: Creating a Clear Path to Market for Agricultural Innovation",
+      "url": "https://www.croplife.com/crop-inputs/biologicals/regulatory-clarity-for-biostimulants-creating-a-clear-path-to-market-for-agricultural-innovation/",
+      "summary": "Learn how bipartisan action could unlock agricultural innovation, reduce uncertainty, and empower retailers and growers with greater confidence in emerging biostimulant technologies. The post Regulatory Clarity for Biostimulants: Creating a Clear Path to Market for Agricultural Innovation appeared first on CropLife .",
+      "published": "2026-12-17T14:43:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Beyond Yield: Helena Experts Share Key Seed Strategies for 2027",
+      "url": "https://www.croplife.com/crop-inputs/seed-biotech/beyond-yield-helena-experts-share-key-seed-strategies-for-2027/",
+      "summary": "Helena experts highlight three critical factors growers should consider when making seed purchasing decisions for 2027. The post Beyond Yield: Helena Experts Share Key Seed Strategies for 2027 appeared first on CropLife .",
+      "published": "2026-12-17T11:26:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Securing Domestic Fertilizer Supplies: How Ag Retailers Are Investing in Supply Chain Stability",
+      "url": "https://www.croplife.com/croplife-top-100/securing-domestic-fertilizer-supplies-how-ag-retailers-are-investing-in-supply-chain-stability/",
+      "summary": "As global uncertainties grip the fertilizer market, a pair of CropLife 100 ag retailers are looking for ways to source crop nutrients closer to home. The post Securing Domestic Fertilizer Supplies: How Ag Retailers Are Investing in Supply Chain Stability appeared first on CropLife .",
+      "published": "2026-12-15T21:40:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Drift Management Demands a New Level of Retailer Expertise",
+      "url": "https://www.croplife.com/crop-inputs/adjuvants/drift-management-demands-a-new-level-of-retailer-expertise/",
+      "summary": "Evolving EPA requirements put ag retailers in a key position to guide growers on drift reduction technologies, product performance, and application practices. The post Drift Management Demands a New Level of Retailer Expertise appeared first on CropLife .",
+      "published": "2026-12-15T21:38:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "What\u2019s in Store for Ag Technology in 2027?",
+      "url": "https://www.croplife.com/smart-tech/whats-in-store-for-ag-technology-in-2027/",
+      "summary": "Looking ahead, planning for Smart Tech developments next year will be the key to success. The post What\u2019s in Store for Ag Technology in 2027? appeared first on CropLife .",
+      "published": "2026-12-15T20:43:00+00:00"
+    }
+  ]
+}

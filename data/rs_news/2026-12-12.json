@@ -1,0 +1,199 @@
+{
+  "fetchedAt": "2026-12-12T11:46:04.483995+00:00",
+  "date": "2026-12-12",
+  "articleCount": 24,
+  "articles": [
+    {
+      "category": "remote_sensing",
+      "source": "Google News: Remote Sensing",
+      "title": "Kazakhstan to launch three satellites to boost Earth observation - Kursiv Media",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNenFqeXh0U1JrMkdfTHhBWXNDdFBweUNmQXZkTzlaTDVnaVFORmJqOUJNU0p5b0EydWtnaWw4VldaT2R6QTVZWU44aWJwZ050STFDNzNTT05QVW9VS0NOeEFDLTlYcmJva01obXlXV1RiNXJNTUVCempPYXU5b0NRZmN3Y014LVJsV1dENFZwc2NmdW0wWlJPMnBiSlgtRGptTTBtV21ZSnE0RXVMWVVzVzdZRURabkVUd0tfY1JCbnJxUk1OellqdXE1cUQyQlZjZzNtbw?oc=5",
+      "summary": "Kazakhstan to launch three satellites to boost Earth observation &nbsp;&nbsp; Kursiv Media",
+      "published": "2026-12-08T07:09:37+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "Google News: Earth Observation New",
+      "title": "New Copernicus satellite to monitor sea-level rise launched - ESA",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPNXZlR2YwTWFsclR3dGNTWmtpX0FHb3l0UUpfMDl2d3M3UjJxV1NtZDgxRjZsek1MRUxNeXQ3SnpPMkk3cE5KVjlTLUg2TENHUVA5eFVlb3dnUm82emsxMFA0TW1CVDVxbjgzd1ZUWm5DZDRadkZQM1Q3VjFQWm0zUmJDNF9Wc2pxMDIxdEpOcFBWdEdhVG90QnJQNTN3SFFlOG1LQkd2ZEo3aXJ0b25rTXJjcGhTXzk4LXdockc5eFpGUkNYdTV6TF9VdGt1RFAxRnhRRFJoYkxnT0MtNXhad0poZThnMkE2MFhPUXItQzczMEFRZGVB?oc=5",
+      "summary": "New Copernicus satellite to monitor sea-level rise launched &nbsp;&nbsp; ESA",
+      "published": "2026-12-06T14:23:47+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "Google News: Earth Observation New",
+      "title": "Sentinel-6B launched to extend record of sea-level rise - ESA",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTEY3TUszRUQ2a3hWRGNaemE0S0oxNXlZdjdSNHZTZ3FLdHpHWUxYbVlLUVlYRXgwWHFJOEFHLURTSXh2LTJkZlE1WVNuaW9kTFBMVGM0SFQyRFE0OXFBazZZZzBjQWw1NmhIWmY5N0swWXFhNUpKTHBoMXVIMnlIaHUwa1NkamlaS3kwczJjQUlSVVp0MWFKNGNBWUJBdVkxSElJUlZ0WTZPRU55QXo0aHVDRWNPc0VlT25OVEhGXzIzRUVQdms5ZUJvUGdMMThvR3UzVERnc2JuUzBPOGNPSHY1VkNuMklfUjl1alVScWE2UQ?oc=5",
+      "summary": "Sentinel-6B launched to extend record of sea-level rise &nbsp;&nbsp; ESA",
+      "published": "2026-12-06T21:04:12+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4297: Range-Dependent Observation Degradation-Driven Uncertainty Modeling and Adaptive Reconstruction for GB-SAR-Based Bridge Dynamic Displacement Monitoring",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4297",
+      "summary": "To address the degradation of ground-based synthetic-aperture radar (GB-SAR) echo quality and the resulting increase in displacement uncertainty with increasing propagation range, this paper proposes a displacement accuracy enhancement method driven by a range-dependent observation degradation state. The method extracts complementary quality metrics from the amplitude, phase, and complex domains a",
+      "published": "2026-12-12T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4296: Structure-Preserving Adaptive Enhancement Framework for PS/DS-Fused Deformation Fields",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4296",
+      "summary": "To address local noise and insufficient spatial continuity in PS/DS-fused deformation fields, an Adaptive Enhancement Framework (AEF) is proposed to refine deformation rates while preserving local structures. For local noise suppression, K-nearest neighbors are used to construct local neighborhoods for the irregularly distributed points, and deformation similarity and coherence quality weights are",
+      "published": "2026-12-12T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4295: SEAMDet: Separate SAR Processing and Box Refinement for Optical&ndash;SAR Oriented Object Detection",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4295",
+      "summary": "Early-fusion detectors already use paired optical and synthetic aperture radar (SAR) images, making it difficult to isolate the benefit of a separate SAR stream. We propose SEAMDet, which extends a four-channel oriented detector with a separately parameterised SAR stream. Zero-initialised projections inject the stream&rsquo;s outputs at three backbone stages. A larger anchor scale and a second rot",
+      "published": "2026-12-12T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4294: Monitoring Delottococcus aberiae Outbreak Risk in Citrus Orchards Using Sentinel-2 and Machine Learning",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4294",
+      "summary": "In recent years, the invasive mealybug Delottococcus aberiae has become a major agricultural pest causing severe economic damage on the west coast of the Mediterranean basin. By inducing severe fruit deformation and developmental stunting, this species causes substantial commercial yield losses. Thus, timely information on Delottococcus aberiae populations is needed to support surveillance and agr",
+      "published": "2026-12-12T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4293: Long-Range Electro-Optical Detection of Dim and Small Maritime Surface Targets: Physical Constraints and Methodological Advances",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4293",
+      "summary": "Long-range electro-optical detection of dim and small maritime surface targets is constrained jointly by limited spatial sampling, dynamic sea backgrounds, and propagation through the marine atmosphere. This review examines visible, infrared, polarization, multispectral, and single-photon active sensing, emphasizing near-horizontal, low-grazing-angle observations from shore-based and low-height sh",
+      "published": "2026-12-12T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 18, Pages 4292: Medium-Frequency Radar Wind Retrieval Using a Peak-Information-Convergence Adaptive Window and Weighted Least Squares",
+      "url": "https://www.mdpi.com/2072-4292/18/24/4292",
+      "summary": "Medium-frequency (MF) radar uses full correlation analysis (FCA) to retrieve winds at minute-scale resolution. However, low-signal-to-noise-ratio (SNR) echoes can lead to unstable retrievals and limited valid-wind coverage. FCA relies on correlation-delay parameters whose estimates depend on the fitting range around correlation peaks. This study examines the limitations of fixed-lag-count and fixe",
+      "published": "2026-12-12T00:00:00+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Cultivated meat industry erupts over Rollins\u2019 \u2018repeal and roll back\u2019 remarks",
+      "url": "https://agfundernews.com/cultivated-meat-industry-erupts-over-rollins-repeal-and-roll-back-remarks",
+      "summary": "USDA secretary Brooke Rollins sent shockwaves through the beleaguered cultivated meat sector this week with a threat to \"repeal and roll back\" the regulatory framework governing the nascent sector on the grounds that it is \"not real food.\" The post Cultivated meat industry erupts over Rollins\u2019 \u2018repeal and roll back\u2019 remarks appeared first on AgFunderNews .",
+      "published": "2026-12-10T20:39:54+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "AgriFood Signals: Entobel, AgXeed, Azaneo raise funds, Syngenta workforce reductions, Netafim acquired",
+      "url": "https://agfundernews.com/agrifood-signals-entobel-agxeed-azaneo-raise-funds-syngenta-workforce-reductions-netafim-acquired",
+      "summary": "Plus: RIP silk protein The post AgriFood Signals: Entobel, AgXeed, Azaneo raise funds, Syngenta workforce reductions, Netafim acquired appeared first on AgFunderNews .",
+      "published": "2026-12-10T19:58:35+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "WWF, FAIRR, and others launch new tool to help investors \u2018comprehensively address seafood risks\u2019",
+      "url": "https://agfundernews.com/wwf-fairr-and-others-launch-new-tool-to-help-investors-comprehensively-address-seafood-risks",
+      "summary": "Planet Tracker, UNEP FI and the World Benchmarking Alliance are also leading the initiative to help more financial institutions manage risk. The post WWF, FAIRR, and others launch new tool to help investors &#8216;comprehensively address seafood risks&#8217; appeared first on AgFunderNews .",
+      "published": "2026-12-10T19:01:29+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Regulatory hurdles \u2018the number one killer\u2019 for Europe\u2019s deeptech food and ag startups",
+      "url": "https://agfundernews.com/regulatory-hurdles-the-number-one-killer-for-europes-deeptech-food-and-ag-startups",
+      "summary": "The EU must evolve its patchwork regulatory climate or risk losing promising agrifoodtech startups to other geographies. The post Regulatory hurdles &#8216;the number one killer&#8217; for Europe&#8217;s deeptech food and ag startups appeared first on AgFunderNews .",
+      "published": "2026-12-10T17:29:50+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Nosh bags funds to scale biomass fermentation platform: \u2018We\u2019re scaling a proven business model, not just a technology\u2019",
+      "url": "https://agfundernews.com/nosh-bags-funds-to-scale-biomass-fermentation-platform-were-scaling-a-proven-business-model-not-just-a-technology",
+      "summary": "The capex needed to repurpose a decommissioned brewery is a third of what would be required for a greenfield fermentation facility, claims Nosh. The post Nosh bags funds to scale biomass fermentation platform: \u2018We\u2019re scaling a proven business model, not just a technology\u2019 appeared first on AgFunderNews .",
+      "published": "2026-12-10T08:00:14+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Small enzymes, big ambitions: Mandrake Bio targets a breakthrough in crop gene editing",
+      "url": "https://agfundernews.com/small-enzymes-big-ambitions-mandrake-bio-targets-a-breakthrough-in-crop-gene-editing",
+      "summary": "AI-designed enzymes could enable seed companies to dispense with tissue culture and do gene editing \u201cin planta,\" claims Mandrake Bio. The post Small enzymes, big ambitions: Mandrake Bio targets a breakthrough in crop gene editing appeared first on AgFunderNews .",
+      "published": "2026-12-10T06:00:56+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "The Year in Water, 2026 \u2013 The Quiet Part Comes Crashing Out Loud",
+      "url": "https://www.circleofblue.org/2026/water-climate/the-year-in-water-2026-the-quiet-part-comes-crashing-out-loud/",
+      "summary": "The kingdoms and emirates along the Persian Gulf grew wealthy and influential on a stroke of geological good fortune. Hydrocarbon riches, a gift from geological eras past, positioned these ruling families at the center of contemporary international finance and geopolitics. A single central factor supported their kingly realms. Encircled by ceaseless deserts, vast oil and [&#8230;] The post The Yea",
+      "published": "2026-12-08T13:01:00+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "This University of Michigan professor wants society to rethink how we pee",
+      "url": "https://www.circleofblue.org/2026/great-lakes/this-university-of-michigan-professor-wants-society-to-rethink-how-we-pee/",
+      "summary": "This story was originally published by Bridge Michigan, a nonprofit and nonpartisan news organization. To get regular coverage from Bridge Michigan, sign up for a free Bridge Michigan newsletter here. Most people see a trip to the loo as a relief. University of Michigan Professor Nancy Love sees it as a waste.&#160; Trapped inside every [&#8230;] The post This University of Michigan professor want",
+      "published": "2026-12-04T15:11:00+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "Inside Michigan whitefish rescue: late nights, high hopes and extracted sperm",
+      "url": "https://www.circleofblue.org/2026/great-lakes/inside-michigan-whitefish-rescue-late-nights-high-hopes-and-extracted-sperm/",
+      "summary": "This story was originally published by Bridge Michigan, a nonprofit and nonpartisan news organization. To get regular coverage from Bridge Michigan, sign up for a free Bridge Michigan newsletter here. MUSKEGON \u2014&#160;Anticipation is high for Michigan\u2019s moonshot effort to save whitefish from the lower Great Lakes before they\u2019re gone for good. But plans are coming [&#8230;] The post Inside Michigan ",
+      "published": "2026-12-04T13:50:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "NASDA Commends Farm Bill Release, Urges Congress to Finish the Job",
+      "url": "https://www.croplife.com/management/legislation/nasda-commends-farm-bill-release-urges-congress-to-finish-the-job/",
+      "summary": "NASDA urges bipartisan congressional action to deliver long-awaited farm bill, providing stability and certainty for American agriculture. The post NASDA Commends Farm Bill Release, Urges Congress to Finish the Job appeared first on CropLife .",
+      "published": "2026-12-10T19:00:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "NAWG Urges Congressional Leaders to Include Farm Bill in Must-Pass Year-End Legislation",
+      "url": "https://www.croplife.com/management/legislation/nawg-urges-congressional-leaders-to-include-farm-bill-in-must-pass-year-end-legislation/",
+      "summary": "NAWG urges Congress to pass a five-year farm bill before year-end, addressing grower losses, expanding market development, and strengthening wheat research. The post NAWG Urges Congressional Leaders to Include Farm Bill in Must-Pass Year-End Legislation appeared first on CropLife .",
+      "published": "2026-12-10T18:33:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Bayer and Pairwise Advance More Than 30 Genome-Edited Crop Traits Toward Commercialization Through Multiyear Collaboration",
+      "url": "https://www.croplife.com/crop-inputs/seed-biotech/bayer-and-pairwise-advance-more-than-30-genome-edited-crop-traits-toward-commercialization-through-multiyear-collaboration/",
+      "summary": "Pairwise's CRISPR technology complements Bayer's genome-editing capabilities, elite row crop genetics, and seed innovation engine. The post Bayer and Pairwise Advance More Than 30 Genome-Edited Crop Traits Toward Commercialization Through Multiyear Collaboration appeared first on CropLife .",
+      "published": "2026-12-10T16:56:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Burro Raises $30 Million Series C to Expand Physical AI Across Agriculture and Industrial Markets",
+      "url": "https://www.croplife.com/smart-tech/burro-raises-30-million-series-c-to-expand-physical-ai-across-agriculture-and-industrial-markets/",
+      "summary": "Round co-led by Capri Ventures and Catalyst Investors will fund international expansion and Burro\u2019s foundation model for outdoor autonomy. The post Burro Raises $30 Million Series C to Expand Physical AI Across Agriculture and Industrial Markets appeared first on CropLife .",
+      "published": "2026-12-10T15:30:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Ohio AgriBusiness Association to Honor Three Leaders for Outstanding Service",
+      "url": "https://www.croplife.com/management/employees/ohio-agribusiness-association-to-honor-three-leaders-for-outstanding-service/",
+      "summary": "Ohio agribusiness leaders David Case, Jim Pullins and Mike Erwin celebrated for decades of service and industry contributions. The post Ohio AgriBusiness Association to Honor Three Leaders for Outstanding Service appeared first on CropLife .",
+      "published": "2026-12-10T15:25:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Beyond Capacity: What Today\u2019s Self-Propelled Sprayers Mean for Custom Applicators",
+      "url": "https://www.croplife.com/iron/sprayers/beyond-capacity-what-todays-self-propelled-sprayers-mean-for-custom-applicators/",
+      "summary": "Precision technology, bigger tanks, and smarter automation are reshaping self-propelled sprayers for custom applicators nationwide. The post Beyond Capacity: What Today\u2019s Self-Propelled Sprayers Mean for Custom Applicators appeared first on CropLife .",
+      "published": "2026-12-09T14:00:00+00:00"
+    }
+  ]
+}

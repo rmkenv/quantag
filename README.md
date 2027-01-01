@@ -1,21 +1,27 @@
 # QuantAg
 
-Daily Sentinel-2 crop monitoring for ten regions, with a strict test of whether
-it predicts yield. Dashboard: https://quantag-sable.vercel.app
+Daily Sentinel-2 crop monitoring for 27 regions, with a strict test of whether
+it predicts yield, plus market prices and weekly newsletters. Dashboard: https://quantag-sable.vercel.app
 
 Read [METHODS.md](METHODS.md) before using any number here.
+
+This is the main QuantAgri repository. It took over from `rmkenv/quantagri2` on 1 January 2027.
+Every NDVI file in that repository was simulated, so none of its NDVI, signals, crop newsletters
+or podcast scripts were brought here. Its prices and remote sensing news are real and were.
 
 ## First run
 
 Everything was re-based on method version 3, so past seasons must be measured once.
 
 1. **Actions > QuantAgri Historical Seasons > Run workflow.** Measures 2016-2025 for
-   all regions in parallel. Re-run it if a region fails: finished seasons are skipped.
+   all 27 in parallel. Re-run it if a region fails: finished seasons are skipped.
 2. Add a free [NASS key](https://quickstats.nass.usda.gov/api) as the repository secret
    `NASS_API_KEY`, then run **QuantAgri Monthly Analysis**. This fills yields and USDA
-   forecasts for Iowa, Illinois and Kansas.
+   forecasts for the nine US states covered (corn, soy and winter wheat).
 3. For other regions, enter yields in `official_yields.csv` with their `source`.
    `year` is the year the season **starts**, so Mato Grosso 2016/17 is 2016.
+
+4. Add the secrets `OLLAMA_API_KEY` and `GNEWS_API_KEY` for the newsletters.
 
 Until then the dashboard shows older data, marked as not comparable, and withholds signals.
 
@@ -23,9 +29,10 @@ Until then the dashboard shows older data, marked as not comparable, and withhol
 
 | Workflow | When | What |
 |---|---|---|
-| Daily Monitor | 06:00 UTC | Measures regions in season, scores signals, opens an issue for a new signal or unusual velocity |
+| Daily Monitor | 06:00 UTC | Measures regions in season, scores signals, fetches prices, opens an issue for a new signal or unusual velocity |
 | Historical Seasons | By hand | Measures past seasons |
 | Monthly Analysis | 1st, 08:00 UTC | Updates yields, tests anomalies and correlations |
+| Publications | Friday 22:00 and 23:00 UTC, 1st 10:00 | Remote sensing digest, crop newsletter, podcast script. The crop newsletter stops if nothing was measured |
 
 Actions needs **Settings > Actions > General > Workflow permissions > Read and write**.
 
@@ -43,6 +50,12 @@ Actions needs **Settings > Actions > General > Workflow permissions > Read and w
 | `quantagri_yields_updater.py` | USDA yields and forecasts |
 | `quantagri_merge_live.py` | Combines the daily jobs |
 
+`scripts/` holds prices, the signal file, newsletters and the podcast script. A language model
+writes the prose only. It never sets a direction or a confidence.
+
+`climatewire/` is the separate drought, fire, heat and water code that lived in `quantagri2`.
+It is unchanged and no workflow runs it.
+
 `web/` is the Next.js dashboard. `tests/` runs offline with `pytest tests`.
 
 ## Data
@@ -56,6 +69,7 @@ Actions needs **Settings > Actions > General > Workflow permissions > Read and w
 | `quantagri_live/quantagri_live_results.csv` | One row per region and day |
 | `quantagri_live/quantagri_signal_scorecard.csv` | Signal, or why it is withheld |
 | `quantagri_analysis/` | Monthly report and tables |
+| `data/` | Prices, news, newsletters and the signal file they read |
 | `official_yields.csv`, `usda_forecasts.csv` | Yields and the USDA benchmark |
 
 Rows without `method_version` 3 come from the first method and are kept only for display.
@@ -65,3 +79,8 @@ Rows without `method_version` 3 come from the first method and are kept only for
 Import the repository in Vercel. The root `vercel.json` points it at `web/`. Locally:
 `npm install && npm run dev`. `npm run snapshot --workspace web` refreshes the stored
 copy used when GitHub cannot be reached. Set `QUANTAG_DATA_BASE` to read from elsewhere.
+
+## License
+
+`LICENSE.txt` covers this repository. `scripts/` and `climatewire/` came from `quantagri2` under
+the MIT license in `LICENSE-quantagri2.txt`.

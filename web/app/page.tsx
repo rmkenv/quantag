@@ -9,6 +9,8 @@ export const revalidate = 3600;
 export default async function Home() {
   const { regions, asOf } = await getData();
   const active = regions.filter((r) => inSeason(r, new Date(asOf)));
+  const seen = regions.filter((r) => r.seasons.length);
+  const unseen = regions.filter((r) => !r.seasons.length);
   const published = regions.filter((r) => r.signal.published);
   const offset = regions.some((r) => r.seasons.at(-1)?.composites.at(-1)?.group === "shifted");
   const names = active.map((r) => `${r.place} ${r.crop.toLowerCase()}`);
@@ -35,7 +37,12 @@ export default async function Home() {
       <section className="panel">
         <h2>The last 12 months, as the satellite saw them</h2>
         <p className="soft">Each block is a 16-day composite. Darker means denser green vegetation.</p>
-        <div style={{ marginTop: 20 }}><SeasonCalendar regions={regions} end={asOf} /></div>
+        <div style={{ marginTop: 20 }}><SeasonCalendar regions={seen} end={asOf} /></div>
+        {unseen.length > 0 && (
+          <p className="soft" style={{ marginTop: 20 }}>
+            Not measured yet: {unseen.map((r, i) => <span key={r.id}>{i > 0 && ", "}<Link href={`/region/${r.id}`}>{r.place} {r.crop.toLowerCase()}</Link></span>)}.
+          </p>
+        )}
       </section>
 
       {published.length > 0 && (

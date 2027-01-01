@@ -6,7 +6,7 @@ import { getData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: { default: "QuantAg crop monitor", template: "%s, QuantAg" },
-  description: "Sentinel-2 vegetation for ten crop regions, with the checks that decide whether it can be traded on.",
+  description: "Sentinel-2 vegetation for 27 crop regions, with the checks that decide whether it can be traded on.",
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {

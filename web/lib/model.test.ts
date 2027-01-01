@@ -44,14 +44,14 @@ test("only like-for-like seasons are compared, and never the season itself", () 
 });
 
 test("old scorecard rows are withheld; the full series wins over the rebuild", () => {
-  const regions = buildRegions({
+  const soy = buildRegions({
     live: [live("2026-11-05", "2026-11-04", "0.5")], history: [],
     scorecard: [{ commodity: "soy", region_id: "mato_grosso_br", conviction: "NEUTRAL", conviction_score: "0", ml_beat_prob: "0.5" }],
     composites: [{ commodity: "soy", region_id: "mato_grosso_br", season_year: "2026", composite_date: "2026-10-03", ndvi: "0.6", lswi: "", ndvi_velocity: "0.002", ndvi_se: "0.01", provisional: "False", method_version: "3" }],
-  });
-  assert.equal(regions[0].signal.published, false);
-  assert.deepEqual(regions[0].seasons[0].composites.map((c) => c.ndvi), [0.6]);
-  assert.equal(regions[0].seasons[0].composites[0].velocity, 0.002);
+  }).find((r) => r.id === "soy/mato_grosso_br")!;
+  assert.equal(soy.signal.published, false);
+  assert.deepEqual(soy.seasons[0].composites.map((c) => c.ndvi), [0.6]);
+  assert.equal(soy.seasons[0].composites[0].velocity, 0.002);
 });
 
 test("a provisional window is shown but never compared", () => {

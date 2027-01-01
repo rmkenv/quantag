@@ -1,0 +1,214 @@
+{
+  "fetchedAt": "2026-08-28T18:02:36.105598+00:00",
+  "date": "2026-08-28",
+  "etfs": {
+    "CORN": {
+      "ticker": "CORN",
+      "name": "Teucrium Corn Fund",
+      "price": 19.9,
+      "weekChg": 3.54,
+      "high52w": 20.03,
+      "low52w": 16.47,
+      "pctOf52wH": 99.4,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.51
+    },
+    "SOYB": {
+      "ticker": "SOYB",
+      "name": "Teucrium Soybean Fund",
+      "price": 27.1601,
+      "weekChg": 4.7,
+      "high52w": 27.1601,
+      "low52w": 21.46,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.5
+    },
+    "WEAT": {
+      "ticker": "WEAT",
+      "name": "Teucrium Wheat Fund",
+      "price": 27.8701,
+      "weekChg": 9.38,
+      "high52w": 27.8701,
+      "low52w": 19.88,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 2.39
+    },
+    "CANE": {
+      "ticker": "CANE",
+      "name": "Teucrium Sugar Fund",
+      "price": 11.205,
+      "weekChg": -0.4,
+      "high52w": 11.47,
+      "low52w": 9.02,
+      "pctOf52wH": 97.7,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": -2.31
+    },
+    "TAGS": {
+      "ticker": "TAGS",
+      "name": "Teucrium Agricultural Fund",
+      "price": 28.06,
+      "weekChg": 3.96,
+      "high52w": 28.06,
+      "low52w": 22.56,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.21
+    },
+    "DBA": {
+      "ticker": "DBA",
+      "name": "Invesco DB Agriculture Fund",
+      "price": 29.14,
+      "weekChg": 2.97,
+      "high52w": 29.14,
+      "low52w": 24.7861,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 1.11
+    }
+  },
+  "futures": {
+    "ZS=F": {
+      "ticker": "ZS=F",
+      "name": "Soybeans (CBOT)",
+      "price": 1284.75,
+      "weekChg": 5.65,
+      "high52w": 1284.75,
+      "low52w": 1001.75,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 2.25
+    },
+    "ZC=F": {
+      "ticker": "ZC=F",
+      "name": "Corn (CBOT)",
+      "price": 535.25,
+      "weekChg": 8.9,
+      "high52w": 535.25,
+      "low52w": 385.5,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.9
+    },
+    "ZW=F": {
+      "ticker": "ZW=F",
+      "name": "Wheat (CBOT)",
+      "price": 779.25,
+      "weekChg": 14.3,
+      "high52w": 779.25,
+      "low52w": 495.0,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.91
+    },
+    "CT=F": {
+      "ticker": "CT=F",
+      "name": "Cotton #2 (ICE)",
+      "price": 91.54,
+      "weekChg": 4.64,
+      "high52w": 91.54,
+      "low52w": 61.06,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.53
+    },
+    "ZL=F": {
+      "ticker": "ZL=F",
+      "name": "Soybean Oil (CBOT)",
+      "price": 70.86,
+      "weekChg": 5.56,
+      "high52w": 79.09,
+      "low52w": 47.9,
+      "pctOf52wH": 89.6,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.21
+    },
+    "ZM=F": {
+      "ticker": "ZM=F",
+      "name": "Soybean Meal (CBOT)",
+      "price": 348.2,
+      "weekChg": 8.71,
+      "high52w": 348.2,
+      "low52w": 264.7,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 5.45
+    },
+    "KE=F": {
+      "ticker": "KE=F",
+      "name": "KC HRW Wheat (CBOT)",
+      "price": 842.0,
+      "weekChg": 12.19,
+      "high52w": 842.0,
+      "low52w": 479.75,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.79
+    }
+  },
+  "commodityPrices": {
+    "Soybeans": {
+      "ticker": "ZS=F",
+      "name": "Soybeans (CBOT)",
+      "price": 1284.75,
+      "weekChg": 5.65,
+      "high52w": 1284.75,
+      "low52w": 1001.75,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 2.25
+    },
+    "Corn": {
+      "ticker": "ZC=F",
+      "name": "Corn (CBOT)",
+      "price": 535.25,
+      "weekChg": 8.9,
+      "high52w": 535.25,
+      "low52w": 385.5,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.9
+    },
+    "Wheat": {
+      "ticker": "ZW=F",
+      "name": "Wheat (CBOT)",
+      "price": 779.25,
+      "weekChg": 14.3,
+      "high52w": 779.25,
+      "low52w": 495.0,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 4.91
+    },
+    "Cotton": {
+      "ticker": "CT=F",
+      "name": "Cotton #2 (ICE)",
+      "price": 91.54,
+      "weekChg": 4.64,
+      "high52w": 91.54,
+      "low52w": 61.06,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-08-28",
+      "contractNote": "Continuous front-month (=F); 52w range spans rolled contracts",
+      "dayChg": 0.53
+    }
+  }
+}

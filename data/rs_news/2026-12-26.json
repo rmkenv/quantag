@@ -1,0 +1,191 @@
+{
+  "fetchedAt": "2026-12-26T02:06:45.214313+00:00",
+  "date": "2026-12-26",
+  "articleCount": 23,
+  "articles": [
+    {
+      "category": "wildfire",
+      "source": "Google News: Wildfire Satellite",
+      "title": "Review Maps Satellite Fire Hotspot Research Across Brazil and Worldwide - Bioengineer.org",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcVhoWmtfeHo4TXhCaVdZWkI1NndBdkJhWjB6c0k2X3QweERueWlkdDNLamNFaVBaejBEWG9KVjZKS2tKX0dfN1NiZDNUb0lVaHkzeWZ6aEE2ZDVTbnBVRV9ZNXV1UG5pOE1pY1dBX2k4My1LX04xajZSaGt4M21GeUpLOXM2T3ItRVBzczctaURRMld5VmFDLUFubkc?oc=5",
+      "summary": "Review Maps Satellite Fire Hotspot Research Across Brazil and Worldwide &nbsp;&nbsp; Bioengineer.org",
+      "published": "2026-12-22T14:07:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "Google News: Earth Observation New",
+      "title": "Sentinel-1 - NASA Earthdata (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWUpZSWV3eS1LZlE4clRaREVlNkdTSV9xMTA5Q0h6ZTgxTEFUdURDMUFqX3F2T01oT2E4M2ZoSDBSYUtpSU1mcVhYRVdnTWlZZ3N3UExFLTBWZy1Bd1RIT2ctU2ZRWGtpb0xiVF9hOGFudlVzV1BfZ3BqMzY2Qlh1RUt0T3o?oc=5",
+      "summary": "Sentinel-1 &nbsp;&nbsp; NASA Earthdata (.gov)",
+      "published": "2026-12-23T08:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "Google News: Earth Observation New",
+      "title": "Ramping up to launch sea-level charting satellite - ESA",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQRWs1bm1kRFFkSzdzM0J6WU1ScVlfU1hBWllaNHByRW9wNmo2cHM4UzlPTkF0bzllbGprUjZNSVFwTWVtNzRHR0VXWDNhSFMzUHg0YXB3bDVpQ3I5MVQ3LUh6b2w0Z2tjR21mZmFsaXlvNjBQNFdudTJFM1otQ0ZmVWRJYncyRW1FdE1nekdzNEpwYWhsR0U4RUdwMHAyblBPOHl4RlF1eWpDYUZ1T0FESENnVkRwSm1sYnFUQVE0bkppdTRUSUEwMXV4QkpzNnowdURuQy1SdE9aZXFQb20yN1YteVJjMTZsb1E?oc=5",
+      "summary": "Ramping up to launch sea-level charting satellite &nbsp;&nbsp; ESA",
+      "published": "2026-12-19T14:44:10+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 19, Pages 79: Low-Rank Spectral Representation of Global Land Surface Reflectivity: Reconstruction and Cross-Sensor Application to GOME-2 and TROPOMI",
+      "url": "https://www.mdpi.com/2072-4292/19/1/79",
+      "summary": "Satellite-derived land Lambertian-equivalent reflectivity (LER) products provide limited spectral coverage for atmospheric remote sensing applications. Building upon an established nonnegative matrix factorization (NMF)-based reconstruction approach, this study investigates the low-rank spectral structure, reconstruction capability, and cross-sensor transferability of global land LER. A common spe",
+      "published": "2026-12-25T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 19, Pages 78: Predictions of Land Surface Temperature Components for Soil and Vegetation Using the MODIS Dataset and an Ensemble Kalman Filter-Based Assimilation Approach in a Heterogeneous Mediterranean Ecosystem",
+      "url": "https://www.mdpi.com/2072-4292/19/1/78",
+      "summary": "Heterogeneous Mediterranean ecosystems are landscapes containing scattered trees dispersed throughout a grassy matrix. To model the dynamics of their vegetation, long time series of land surface temperature (LST) images with high spatial and temporal resolution are needed. To enable operational data assimilation in heterogeneous ecosystems, there is a need for time series of LST images with high s",
+      "published": "2026-12-25T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 19, Pages 77: SegOmniMamba: Geometry-Aware Directional State Space Modeling for Fine-Grained Remote Sensing Segmentation",
+      "url": "https://www.mdpi.com/2072-4292/19/1/77",
+      "summary": "Fine-grained remote sensing segmentation is essential for land-use and land-cover (LULC) mapping, supporting agricultural monitoring and urban analysis, but narrow boundaries and elongated structures whose continuity runs counter to the scan order remain difficult: axis-aligned traversal fragments the latter, and spatially uniform decoder fusion smooths the former. We propose SegOmniMamba, a geome",
+      "published": "2026-12-25T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 19, Pages 76: Multiscale Attribution Reveals Spatiotemporal Evolution of Satellite Information Dependence Across Stages of Tropical Cyclone Rapid Intensification",
+      "url": "https://www.mdpi.com/2072-4292/19/1/76",
+      "summary": "Rapid intensification (RI) of tropical cyclones involves rapid intensity change and structural evolution, creating a need for satellite-based methods that can continuously estimate intensity while revealing how predictive information changes throughout the RI process. This study develops a physics-informed spatiotemporal network (PI-STNet) for initial-intensity-anchored continuous intensity estima",
+      "published": "2026-12-25T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 19, Pages 75: Constrained Ensemble Modeling of Terrestrial Water Storage Changes for Improved Hydrological Loading Correction in GNSS Height Time Series",
+      "url": "https://www.mdpi.com/2072-4292/19/1/75",
+      "summary": "Terrestrial water storage changes (TWSC) induce hydrological loading that contaminates GNSS height time series and limits Terrestrial Reference Frame (TRF) accuracy. Accurate TWSC modeling is essential for both hydrology and geodesy. Reanalysis-driven land surface models (LSMs) are widely used but suffer from biases and inadequate uncertainty quantification; conventional ensembles also underestima",
+      "published": "2026-12-25T00:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "MDPI Remote Sensing Journal",
+      "title": "Remote Sensing, Vol. 19, Pages 74: Evaluating the Contribution of Ultraviolet Bands to Separating CDOM and Particulate Absorption in Optically Complex Waters",
+      "url": "https://www.mdpi.com/2072-4292/19/1/74",
+      "summary": "Accurate separation of colored dissolved organic matter (CDOM), non-algal particle, and phytoplankton absorption (denoted by ag, ad and aph, respectively) remains challenging in optically complex waters because of their overlapping spectral characteristics. This study evaluated the contribution of candidate ultraviolet (UV) bands between 355 and 400 nm to absorption-component separation using a si",
+      "published": "2026-12-25T00:00:00+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Biomanufacturing enters its prove-it phase: Hard truths, new tools, and six startups to watch in 2027",
+      "url": "https://agfundernews.com/biomanufacturing-enters-its-prove-it-phase-hard-truths-new-tools-and-six-startups-to-watch-in-2027",
+      "summary": "According to Henrik Geertz-Hansen at 21st Bio, \u201cWe\u2019ve been through a cycle of hype and now there\u2019s more realism and conservatism in the industry, which I think is a good thing.\u201d The post Biomanufacturing enters its prove-it phase: Hard truths, new tools, and six startups to watch in 2027 appeared first on AgFunderNews .",
+      "published": "2026-12-23T12:13:47+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Forget delivery. The year\u2019s top-funded agrifoodtech startups are tackling the food system\u2019s toughest problems",
+      "url": "https://agfundernews.com/forget-delivery-the-years-top-funded-agrifoodtech-startups-are-tackling-the-food-systems-toughest-problems",
+      "summary": "Precision agriculture, novel farming systems, and other upstream categories dominated agrifoodtech's top funding rounds in 2026. The post Forget delivery. The year&#8217;s top-funded agrifoodtech startups are tackling the food system&#8217;s toughest problems appeared first on AgFunderNews .",
+      "published": "2026-12-23T11:00:01+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Klim, ALDI S\u00dcD team up to build drought resilience in the vegetable supply chain",
+      "url": "https://agfundernews.com/klim-aldi-sud-team-up-to-build-drought-resilience-in-the-vegetable-supply-chain",
+      "summary": "The five-year project will monitor how regenerative practices affect soil health, water and nutrient efficiency, and crop output. The post Klim, ALDI S\u00dcD team up to build drought resilience in the vegetable supply chain appeared first on AgFunderNews .",
+      "published": "2026-12-22T17:13:42+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "\ud83c\udfa5 The AgFunderNews festive roundtable: Food fights, virtual fences and the road to 2027",
+      "url": "https://agfundernews.com/%f0%9f%8e%a5-the-agfundernews-festive-roundtable-food-fights-virtual-fences-and-the-road-to-2027",
+      "summary": "From Brooke Rollins' cultivated meat bombshell to Monarch Tractor's collapse, 2026 has been another rollercoaster ride for agrifoodtech. The post \ud83c\udfa5 The AgFunderNews festive roundtable: Food fights, virtual fences and the road to 2027 appeared first on AgFunderNews .",
+      "published": "2026-12-21T11:00:03+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Deere paid $251m for crop intelligence startup Orchard Robotics, filing shows",
+      "url": "https://agfundernews.com/deere-paid-251m-for-crop-intelligence-startup-orchard-robotics-filing-shows",
+      "summary": "Following the November acquisition, Orchard will become part of Deere's small agriculture and turf segment. The post Deere paid $251m for crop intelligence startup Orchard Robotics, filing shows appeared first on AgFunderNews .",
+      "published": "2026-12-18T21:54:40+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Beyond Meat founder Ethan Brown exits CEO role, company cuts 7% of workforce",
+      "url": "https://agfundernews.com/beyond-meat-founder-ethan-brown-exits-ceo-role-company-cuts-7-of-workforce",
+      "summary": "Beyond Meat's board of directors cited financial and operational performance that has \"not met expectations.\" The post Beyond Meat founder Ethan Brown exits CEO role, company cuts 7% of workforce appeared first on AgFunderNews .",
+      "published": "2026-12-18T16:17:23+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "Federal Great Lakes Staff Plummeted in 2025, Affecting Research, Navigation, Enforcement",
+      "url": "https://www.circleofblue.org/2026/great-lakes/federal-great-lakes-staff-plummeted-in-2025-affecting-research-navigation-enforcement/",
+      "summary": "At the start of the Trump era, nearly 2,000 workers in the Great Lakes region left federal agencies, spurred by a series of layoffs, buyouts, resignations, and reorganizations. A new report quantifies, for the first time, how those changes affected the Great Lakes research workforce. Prepared by the University of Michigan Water Center and the [&#8230;] The post Federal Great Lakes Staff Plummeted ",
+      "published": "2026-12-22T12:30:00+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "New Farm Bill Worsens Hazards of Agriculture to Water, Land, People",
+      "url": "https://www.circleofblue.org/2026/opinion/new-farm-bill-worsens-hazards-of-agriculture-to-water-land-people/",
+      "summary": "Here\u2019s what is patently absurd about the Farm Bill that Congress passed last week. Despite the applause from mainstream media, the farm press, and lawmakers who voted in favor, the bill will escalate terrible damage to water, land, communities, and people. Here\u2019s another ridiculous outcome. The Farm Bill is the second irresponsible assault on the [&#8230;] The post New Farm Bill Worsens Hazards of",
+      "published": "2026-12-21T18:17:52+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "CropLife Retail Week: Four 2026 Factors Influencing 2027 \u2014 New Farm Bill, Fertilizer Costs, Crop Protection, and MAHA",
+      "url": "https://www.croplife.com/management/croplife-retail-week-four-2026-factors-influencing-2027-new-farm-bill-fertilizer-costs-crop-protection-and-maha/",
+      "summary": "CropLife covers 2026 factors influencing 2027 that include fertilizer supply chains, the new Farm Bill, MAHA, and squeezed ag retail margins. The post CropLife Retail Week: Four 2026 Factors Influencing 2027 \u2014 New Farm Bill, Fertilizer Costs, Crop Protection, and MAHA appeared first on CropLife .",
+      "published": "2026-12-22T17:00:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "This Isn\u2019t a Blip: Margin Pressure Is Ag Retail\u2019s New Reality",
+      "url": "https://www.croplife.com/croplife-top-100/this-isnt-a-blip-margin-pressure-is-ag-retails-new-reality/",
+      "summary": "CropLife 100 data reveal a lasting shift as retailers confront margin pressure, volatile input costs, and a changing economic landscape. The post This Isn\u2019t a Blip: Margin Pressure Is Ag Retail\u2019s New Reality appeared first on CropLife .",
+      "published": "2026-12-22T15:00:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "CropLife 100: Crop Protection Market Finds Growth in a Flat Year",
+      "url": "https://www.croplife.com/croplife-top-100/croplife-100-crop-protection-market-finds-growth-in-a-flat-year/",
+      "summary": "Biologicals and fungicides provided bright spots for retailers\u2019 2026 sales. The post CropLife 100: Crop Protection Market Finds Growth in a Flat Year appeared first on CropLife .",
+      "published": "2026-12-22T14:35:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "The Water Equation: How California Ag Retailers Are Balancing Regulation, Acreage, and Profitability",
+      "url": "https://www.croplife.com/croplife-top-100/the-water-equation-how-california-ag-retailers-are-balancing-regulation-acreage-and-profitability/",
+      "summary": "Although not as prominent as other key issues, many CropLife 100 retailers say water concerns are always top of mind. The post The Water Equation: How California Ag Retailers Are Balancing Regulation, Acreage, and Profitability appeared first on CropLife .",
+      "published": "2026-12-22T13:45:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "3 Ways Ag Retailers Can Navigate the Changing Post-Patent Crop Protection Market",
+      "url": "https://www.croplife.com/management/3-ways-ag-retailers-can-navigate-the-changing-post-patent-crop-protection-market/",
+      "summary": "Expanding supplier options and shifting market dynamics present new opportunities for retailers willing to rethink traditional purchasing and procurement strategies. The post 3 Ways Ag Retailers Can Navigate the Changing Post-Patent Crop Protection Market appeared first on CropLife .",
+      "published": "2026-12-22T12:55:00+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "What U.S. Ag Retailers Need to Know About Chinese Crop Protection Competition in 2027",
+      "url": "https://www.croplife.com/management/what-u-s-ag-retailers-need-to-know-about-chinese-crop-protection-competition-in-2027/",
+      "summary": "As Chinese suppliers expand their presence, U.S. ag retailers face new opportunities and challenges involving pricing, partnerships, and product availability. The post What U.S. Ag Retailers Need to Know About Chinese Crop Protection Competition in 2027 appeared first on CropLife .",
+      "published": "2026-12-22T12:32:00+00:00"
+    }
+  ]
+}

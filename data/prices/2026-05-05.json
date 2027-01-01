@@ -1,0 +1,219 @@
+{
+  "fetchedAt": "2026-05-05T07:57:53.831095+00:00",
+  "date": "2026-05-05",
+  "etfs": {
+    "CORN": {
+      "ticker": "CORN",
+      "name": "Teucrium Corn Fund",
+      "price": 19.12,
+      "dayChg": 1.22,
+      "weekChg": 3.3,
+      "high52w": 19.12,
+      "low52w": 16.71,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-04"
+    },
+    "SOYB": {
+      "ticker": "SOYB",
+      "name": "Teucrium Soybean Fund",
+      "price": 25.22,
+      "dayChg": 1.08,
+      "weekChg": 2.27,
+      "high52w": 25.22,
+      "low52w": 21.07,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-04"
+    },
+    "WEAT": {
+      "ticker": "WEAT",
+      "name": "Teucrium Wheat Fund",
+      "price": 24.2,
+      "dayChg": 0.79,
+      "weekChg": 2.07,
+      "high52w": 24.72,
+      "low52w": 19.88,
+      "pctOf52wH": 97.9,
+      "lastDate": "2026-05-04"
+    },
+    "CANE": {
+      "ticker": "CANE",
+      "name": "Teucrium Sugar Fund",
+      "price": 10.25,
+      "dayChg": 1.99,
+      "weekChg": 9.16,
+      "high52w": 11.89,
+      "low52w": 9.02,
+      "pctOf52wH": 86.2,
+      "lastDate": "2026-05-04"
+    },
+    "TAGS": {
+      "ticker": "TAGS",
+      "name": "Teucrium Agricultural Fund",
+      "price": 25.73,
+      "dayChg": 1.14,
+      "weekChg": 4.13,
+      "high52w": 25.73,
+      "low52w": 22.56,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-04"
+    },
+    "DBA": {
+      "ticker": "DBA",
+      "name": "Invesco DB Agriculture Fund",
+      "price": 28.29,
+      "dayChg": 0.64,
+      "weekChg": 2.61,
+      "high52w": 28.29,
+      "low52w": 24.7282,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-04"
+    }
+  },
+  "futures": {
+    "ZS=F": {
+      "ticker": "ZS=F",
+      "name": "Soybeans (CBOT)",
+      "price": 1222.25,
+      "dayChg": 1.22,
+      "weekChg": 4.2,
+      "high52w": 1222.25,
+      "low52w": 961.5,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-05"
+    },
+    "ZC=F": {
+      "ticker": "ZC=F",
+      "name": "Corn (CBOT)",
+      "price": 485.25,
+      "dayChg": 2.43,
+      "weekChg": 4.3,
+      "high52w": 485.25,
+      "low52w": 371.5,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-05"
+    },
+    "ZW=F": {
+      "ticker": "ZW=F",
+      "name": "Wheat (CBOT)",
+      "price": 642.5,
+      "dayChg": 2.07,
+      "weekChg": -1.0,
+      "high52w": 649.0,
+      "low52w": 495.0,
+      "pctOf52wH": 99.0,
+      "lastDate": "2026-05-05"
+    },
+    "SB=F": {
+      "ticker": "SB=F",
+      "name": "Sugar #11 (ICE)",
+      "price": 15.36,
+      "dayChg": 0.46,
+      "weekChg": 8.86,
+      "high52w": 18.22,
+      "low52w": 13.31,
+      "pctOf52wH": 84.3,
+      "lastDate": "2026-05-05"
+    },
+    "CT=F": {
+      "ticker": "CT=F",
+      "name": "Cotton #2 (ICE)",
+      "price": 83.81,
+      "dayChg": 4.01,
+      "weekChg": 8.37,
+      "high52w": 83.81,
+      "low52w": 61.06,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-05"
+    },
+    "ZL=F": {
+      "ticker": "ZL=F",
+      "name": "Soybean Oil (CBOT)",
+      "price": 76.56,
+      "dayChg": -1.87,
+      "weekChg": 4.33,
+      "high52w": 78.02,
+      "low52w": 46.28,
+      "pctOf52wH": 98.1,
+      "lastDate": "2026-05-05"
+    },
+    "ZM=F": {
+      "ticker": "ZM=F",
+      "name": "Soybean Meal (CBOT)",
+      "price": 320.4,
+      "dayChg": -0.09,
+      "weekChg": -3.9,
+      "high52w": 334.4,
+      "low52w": 260.7,
+      "pctOf52wH": 95.8,
+      "lastDate": "2026-05-05"
+    },
+    "KE=F": {
+      "ticker": "KE=F",
+      "name": "KC HRW Wheat (CBOT)",
+      "price": 692.0,
+      "dayChg": 1.39,
+      "weekChg": -0.68,
+      "high52w": 696.75,
+      "low52w": 479.75,
+      "pctOf52wH": 99.3,
+      "lastDate": "2026-05-05"
+    }
+  },
+  "commodityPrices": {
+    "Soybeans": {
+      "ticker": "ZS=F",
+      "name": "Soybeans (CBOT)",
+      "price": 1222.25,
+      "dayChg": 1.22,
+      "weekChg": 4.2,
+      "high52w": 1222.25,
+      "low52w": 961.5,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-05"
+    },
+    "Corn": {
+      "ticker": "ZC=F",
+      "name": "Corn (CBOT)",
+      "price": 485.25,
+      "dayChg": 2.43,
+      "weekChg": 4.3,
+      "high52w": 485.25,
+      "low52w": 371.5,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-05"
+    },
+    "Wheat": {
+      "ticker": "ZW=F",
+      "name": "Wheat (CBOT)",
+      "price": 642.5,
+      "dayChg": 2.07,
+      "weekChg": -1.0,
+      "high52w": 649.0,
+      "low52w": 495.0,
+      "pctOf52wH": 99.0,
+      "lastDate": "2026-05-05"
+    },
+    "Sugar": {
+      "ticker": "SB=F",
+      "name": "Sugar #11 (ICE)",
+      "price": 15.36,
+      "dayChg": 0.46,
+      "weekChg": 8.86,
+      "high52w": 18.22,
+      "low52w": 13.31,
+      "pctOf52wH": 84.3,
+      "lastDate": "2026-05-05"
+    },
+    "Cotton": {
+      "ticker": "CT=F",
+      "name": "Cotton #2 (ICE)",
+      "price": 83.81,
+      "dayChg": 4.01,
+      "weekChg": 8.37,
+      "high52w": 83.81,
+      "low52w": 61.06,
+      "pctOf52wH": 100.0,
+      "lastDate": "2026-05-05"
+    }
+  }
+}

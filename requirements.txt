@@ -1,8 +1,11 @@
+feedparser
 numpy
 pandas
 planetary-computer
 pystac-client
+python-dotenv
 rasterio
 requests
 scipy
 shapely
+yfinance

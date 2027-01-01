@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        commodity: [soy, wheat, corn, cotton]
+        commodity: [soy, wheat, corn, cotton, sugar]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,11 +63,16 @@ jobs:
       - name: Score signals
         id: signals
         run: python quantagri/quantagri_yield_model.py
+      - name: Prices and signal file
+        if: always()
+        run: |
+          python scripts/fetch_prices.py
+          python scripts/generate_signals.py
       - name: Commit
         run: |
           git config user.name "QuantAgri Bot"
           git config user.email "actions@github.com"
-          for d in quantagri_live quantagri_tiles quantagri_panel; do [ -d $d ] && git add $d; done
+          for d in quantagri_live quantagri_tiles quantagri_panel data/prices data/signals; do [ -d $d ] && git add $d; done
           git diff --staged --quiet || git commit -m "chore: live monitor $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"
           git pull --rebase origin main
           git push

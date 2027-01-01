@@ -12,6 +12,7 @@ export function Nav() {
       <div className="wrap">
         <Link href="/" className="brand">QuantAg</Link>
         {link("/", "Regions")}
+        {link("/markets", "Markets and news")}
         {link("/data-health", "Data health")}
       </div>
     </nav>

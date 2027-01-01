@@ -1,0 +1,191 @@
+{
+  "fetchedAt": "2026-10-10T01:35:10.837956+00:00",
+  "date": "2026-10-10",
+  "articleCount": 23,
+  "articles": [
+    {
+      "category": "agriculture",
+      "source": "Google News: Crop Monitoring",
+      "title": "EU upgrades satellite tech to detect early crop drought risks 08 October 2026 Free - Irish Farmers Journal",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb3hRLUl5QmVIcmloOEg0cksxdFRod3d0Ymt2NHdKbkFRYzhrT0lvOHJDLTdhQWVMYl9oSEk2QXV1cmNTZ2U4NGlhZF9FSnB2QUZ0VWVmVHlIME50THV0UG53alNzNWlnLVhVMFdSMGVYUGdlNDNKaVprMENnMHFDM1V6M1NqdGhFM1hFLWdtWEZaSzlXOHd2R2UycGV6WVRKeVlBSWxYTEFCeUJBSk1QcXdOUXpuZw?oc=5",
+      "summary": "EU upgrades satellite tech to detect early crop drought risks 08 October 2026 Free &nbsp;&nbsp; Irish Farmers Journal",
+      "published": "2026-10-09T18:58:15+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Google News: Water Scarcity",
+      "title": "Monitoring and forecasting groundwater storage dynamics in arid Wadi systems using GRACE/GRACE-FO satellite observations and XGBoost machine learning: Wadi El-Assiuti, Egypt (2003\u20132030) - Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1qbm4xSnlWVnhCS0dRT2VjaHRtRVE1d3JsNXBhTmNaY2RZdjVxZUMtcWxfZzRVbEFiYzdBSXNnY0NpM0dWZnlES05ISnZ0UU9qLWNvcm9QSHlSUVdVaHV3?oc=5",
+      "summary": "Monitoring and forecasting groundwater storage dynamics in arid Wadi systems using GRACE/GRACE-FO satellite observations and XGBoost machine learning: Wadi El-Assiuti, Egypt (2003\u20132030) &nbsp;&nbsp; Nature",
+      "published": "2026-10-04T22:14:27+00:00"
+    },
+    {
+      "category": "drought",
+      "source": "Google News: Drought Satellite",
+      "title": "GRACE FO Soil Moisture Within Continental United States: Monitoring Drought - NASA SVS (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1oQjUtWlJEOXExdGFNVXhfaTF4M1dFU2NSV3R2MnczWGt3T3FQYm5nVTVRc05ZUTA3cTJEd21JMHpiNjAwVUE?oc=5",
+      "summary": "GRACE FO Soil Moisture Within Continental United States: Monitoring Drought &nbsp;&nbsp; NASA SVS (.gov)",
+      "published": "2026-10-05T02:54:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "ESA Earth Observation",
+      "title": "Gibraltar imaged by IRIDE Eaglet II",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2026/10/Gibraltar_imaged_by_IRIDE_Eaglet_II",
+      "summary": "Image: While the final eight IRIDE Eaglet II satellites were launched a week ago, the first images from Eaglet II satellites launched earlier are being returned, including a view of Gibraltar featured here.",
+      "published": "2026-10-09T09:50:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "ESA Earth Observation",
+      "title": "Earth from Space: Namibia\u2019s biggest salt pan",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2026/10/Earth_from_Space_Namibia_s_biggest_salt_pan",
+      "summary": "Image: This image from Copernicus Sentinel-2, acquired on 5 April 2026, shows the Etosha National Park in northern Namibia.",
+      "published": "2026-10-09T08:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "ESA Earth Observation",
+      "title": "Sentinel-3C returns its first views of Earth",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-3/Sentinel-3C_returns_its_first_views_of_Earth",
+      "summary": "Just two weeks after it was launched, the Copernicus Sentinel-3C satellite returned its first images and measurements from two of its key instruments \u2013 a major milestone that confirms the satellite is working well and on the road to monitoring the health of Earth\u2019s oceans, land, cryosphere and atmosphere.",
+      "published": "2026-10-08T12:25:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "ESA Earth Observation",
+      "title": "Introducing ESA\u2019s Earth Virtual Expert",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Introducing_ESA_s_Earth_Virtual_Expert",
+      "summary": "The European Space Agency (ESA) has released Earth Virtual Expert (EVE), a platform powered with Artificial Intelligence (AI), to make Earth observation information more accessible and easier to understand. Built on trusted scientific sources and created to answer questions, EVE brings complex research, data and expertise closer to researchers, policymakers, journalists and the wider public.",
+      "published": "2026-10-08T07:15:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "ESA Earth Observation",
+      "title": "Earth from Space: Typhoon Surigae",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2026/10/Earth_from_Space_Typhoon_Surigae",
+      "summary": "Image: This false-colour, polarised image from Copernicus Sentinel-1 shows us the surface of the sea beneath the clouds, as seen by the satellite\u2019s radar instrument. The sea conditions reflect the strong winds as Typhoon Surigae passes over.",
+      "published": "2026-10-02T09:00:00+00:00"
+    },
+    {
+      "category": "remote_sensing",
+      "source": "ESA Earth Observation",
+      "title": "Italy\u2019s IRIDE completes Eaglet II constellation",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/IRIDE/Italy_s_IRIDE_completes_Eaglet_II_constellation",
+      "summary": "The final batch of Eaglet II satellites for Italy\u2019s IRIDE Earth observation programme has reached orbit, bringing the programme a step closer to providing a full range of satellite data for Italy\u2019s environmental, emergency and security services.",
+      "published": "2026-10-02T07:00:00+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "US spray drone market \u201cvery much in flux\u201d as firms attempt to navigate evolving landscape, says ASDC",
+      "url": "https://agfundernews.com/us-spray-drone-market-very-much-in-flux-as-firms-attempt-to-navigate-evolving-landscape-says-asdc",
+      "summary": "The challenge has been compounded by a recent FCC proposal that could ban sales of existing foreign-made drones as well as new models. The post US spray drone market &#8220;very much in flux&#8221; as firms attempt to navigate evolving landscape, says ASDC appeared first on AgFunderNews .",
+      "published": "2026-10-09T14:17:34+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "AgriFood Signals: Edonia raises funds to scale spirulina protein, AI agents for restaurants, PepsiCo does VR",
+      "url": "https://agfundernews.com/agrifood-signals-edonia-raises-funds-to-scale-spirulina-protein-ai-agents-for-restaurants-pepsico-does-vr",
+      "summary": "Plus: Farmer sentiment drops as input prices rise. Again. The post AgriFood Signals: Edonia raises funds to scale spirulina protein, AI agents for restaurants, PepsiCo does VR appeared first on AgFunderNews .",
+      "published": "2026-10-08T19:19:22+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Regen-organic food can be \u2018measurably more nutritious,\u2019 says new research from Edacious and ROA",
+      "url": "https://agfundernews.com/regen-organic-food-can-be-measurably-more-nutritious-says-new-research-from-edacious-and-roa",
+      "summary": "The new research should act as a tool for food companies when building the next consumer purchasing journey. The post Regen-organic food can be &#8216;measurably more nutritious,&#8217; says new research from Edacious and ROA appeared first on AgFunderNews .",
+      "published": "2026-10-08T13:00:04+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Could GLP-1 drugs finally put a price on crop nutrient density?",
+      "url": "https://agfundernews.com/could-glp-1-drugs-finally-put-a-price-on-crop-nutrient-density",
+      "summary": "With the rise of GLP-1 drugs, food companies may begin to compete on a 'nutrition per calorie' basis, predicts a new report. The post Could GLP-1 drugs finally put a price on crop nutrient density? appeared first on AgFunderNews .",
+      "published": "2026-10-07T20:11:07+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Twiga\u2019s demise underscores the need for new financing models in African agrifoodtech",
+      "url": "https://agfundernews.com/twigas-demise-underscores-the-need-for-new-financing-models-in-african-agrifoodtech",
+      "summary": "Twiga\u2019s administration does not signal the death of B2B food distribution in East Africa, but a changing of the guard. The post Twiga&#8217;s demise underscores the need for new financing models in African agrifoodtech appeared first on AgFunderNews .",
+      "published": "2026-10-07T14:38:41+00:00"
+    },
+    {
+      "category": "agriculture",
+      "source": "AgFunder News",
+      "title": "Myca raises $1.3m pre-seed to put AI agents in charge of agribusiness field operations",
+      "url": "https://agfundernews.com/myca-raises-1-3m-pre-seed-to-put-ai-agents-in-charge-of-agribusiness-field-operations",
+      "summary": "New capital will help Myca widen its geographical footprint across Southeast Asia, Latin America, Africa and India. The post Myca raises $1.3m pre-seed to put AI agents in charge of agribusiness field operations appeared first on AgFunderNews .",
+      "published": "2026-10-07T13:51:18+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "When a forest burns, what does it mean for lakes? Scientists are trying to find out",
+      "url": "https://www.circleofblue.org/2026/great-lakes/when-a-forest-burns-what-does-it-mean-for-lakes-scientists-are-trying-to-find-out/",
+      "summary": "By Leah Borts-Kuperman; The Narwhal Aquatic global change ecologist Mary Jade (MJ) Farruggia found herself studying the impact of wildfires on lakes by accident. She was researching lakes in the mountains of California in the summer of 2020 when, in \u201ca tragic turn of events,\u201d wildfires swept through the area, smoke clouded the sky and her [&#8230;] The post When a forest burns, what does it mean f",
+      "published": "2026-10-07T12:12:00+00:00"
+    },
+    {
+      "category": "freshwater",
+      "source": "Circle of Blue",
+      "title": "Kansas Prairie Festival Celebrates Agriculture That Protects Soil, Water, and Communities",
+      "url": "https://www.circleofblue.org/2026/agriculture/kansas-prairie-festival-celebrates-agriculture-that-protects-soil-water-and-communities/",
+      "summary": "SALINA, Kan. \u2013 In 1976, Wes and Dana Jackson launched The Land Institute as a nonprofit school to teach a small group of students ways to grow food that respected nature, conserved energy and water, and managed wastes.&#160; As one of the nation\u2019s first regional nonprofit environmental and farm research organizations devoted to land stewardship, [&#8230;] The post Kansas Prairie Festival Celebrate",
+      "published": "2026-10-05T15:20:03+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "CropLife Retail Week: Farm Bill Expired: ARA CEO Breaks Down What\u2019s Next for Ag Retail",
+      "url": "https://www.croplife.com/management/croplife-retail-week-farm-bill-expired-ara-ceo-breaks-down-whats-next-for-ag-retail/?utm_source=rss&utm_medium=rss&utm_campaign=croplife-retail-week-farm-bill-expired-ara-ceo-breaks-down-whats-next-for-ag-retail",
+      "summary": "CropLife Editor Eric Sfiligoj and ARA CEO Daren Coppock unpack Farm Bill uncertainty, SNAP battles, year-end prospects, and year-round E15 priorities. The post CropLife Retail Week: Farm Bill Expired: ARA CEO Breaks Down What\u2019s Next for Ag Retail appeared first on CropLife .",
+      "published": "2026-10-09T15:20:26+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "CAST Names Former USDA Chief Economist Dr. Joseph Glauber 2026 Recipient of the CAST Lifetime Achievement Award",
+      "url": "https://www.croplife.com/management/employees/cast-names-former-usda-chief-economist-dr-joseph-glauber-2026-recipient-of-the-cast-lifetime-achievement-award/?utm_source=rss&utm_medium=rss&utm_campaign=cast-names-former-usda-chief-economist-dr-joseph-glauber-2026-recipient-of-the-cast-lifetime-achievement-award",
+      "summary": "IFPRI research fellow emeritus honored for more than four decades of analysis and communication on agricultural markets, trade and food security. The post CAST Names Former USDA Chief Economist Dr. Joseph Glauber 2026 Recipient of the CAST Lifetime Achievement Award appeared first on CropLife .",
+      "published": "2026-10-08T19:08:35+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "A Glimpse Into the War Against Weeds Podcast",
+      "url": "https://www.croplife.com/crop-inputs/herbicides/a-glimpse-into-the-war-against-weeds-podcast/?utm_source=rss&utm_medium=rss&utm_campaign=a-glimpse-into-the-war-against-weeds-podcast",
+      "summary": "Meet the experts shaping conversations around weed management, agriculture, innovation, and the challenges facing growers and retailers today. The post A Glimpse Into the War Against Weeds Podcast appeared first on CropLife .",
+      "published": "2026-10-07T19:38:53+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "Is Your Ag Retail Business Waiting Too Long to Start Selling Next Season?",
+      "url": "https://www.croplife.com/management/is-your-ag-retail-business-waiting-too-long-to-start-selling-next-season/?utm_source=rss&utm_medium=rss&utm_campaign=is-your-ag-retail-business-waiting-too-long-to-start-selling-next-season",
+      "summary": "Is your sales team getting ahead of next season? Learn how early conversations can strengthen planning and customer relationships. The post Is Your Ag Retail Business Waiting Too Long to Start Selling Next Season? appeared first on CropLife .",
+      "published": "2026-10-07T14:33:59+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "From Seasonal Sales to Year-Round Customer Engagement in Ag Retail",
+      "url": "https://www.croplife.com/management/from-seasonal-sales-to-year-round-customer-engagement-in-ag-retail/?utm_source=rss&utm_medium=rss&utm_campaign=from-seasonal-sales-to-year-round-customer-engagement-in-ag-retail",
+      "summary": "Discover how ag retailers can turn prepay conversations into stronger relationships, smarter planning, and year-round customer engagement. The post From Seasonal Sales to Year-Round Customer Engagement in Ag Retail appeared first on CropLife .",
+      "published": "2026-10-07T14:20:18+00:00"
+    },
+    {
+      "category": "pesticide_herbicide",
+      "source": "CropLife",
+      "title": "From Nanotech to AI: Rethinking Micronutrient Delivery",
+      "url": "https://www.croplife.com/crop-inputs/micronutrients/from-nanotech-to-ai-rethinking-micronutrient-delivery/?utm_source=rss&utm_medium=rss&utm_campaign=from-nanotech-to-ai-rethinking-micronutrient-delivery",
+      "summary": "Suppliers say that stressing efficacy over novelty is key to new products gaining market acceptance. The post From Nanotech to AI: Rethinking Micronutrient Delivery appeared first on CropLife .",
+      "published": "2026-10-07T12:58:27+00:00"
+    }
+  ]
+}

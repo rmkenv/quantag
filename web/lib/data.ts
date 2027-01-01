@@ -23,6 +23,32 @@ async function load(file: string, optional = false): Promise<{ rows: Row[]; bund
   }
 }
 
+async function loadText(file: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${BASE}/${file}`, { next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(8000) });
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}
+
+export interface Quote { ticker: string; name: string; price: number; dayChg?: number | null; weekChg: number | null; low52w: number; high52w: number; lastDate: string }
+
+export async function getMarkets() {
+  const [prices, newsletter, digest] = await Promise.all([
+    loadText("data/prices/latest.json"), loadText("data/newsletter/latest.md"), loadText("data/rs_newsletter/latest.md"),
+  ]);
+  let futures: Quote[] = [], etfs: Quote[] = [];
+  try {
+    const p = JSON.parse(prices ?? "{}");
+    futures = Object.values(p.futures ?? {});
+    etfs = Object.values(p.etfs ?? {});
+  } catch {
+    // Shown as unavailable
+  }
+  return { futures, etfs, newsletter, digest };
+}
+
 export async function getData() {
   const [live, history, scorecard, composites, yields] = await Promise.all([
     load("quantagri_live/quantagri_live_results.csv"),

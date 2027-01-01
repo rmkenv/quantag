@@ -285,10 +285,10 @@ def test_live_run_writes_once_per_season_and_alerts_on_the_unusual(world, monkey
 def test_live_rows_append_to_the_old_file(tmp_path):
     f = tmp_path / "r.csv"
     f.write_bytes((ROOT / "quantagri_live" / "quantagri_live_results.csv").read_bytes())
-    n = len(pd.read_csv(f))
+    old = pd.read_csv(f)
     live.append(pd.DataFrame([{"commodity": "soy", "current_ndvi": .7, "method_version": 3}]), str(f))
     d = pd.read_csv(f)
-    assert len(d) == n + 1 and d.method_version.notna().sum() == 1
+    assert len(d) == len(old) + 1 and d.method_version.notna().sum() == old.method_version.notna().sum() + 1
 
 
 def test_history_replaces_old_method_rows_and_resumes(world):

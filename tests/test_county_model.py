@@ -151,3 +151,17 @@ def test_weather_model_runs_before_any_ndvi_exists():
     assert cm.evaluate(p, cm.SETS["both"], 9)["iowa_us"] == {"n_seasons": 0}
     assert cm.evaluate(p, cm.SETS["weather"], 9)["iowa_us"]["n_seasons"] == 26
     assert set(cm.report({"corn": p}, 9).model) == {"weather since 2000"}
+
+
+def test_forecasts_are_logged_once_and_only_before_the_final():
+    import quantagri_forecast_log as fl
+    data = world(last=2026)
+    data["counties"], data["state_yields"] = (data[k][data[k].year < 2026] for k in ("counties", "state_yields"))
+    panels = {"corn": cm.Panel("corn", **data)}
+    comp = pd.DataFrame([{"commodity": "corn", "region_id": "iowa_us", "season_year": 2026, "composite_date": d, "ndvi": .8, "provisional": False,
+                          "method_version": 4} for d in ("2026-07-04", "2026-08-05", "2026-09-06")])
+    empty = pd.DataFrame(columns=fl.COLUMNS)
+    got = fl.due(panels, comp, empty, "2026-09-25")
+    assert got[["region_id", "season_year"]].values.tolist() == [["iowa_us", 2026]] and got.typical_error[0] > 0
+    assert fl.due(panels, comp, got, "2026-10-02").empty
+    assert fl.due(panels, comp[:2], empty, "2026-08-25").empty

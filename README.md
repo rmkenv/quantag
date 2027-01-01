@@ -49,6 +49,7 @@ Actions needs **Settings > Actions > General > Workflow permissions > Read and w
 | `quantagri_weather.py` | Heat and rain from NASA POWER |
 | `quantagri_county_model.py` | County yield model |
 | `quantagri_yield_model.py` | Signal, and the model for regions without counties |
+| `quantagri_forecast_log.py` | Writes each forecast to `forecasts.csv` once, before harvest |
 | `quantagri_backtest.py` | Would it have made money? |
 | `quantagri_monthly_analysis.py` | Monthly report |
 | `quantagri_yields_updater.py` | Yields from USDA, CONAB and Argentina, and USDA forecasts |
@@ -56,6 +57,9 @@ Actions needs **Settings > Actions > General > Workflow permissions > Read and w
 
 `scripts/` holds prices, the signal file, newsletters and the podcast script. A language model
 writes the prose only. It never sets a direction or a confidence.
+
+`alpha/` tests whether there is a tradable edge in Plains wheat. Its rules were fixed first, in
+[alpha/PREREGISTRATION.md](alpha/PREREGISTRATION.md).
 
 `climatewire/` is the separate drought, fire, heat and water code that lived in `quantagri2`.
 It is unchanged and no workflow runs it.

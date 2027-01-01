@@ -1,57 +1,57 @@
-commodity,region_id,model,n_seasons,skill,p_value,rmse,skill_vs_usda
-corn,iowa_us,both,10,0.32,0.028,8.346,0.438
-corn,illinois_us,both,10,-0.149,0.926,11.357,-0.525
-corn,indiana_us,both,10,0.513,0.004,5.759,0.195
-corn,minnesota_us,both,10,0.012,0.268,11.671,-1.385
-corn,nebraska_us,both,9,0.36,0.11,8.5,-0.248
-corn,ohio_us,both,10,0.627,0.002,6.667,0.025
-corn,iowa_us,ndvi,10,-0.007,0.974,10.16,0.168
-corn,illinois_us,ndvi,10,-0.05,0.988,10.855,-0.393
-corn,indiana_us,ndvi,10,0.499,0.002,5.837,0.173
-corn,minnesota_us,ndvi,10,0.262,0.002,10.086,-0.782
-corn,nebraska_us,ndvi,9,0.294,0.12,8.928,-0.377
-corn,ohio_us,ndvi,10,0.28,0.002,9.263,-0.882
-corn,iowa_us,weather,10,0.499,0.01,7.169,0.586
-corn,illinois_us,weather,10,0.034,0.566,10.416,-0.282
-corn,indiana_us,weather,10,-0.174,0.828,8.939,-0.94
-corn,minnesota_us,weather,10,-0.185,0.436,12.782,-1.861
-corn,nebraska_us,weather,10,0.516,0.016,7.05,0.174
-corn,ohio_us,weather,10,0.415,0.03,8.35,-0.529
-corn,iowa_us,weather since 2000,26,0.389,0.002,10.067,-0.001
-corn,illinois_us,weather since 2000,26,0.265,0.002,16.446,-1.507
-corn,indiana_us,weather since 2000,26,0.154,0.002,16.739,-3.429
-corn,minnesota_us,weather since 2000,26,-0.131,0.936,12.638,-1.019
-corn,nebraska_us,weather since 2000,26,0.578,0.002,7.49,0.148
-corn,ohio_us,weather since 2000,26,0.273,0.002,15.264,-1.195
-soy,iowa_us,both,10,0.218,0.08,2.678,-0.166
-soy,illinois_us,both,10,-0.363,0.958,3.786,-2.373
-soy,indiana_us,both,10,0.132,0.18,2.547,-0.854
-soy,minnesota_us,both,10,0.098,0.108,3.172,-0.536
-soy,nebraska_us,both,10,0.347,0.01,4.668,-0.139
-soy,iowa_us,ndvi,10,0.02,0.168,2.997,-0.461
-soy,illinois_us,ndvi,10,-0.423,1.0,3.869,-2.523
-soy,indiana_us,ndvi,10,0.096,0.214,2.6,-0.932
-soy,minnesota_us,ndvi,10,0.149,0.002,3.08,-0.448
-soy,nebraska_us,ndvi,10,0.145,0.002,5.339,-0.491
-soy,iowa_us,weather,10,0.329,0.022,2.48,0.0
-soy,illinois_us,weather,10,-0.089,0.256,3.385,-1.695
-soy,indiana_us,weather,10,-0.221,0.37,3.021,-1.608
-soy,minnesota_us,weather,10,0.087,0.228,3.19,-0.554
-soy,nebraska_us,weather,10,0.475,0.02,4.183,0.085
-soy,iowa_us,weather since 2000,26,0.366,0.002,3.528,0.311
-soy,illinois_us,weather since 2000,26,0.084,0.05,3.664,-0.121
-soy,indiana_us,weather since 2000,26,0.036,0.102,3.718,-0.645
-soy,minnesota_us,weather since 2000,26,0.183,0.002,3.608,0.126
-soy,nebraska_us,weather since 2000,26,0.466,0.002,3.676,0.125
-wheat,kansas_us,both,9,0.831,0.002,2.975,0.396
-wheat,oklahoma_us,both,9,0.711,0.006,3.23,
-wheat,colorado_us,both,10,0.773,0.002,4.158,0.541
-wheat,kansas_us,ndvi,9,0.837,0.002,2.923,0.418
-wheat,oklahoma_us,ndvi,9,0.72,0.004,3.18,
-wheat,colorado_us,ndvi,10,0.766,0.002,4.225,0.526
-wheat,kansas_us,weather,10,0.579,0.002,5.568,0.055
-wheat,oklahoma_us,weather,10,0.393,0.006,4.787,
-wheat,colorado_us,weather,10,0.558,0.004,5.808,0.105
-wheat,kansas_us,weather since 2000,27,0.365,0.002,5.746,-0.445
-wheat,oklahoma_us,weather since 2000,27,0.238,0.002,5.647,
-wheat,colorado_us,weather since 2000,27,0.231,0.004,7.544,-0.867
+commodity,region_id,model,n_seasons,skill,p_value,rmse,skill_vs_usda,skill_vs_next_usda
+corn,iowa_us,both,10,0.32,0.028,8.346,0.438,0.056
+corn,illinois_us,both,10,-0.149,0.926,11.357,-0.525,-0.919
+corn,indiana_us,both,10,0.513,0.004,5.759,0.195,0.391
+corn,minnesota_us,both,10,0.012,0.268,11.671,-1.385,-1.522
+corn,nebraska_us,both,9,0.36,0.11,8.5,-0.248,-0.827
+corn,ohio_us,both,10,0.627,0.002,6.667,0.025,-0.576
+corn,iowa_us,ndvi,10,-0.007,0.974,10.16,0.168,-0.399
+corn,illinois_us,ndvi,10,-0.05,0.988,10.855,-0.393,-0.753
+corn,indiana_us,ndvi,10,0.499,0.002,5.837,0.173,0.375
+corn,minnesota_us,ndvi,10,0.262,0.002,10.086,-0.782,-0.884
+corn,nebraska_us,ndvi,9,0.294,0.12,8.928,-0.377,-1.015
+corn,ohio_us,ndvi,10,0.28,0.002,9.263,-0.882,-2.043
+corn,iowa_us,weather,10,0.499,0.01,7.169,0.586,0.304
+corn,illinois_us,weather,10,0.034,0.566,10.416,-0.282,-0.614
+corn,indiana_us,weather,10,-0.174,0.828,8.939,-0.94,-0.466
+corn,minnesota_us,weather,10,-0.185,0.436,12.782,-1.861,-2.025
+corn,nebraska_us,weather,10,0.516,0.016,7.05,0.174,-0.268
+corn,ohio_us,weather,10,0.415,0.03,8.35,-0.529,-1.472
+corn,iowa_us,weather since 2000,26,0.389,0.002,10.067,-0.001,-0.254
+corn,illinois_us,weather since 2000,26,0.265,0.002,16.446,-1.507,-2.929
+corn,indiana_us,weather since 2000,26,0.154,0.002,16.739,-3.429,-4.433
+corn,minnesota_us,weather since 2000,26,-0.131,0.936,12.638,-1.019,-1.162
+corn,nebraska_us,weather since 2000,26,0.578,0.002,7.49,0.148,-0.108
+corn,ohio_us,weather since 2000,26,0.273,0.002,15.264,-1.195,-2.665
+soy,iowa_us,both,10,0.218,0.08,2.678,-0.166,-0.479
+soy,illinois_us,both,10,-0.363,0.958,3.786,-2.373,-4.031
+soy,indiana_us,both,10,0.132,0.18,2.547,-0.854,-0.583
+soy,minnesota_us,both,10,0.098,0.108,3.172,-0.536,-2.193
+soy,nebraska_us,both,10,0.347,0.01,4.668,-0.139,-1.526
+soy,iowa_us,ndvi,10,0.02,0.168,2.997,-0.461,-0.852
+soy,illinois_us,ndvi,10,-0.423,1.0,3.869,-2.523,-4.253
+soy,indiana_us,ndvi,10,0.096,0.214,2.6,-0.932,-0.649
+soy,minnesota_us,ndvi,10,0.149,0.002,3.08,-0.448,-2.012
+soy,nebraska_us,ndvi,10,0.145,0.002,5.339,-0.491,-2.305
+soy,iowa_us,weather,10,0.329,0.022,2.48,0.0,-0.268
+soy,illinois_us,weather,10,-0.089,0.256,3.385,-1.695,-3.02
+soy,indiana_us,weather,10,-0.221,0.37,3.021,-1.608,-1.226
+soy,minnesota_us,weather,10,0.087,0.228,3.19,-0.554,-2.231
+soy,nebraska_us,weather,10,0.475,0.02,4.183,0.085,-1.029
+soy,iowa_us,weather since 2000,26,0.366,0.002,3.528,0.311,-0.049
+soy,illinois_us,weather since 2000,26,0.084,0.05,3.664,-0.121,-0.528
+soy,indiana_us,weather since 2000,26,0.036,0.102,3.718,-0.645,-0.369
+soy,minnesota_us,weather since 2000,26,0.183,0.002,3.608,0.126,-1.038
+soy,nebraska_us,weather since 2000,26,0.466,0.002,3.676,0.125,-0.524
+wheat,kansas_us,both,9,0.831,0.002,2.975,0.396,0.074
+wheat,oklahoma_us,both,9,0.711,0.006,3.23,,-0.323
+wheat,colorado_us,both,10,0.773,0.002,4.158,0.541,-0.429
+wheat,kansas_us,ndvi,9,0.837,0.002,2.923,0.418,0.106
+wheat,oklahoma_us,ndvi,9,0.72,0.004,3.18,,-0.282
+wheat,colorado_us,ndvi,10,0.766,0.002,4.225,0.526,-0.475
+wheat,kansas_us,weather,10,0.579,0.002,5.568,0.055,-0.857
+wheat,oklahoma_us,weather,10,0.393,0.006,4.787,,-0.91
+wheat,colorado_us,weather,10,0.558,0.004,5.808,0.105,-1.788
+wheat,kansas_us,weather since 2000,27,0.365,0.002,5.746,-0.445,-2.033
+wheat,oklahoma_us,weather since 2000,27,0.238,0.002,5.647,,-1.87
+wheat,colorado_us,weather since 2000,27,0.231,0.004,7.544,-0.867,-4.567

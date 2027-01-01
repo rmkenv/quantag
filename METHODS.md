@@ -90,6 +90,9 @@ the benchmark comes from the prediction error, and 65% is needed either way.
 **Direction is the price direction.** Yield above the benchmark is more supply, which
 is bearish: SHORT. Yield below it is LONG. Earlier versions had this backwards.
 
+The model sees the whole last key month, while USDA's forecast of that month saw only its start.
+So the model must beat USDA's **next** report where there is one.
+
 Where USDA publishes a forecast, the model must have beaten it over at least eight seasons,
 and it is the benchmark. Beating only the trend is not enough: the market already has
 USDA's number. Elsewhere the benchmark is the trend, and the signal says so.

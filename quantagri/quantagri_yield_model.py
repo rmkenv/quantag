@@ -191,7 +191,9 @@ def scorecard(history, composites, yields, forecasts, live, panels: dict = None)
             put(table, i, reason=f"No proven skill: the model removes {max(row['skill'], 0):.0%} of the error left by the trend "
                         f"(q = {row['q_value']:.2f})")
             continue
-        if row.get("skill_vs_usda", np.nan) <= 0:
+        rival = row.get("skill_vs_next_usda", np.nan)
+        rival = row.get("skill_vs_usda", np.nan) if pd.isna(rival) else rival
+        if rival <= 0:
             put(table, i, reason="Beats the trend but not USDA's own forecast, which the market already has")
             continue
         season = c["season_year"].max() if len(c) else None
@@ -216,7 +218,7 @@ def scorecard(history, composites, yields, forecasts, live, panels: dict = None)
         put(table, i, status="published", signal=decide(above), prob_above=round(above, 3), predicted_yield=round(fit["pred"], 1),
              prediction_se=round(spread, 1), benchmark="USDA forecast" if usda_ok else "trend", benchmark_yield=round(bench, 1))
     return table.drop(columns="_ready", errors="ignore").round(
-        {"skill": 3, "rmse": 2, "p_value": 3, "q_value": 3, "skill_vs_usda": 3, "velocity_skill": 3, "velocity_p": 3})
+        {"skill": 3, "rmse": 2, "p_value": 3, "q_value": 3, "skill_vs_usda": 3, "skill_vs_next_usda": 3, "velocity_skill": 3, "velocity_p": 3})
 
 
 if __name__ == "__main__":

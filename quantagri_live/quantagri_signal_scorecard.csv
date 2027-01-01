@@ -1,18 +1,18 @@
-commodity,region_id,as_of_date,status,reason,signal,n_seasons,model,skill,rmse,skill_vs_usda,p_value,velocity_skill,velocity_p,q_value
-corn,iowa_us,2026-09-30,withheld,The months that set yield are not complete yet,,10,"counties, NDVI and weather",0.32,8.35,0.438,0.028,,,0.056
-corn,illinois_us,2026-09-30,withheld,No proven skill: the model removes 0% of the error left by the trend (q = 0.96),,10,"counties, NDVI and weather",-0.149,11.36,-0.525,0.926,,,0.958
-corn,indiana_us,,withheld,The months that set yield are not complete yet,,10,"counties, NDVI and weather",0.513,5.76,0.195,0.004,,,0.016
-corn,minnesota_us,,withheld,No proven skill: the model removes 1% of the error left by the trend (q = 0.31),,10,"counties, NDVI and weather",0.012,11.67,-1.385,0.268,,,0.306
-corn,nebraska_us,,withheld,No proven skill: the model removes 36% of the error left by the trend (q = 0.15),,9,"counties, NDVI and weather",0.36,8.5,-0.248,0.11,,,0.147
-corn,ohio_us,,withheld,The months that set yield are not complete yet,,10,"counties, NDVI and weather",0.627,6.67,0.025,0.002,,,0.011
-soy,iowa_us,,withheld,No proven skill: the model removes 22% of the error left by the trend (q = 0.13),,10,"counties, NDVI and weather",0.218,2.68,-0.166,0.08,,,0.128
-soy,illinois_us,2026-10-31,withheld,No proven skill: the model removes 0% of the error left by the trend (q = 0.96),,10,"counties, NDVI and weather",-0.363,3.79,-2.373,0.958,,,0.958
-soy,indiana_us,,withheld,No proven skill: the model removes 13% of the error left by the trend (q = 0.22),,10,"counties, NDVI and weather",0.132,2.55,-0.854,0.18,,,0.222
-soy,minnesota_us,,withheld,No proven skill: the model removes 10% of the error left by the trend (q = 0.15),,10,"counties, NDVI and weather",0.098,3.17,-0.536,0.108,,,0.147
-soy,nebraska_us,,withheld,"Beats the trend but not USDA's own forecast, which the market already has",,10,"counties, NDVI and weather",0.347,4.67,-0.139,0.01,,,0.027
-soy,mato_grosso_br,2027-01-01,withheld,The months that set yield are not complete yet,,9,"region, NDVI",0.464,0.19,,0.012,0.209,0.082,0.027
-corn,mato_grosso_br,,withheld,The months that set yield are not complete yet,,10,"region, NDVI",0.294,0.47,,0.039,0.001,0.131,0.069
-soy,buenos_aires_ar,2027-01-01,withheld,No yields with a named source,,0,,,,,,,,
-wheat,kansas_us,2026-06-27,withheld,The months that set yield are not complete yet,,9,"counties, NDVI and weather",0.831,2.98,0.396,0.002,,,0.011
-wheat,oklahoma_us,,withheld,The months that set yield are not complete yet,,9,"counties, NDVI and weather",0.711,3.23,,0.006,,,0.019
-wheat,colorado_us,,withheld,The months that set yield are not complete yet,,10,"counties, NDVI and weather",0.773,4.16,0.541,0.002,,,0.011
+commodity,region_id,as_of_date,status,reason,signal,n_seasons,model,skill,rmse,skill_vs_usda,skill_vs_next_usda,p_value,velocity_skill,velocity_p,q_value
+corn,iowa_us,2026-09-30,withheld,The months that set yield are not complete yet,,10,"counties, NDVI and weather",0.32,8.35,0.438,0.056,0.028,,,0.056
+corn,illinois_us,2026-09-30,withheld,No proven skill: the model removes 0% of the error left by the trend (q = 0.96),,10,"counties, NDVI and weather",-0.149,11.36,-0.525,-0.919,0.926,,,0.958
+corn,indiana_us,,withheld,The months that set yield are not complete yet,,10,"counties, NDVI and weather",0.513,5.76,0.195,0.391,0.004,,,0.016
+corn,minnesota_us,,withheld,No proven skill: the model removes 1% of the error left by the trend (q = 0.31),,10,"counties, NDVI and weather",0.012,11.67,-1.385,-1.522,0.268,,,0.306
+corn,nebraska_us,,withheld,No proven skill: the model removes 36% of the error left by the trend (q = 0.15),,9,"counties, NDVI and weather",0.36,8.5,-0.248,-0.827,0.11,,,0.147
+corn,ohio_us,,withheld,"Beats the trend but not USDA's own forecast, which the market already has",,10,"counties, NDVI and weather",0.627,6.67,0.025,-0.576,0.002,,,0.011
+soy,iowa_us,,withheld,No proven skill: the model removes 22% of the error left by the trend (q = 0.13),,10,"counties, NDVI and weather",0.218,2.68,-0.166,-0.479,0.08,,,0.128
+soy,illinois_us,2026-10-31,withheld,No proven skill: the model removes 0% of the error left by the trend (q = 0.96),,10,"counties, NDVI and weather",-0.363,3.79,-2.373,-4.031,0.958,,,0.958
+soy,indiana_us,,withheld,No proven skill: the model removes 13% of the error left by the trend (q = 0.22),,10,"counties, NDVI and weather",0.132,2.55,-0.854,-0.583,0.18,,,0.222
+soy,minnesota_us,,withheld,No proven skill: the model removes 10% of the error left by the trend (q = 0.15),,10,"counties, NDVI and weather",0.098,3.17,-0.536,-2.193,0.108,,,0.147
+soy,nebraska_us,,withheld,"Beats the trend but not USDA's own forecast, which the market already has",,10,"counties, NDVI and weather",0.347,4.67,-0.139,-1.526,0.01,,,0.027
+soy,mato_grosso_br,2027-01-01,withheld,The months that set yield are not complete yet,,9,"region, NDVI",0.464,0.19,,,0.012,0.209,0.082,0.027
+corn,mato_grosso_br,,withheld,The months that set yield are not complete yet,,10,"region, NDVI",0.294,0.47,,,0.039,0.001,0.131,0.069
+soy,buenos_aires_ar,2027-01-01,withheld,No yields with a named source,,0,,,,,,,,,
+wheat,kansas_us,2026-06-27,withheld,The months that set yield are not complete yet,,9,"counties, NDVI and weather",0.831,2.98,0.396,0.074,0.002,,,0.011
+wheat,oklahoma_us,,withheld,"Beats the trend but not USDA's own forecast, which the market already has",,9,"counties, NDVI and weather",0.711,3.23,,-0.323,0.006,,,0.019
+wheat,colorado_us,,withheld,"Beats the trend but not USDA's own forecast, which the market already has",,10,"counties, NDVI and weather",0.773,4.16,0.541,-0.429,0.002,,,0.011

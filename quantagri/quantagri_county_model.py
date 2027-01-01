@@ -100,6 +100,10 @@ class Panel:
         self.state = pick(state_yields, "official_yield")
         self.usda = {s.region_id: pick(forecasts[forecasts["month"] == s.yield_months[-1]], "forecast")[s.region_id]
                      for s in self.seasons} if len(forecasts) else {}
+        # The model sees the whole last key month, USDA's figure of that month only its start.
+        # The fair rival is the report that comes out next.
+        self.next = {s.region_id: pick(forecasts[forecasts["month"] == s.yield_months[-1] + 1], "forecast")[s.region_id]
+                     for s in self.seasons} if len(forecasts) else {}
 
     def features(self, names: list, train: np.ndarray, order: np.ndarray = None) -> np.ndarray:
         """
@@ -202,10 +206,11 @@ def evaluate(p: Panel, names: list, permutations: int = PERMUTATIONS, years=None
         actual = np.array([p.state[r][y - p.years[0]] for y in ys])
         e, t = errors(real, r), actual - np.array([real[y][r][1] for y in ys])
         out[r].update(skill=1 - (e ** 2).sum() / (t ** 2).sum(), rmse=float(np.sqrt((e ** 2).mean())))
-        u = np.array([p.usda[r][y - p.years[0]] for y in ys]) if r in p.usda else np.full(len(ys), np.nan)
-        both = np.isfinite(u)
-        if both.sum() >= MIN_SEASONS:
-            out[r]["skill_vs_usda"] = 1 - (e[both] ** 2).sum() / ((actual - u)[both] ** 2).sum()
+        for name, rival in (("skill_vs_usda", p.usda), ("skill_vs_next_usda", p.next)):
+            u = np.array([rival[r][y - p.years[0]] for y in ys]) if r in rival else np.full(len(ys), np.nan)
+            both = np.isfinite(u)
+            if both.sum() >= MIN_SEASONS:
+                out[r][name] = 1 - (e[both] ** 2).sum() / ((actual - u)[both] ** 2).sum()
     tested = [r for r in out if "skill" in out[r]]
     if tested and permutations:
         at = np.array([y - p.years[0] for y in years])
@@ -263,4 +268,4 @@ def report(panels: dict, permutations: int = PERMUTATIONS) -> pd.DataFrame:
                 continue
             for r, s in evaluate(p, SETS[name.split()[0]], permutations, years).items():
                 rows.append({"commodity": commodity, "region_id": r, "model": name, **s})
-    return pd.DataFrame(rows, columns=["commodity", "region_id", "model", "n_seasons", "skill", "p_value", "rmse", "skill_vs_usda"])
+    return pd.DataFrame(rows, columns=["commodity", "region_id", "model", "n_seasons", "skill", "p_value", "rmse", "skill_vs_usda", "skill_vs_next_usda"])

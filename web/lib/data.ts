@@ -49,7 +49,7 @@ export async function getMarkets() {
   return { futures, etfs, newsletter, digest };
 }
 
-export interface Score { commodity: string; region: string; model: string; seasons: number; skill: number | null; p: number | null; vsUsda: number | null }
+export interface Score { commodity: string; region: string; model: string; seasons: number; skill: number | null; p: number | null; vsUsda: number | null; vsNext: number | null }
 export interface Backtest { strategy: string; commodity: string; trades: number; first: number; last: number; won: number; mean: number; worst: number; p: number | null }
 
 /** How good the models are. Empty until the weekly analysis has run. */
@@ -59,7 +59,7 @@ export async function getEvidence() {
   ]);
   const scores = parseCsv(report ?? "").map((r): Score => ({
     commodity: r.commodity, region: r.region_id, model: r.model, seasons: num(r.n_seasons) ?? 0,
-    skill: num(r.skill), p: num(r.p_value), vsUsda: num(r.skill_vs_usda),
+    skill: num(r.skill), p: num(r.p_value), vsUsda: num(r.skill_vs_usda), vsNext: num(r.skill_vs_next_usda),
   }));
   const backtests = parseCsv(tests ?? "").map((r): Backtest => ({
     strategy: r.strategy, commodity: r.commodity, trades: num(r.trades) ?? 0, first: num(r.first_year) ?? 0, last: num(r.last_year) ?? 0,

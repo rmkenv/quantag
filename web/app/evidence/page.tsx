@@ -14,21 +14,22 @@ export default async function Evidence() {
   const find = (c: string, r: string, m: string): Score | undefined => scores.find((s) => s.commodity === c && s.region === r && s.model === m);
   const places = regions.filter((r) => scores.some((s) => s.commodity === r.commodity && s.region === r.region));
   const tested = places.filter((r) => find(r.commodity, r.region, "both")?.skill != null);
-  const beat = tested.filter((r) => (find(r.commodity, r.region, "both")?.vsUsda ?? -1) > 0);
+  const rivals = tested.filter((r) => find(r.commodity, r.region, "both")?.vsNext != null);
+  const beat = rivals.filter((r) => (find(r.commodity, r.region, "both")?.vsNext ?? -1) > 0);
 
   return (
     <>
       <h1>Can it predict yield, and would that pay?</h1>
       <p className="lead">
-        {tested.length ? `The model beats USDA's own forecast in ${beat.length} of ${tested.length} regions tested.` : "Too few seasons have been measured to test the model yet."}
+        {tested.length ? `The model beats USDA's next forecast in ${beat.length} of the ${rivals.length} regions where there is one to compare.` : "Too few seasons have been measured to test the model yet."}
       </p>
 
       {places.length > 0 && (
         <section className="panel">
           <h2>Yield error removed, by what the model is given</h2>
-          <p className="soft">Each year is predicted without using it. 0% is no better than the yield trend, and below 0% is worse.</p>
+          <p className="soft">Each year is predicted without using it. 0% is no better than the yield trend, and below 0% is worse. The model sees a few weeks more than USDA did that month, so the next report is the fair comparison.</p>
           <div className="scroll"><table>
-            <thead><tr><th>Region</th><th className="n">Seasons</th><th className="n">NDVI</th><th className="n">Weather</th><th className="n">Both</th><th className="n">Chance of a fluke</th><th className="n">Both, against USDA</th><th className="n">Weather since 2000</th></tr></thead>
+            <thead><tr><th>Region</th><th className="n">Seasons</th><th className="n">NDVI</th><th className="n">Weather</th><th className="n">Both</th><th className="n">Chance of a fluke</th><th className="n">Both, against USDA that month</th><th className="n">Against USDA&apos;s next report</th><th className="n">Weather since 2000</th></tr></thead>
             <tbody>{places.map((r) => {
               const both = find(r.commodity, r.region, "both");
               return (
@@ -40,6 +41,7 @@ export default async function Evidence() {
                   <td className="n"><b>{pct(both?.skill)}</b></td>
                   <td className="n">{pct(both?.p, 1)}</td>
                   <td className="n">{pct(both?.vsUsda)}</td>
+                  <td className="n"><b>{pct(both?.vsNext)}</b></td>
                   <td className="n">{pct(find(r.commodity, r.region, "weather since 2000")?.skill)}</td>
                 </tr>);
             })}</tbody>

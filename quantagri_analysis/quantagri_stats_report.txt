@@ -1,4 +1,4 @@
-QuantAgri monthly report, 2027-01-01 22:09 UTC
+QuantAgri monthly report, 2027-01-01 22:14 UTC
 
 Newest complete month
   soy/buenos_aires_ar 2026-12: NDVI 0.440, z +0.8, q 0.49 (10 seasons)
@@ -11,17 +11,17 @@ Detrended NDVI against detrended yield, by month
   corn/illinois_us month 5: r -0.06, n 10, q 0.92
   corn/illinois_us month 6: r +0.79, n 10, q 0.08
   corn/illinois_us month 7: r +0.89, n 10, q 0.04
-  corn/illinois_us month 8: r -0.51, n 10, q 0.32
+  corn/illinois_us month 8: r -0.51, n 10, q 0.31
   corn/illinois_us month 9: r -0.53, n 9, q 0.33
   corn/indiana_us month 5: r -0.58, n 10, q 0.26
   corn/indiana_us month 6: r +0.67, n 10, q 0.18
   corn/indiana_us month 7: r +0.81, n 10, q 0.08
-  corn/indiana_us month 8: r -0.28, n 10, q 0.60
+  corn/indiana_us month 8: r -0.28, n 10, q 0.61
   corn/indiana_us month 9: r -0.69, n 9, q 0.20
-  corn/iowa_us month 5: r +0.24, n 10, q 0.66
+  corn/iowa_us month 5: r +0.24, n 10, q 0.67
   corn/iowa_us month 6: r +0.03, n 10, q 0.95
   corn/iowa_us month 7: r -0.16, n 10, q 0.80
-  corn/iowa_us month 8: r +0.61, n 10, q 0.24
+  corn/iowa_us month 8: r +0.61, n 10, q 0.23
   corn/iowa_us month 9: r +0.07, n 10, q 0.92
   corn/mato_grosso_br month 2: r -0.84, n 9, q 0.08
   corn/mato_grosso_br month 3: r +0.49, n 9, q 0.34
@@ -29,45 +29,45 @@ Detrended NDVI against detrended yield, by month
   corn/mato_grosso_br month 5: r +0.50, n 10, q 0.33
   corn/mato_grosso_br month 6: r +0.45, n 10, q 0.34
   corn/mato_grosso_br month 7: r +0.54, n 10, q 0.28
-  corn/mato_grosso_br month 8: r +0.62, n 10, q 0.24
+  corn/mato_grosso_br month 8: r +0.62, n 10, q 0.23
   corn/minnesota_us month 5: r -0.39, n 10, q 0.45
   corn/minnesota_us month 6: r -0.07, n 10, q 0.92
-  corn/minnesota_us month 7: r +0.72, n 10, q 0.13
+  corn/minnesota_us month 7: r +0.72, n 10, q 0.14
   corn/minnesota_us month 8: r +0.59, n 10, q 0.25
   corn/minnesota_us month 9: r -0.03, n 10, q 0.95
-  corn/nebraska_us month 5: r +0.79, n 9, q 0.11
-  corn/nebraska_us month 6: r +0.52, n 9, q 0.33
-  corn/nebraska_us month 7: r +0.63, n 9, q 0.25
-  corn/nebraska_us month 8: r +0.77, n 9, q 0.12
-  corn/nebraska_us month 9: r +0.30, n 9, q 0.60
+  corn/nebraska_us month 5: r +0.72, n 10, q 0.14
+  corn/nebraska_us month 6: r +0.63, n 10, q 0.23
+  corn/nebraska_us month 7: r +0.70, n 10, q 0.16
+  corn/nebraska_us month 8: r +0.64, n 10, q 0.22
+  corn/nebraska_us month 9: r +0.15, n 10, q 0.80
   corn/ohio_us month 5: r -0.49, n 9, q 0.34
   corn/ohio_us month 6: r +0.31, n 10, q 0.57
   corn/ohio_us month 7: r +0.47, n 10, q 0.33
   corn/ohio_us month 8: r +0.69, n 10, q 0.16
   corn/ohio_us month 9: r +0.02, n 9, q 0.95
   soy/illinois_us month 5: r -0.34, n 10, q 0.51
-  soy/illinois_us month 6: r +0.73, n 10, q 0.12
+  soy/illinois_us month 6: r +0.73, n 10, q 0.13
   soy/illinois_us month 7: r +0.82, n 10, q 0.08
   soy/illinois_us month 8: r -0.03, n 10, q 0.95
-  soy/illinois_us month 9: r -0.61, n 10, q 0.24
+  soy/illinois_us month 9: r -0.61, n 10, q 0.23
   soy/illinois_us month 10: r -0.46, n 10, q 0.34
-  soy/illinois_us month 11: r +0.93, n 6, q 0.11
+  soy/illinois_us month 11: r +0.93, n 6, q 0.12
   soy/indiana_us month 5: r -0.38, n 10, q 0.45
   soy/indiana_us month 6: r +0.38, n 10, q 0.45
   soy/indiana_us month 7: r +0.81, n 10, q 0.08
   soy/indiana_us month 8: r +0.55, n 10, q 0.28
   soy/indiana_us month 9: r -0.51, n 9, q 0.33
   soy/indiana_us month 10: r -0.53, n 9, q 0.33
-  soy/iowa_us month 5: r +0.63, n 10, q 0.23
+  soy/iowa_us month 5: r +0.63, n 10, q 0.22
   soy/iowa_us month 6: r +0.11, n 10, q 0.85
   soy/iowa_us month 7: r +0.45, n 10, q 0.34
   soy/iowa_us month 8: r +0.49, n 10, q 0.33
   soy/iowa_us month 9: r -0.23, n 10, q 0.68
-  soy/iowa_us month 10: r +0.19, n 9, q 0.78
+  soy/iowa_us month 10: r +0.19, n 9, q 0.79
   soy/iowa_us month 11: r +0.38, n 7, q 0.60
   soy/mato_grosso_br month 1: r +0.39, n 10, q 0.45
   soy/mato_grosso_br month 2: r -0.13, n 9, q 0.85
-  soy/mato_grosso_br month 3: r -0.52, n 10, q 0.32
+  soy/mato_grosso_br month 3: r -0.52, n 10, q 0.31
   soy/mato_grosso_br month 4: r +0.36, n 8, q 0.57
   soy/mato_grosso_br month 10: r -0.36, n 10, q 0.48
   soy/mato_grosso_br month 11: r +0.15, n 10, q 0.80
@@ -76,18 +76,18 @@ Detrended NDVI against detrended yield, by month
   soy/minnesota_us month 6: r +0.47, n 10, q 0.34
   soy/minnesota_us month 7: r +0.77, n 10, q 0.09
   soy/minnesota_us month 8: r +0.58, n 10, q 0.26
-  soy/minnesota_us month 9: r -0.25, n 10, q 0.65
+  soy/minnesota_us month 9: r -0.25, n 10, q 0.66
   soy/minnesota_us month 10: r -0.55, n 10, q 0.28
   soy/minnesota_us month 11: r -0.73, n 7, q 0.26
   soy/nebraska_us month 5: r +0.59, n 10, q 0.25
-  soy/nebraska_us month 6: r +0.26, n 10, q 0.62
+  soy/nebraska_us month 6: r +0.26, n 10, q 0.63
   soy/nebraska_us month 7: r +0.48, n 10, q 0.33
   soy/nebraska_us month 8: r +0.84, n 10, q 0.07
   soy/nebraska_us month 9: r +0.16, n 10, q 0.80
   soy/nebraska_us month 10: r +0.58, n 9, q 0.28
-  soy/nebraska_us month 11: r +0.66, n 7, q 0.32
+  soy/nebraska_us month 11: r +0.66, n 7, q 0.31
   wheat/colorado_us month 3: r +0.49, n 10, q 0.33
-  wheat/colorado_us month 4: r +0.61, n 10, q 0.25
+  wheat/colorado_us month 4: r +0.61, n 10, q 0.23
   wheat/colorado_us month 5: r +0.85, n 10, q 0.07
   wheat/colorado_us month 6: r +0.78, n 10, q 0.09
   wheat/colorado_us month 7: r +0.79, n 10, q 0.08
@@ -98,6 +98,6 @@ Detrended NDVI against detrended yield, by month
   wheat/oklahoma_us month 2: r +0.67, n 10, q 0.18
   wheat/oklahoma_us month 3: r +0.67, n 10, q 0.18
   wheat/oklahoma_us month 4: r +0.93, n 10, q 0.01
-  wheat/oklahoma_us month 5: r +0.57, n 10, q 0.27
+  wheat/oklahoma_us month 5: r +0.57, n 10, q 0.26
   wheat/oklahoma_us month 6: r -0.11, n 10, q 0.85
-  wheat/oklahoma_us month 7: r -0.30, n 9, q 0.60
+  wheat/oklahoma_us month 7: r -0.30, n 9, q 0.61

@@ -1,0 +1,6 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+wheat,saskatchewan_ca,2016,2016,5,May 2016,0.2062,0.2207,0.0063,-0.2221,0.00235,0.467,2,3
+wheat,saskatchewan_ca,2016,2016,6,Jun 2016,0.5188,0.6444,0.0141,0.067,0.01361,0.557,2,3
+wheat,saskatchewan_ca,2016,2016,7,Jul 2016,0.7516,0.7576,0.0093,0.403,0.00245,0.501,2,3
+wheat,saskatchewan_ca,2016,2016,8,Aug 2016,0.4692,0.5565,0.0177,0.1191,-0.01118,0.337,2,3
+wheat,saskatchewan_ca,2016,2016,9,Sep 2016,0.2881,0.3028,0.0065,-0.1072,-0.00343,0.56,2,3

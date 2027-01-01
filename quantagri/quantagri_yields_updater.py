@@ -41,8 +41,8 @@ FINAL_FROM = {"corn": (1, 1, 20), "soy": (1, 1, 20), "wheat": (0, 10, 5)}
 AREAS = {"corn": "CORN, GRAIN - ACRES HARVESTED", "soy": "SOYBEANS - ACRES HARVESTED", "wheat": "WHEAT, WINTER - ACRES HARVESTED"}
 COUNTY_COLUMNS = ["commodity", "region_id", "fips", "year", "yield", "harvested_acres"]
 CONAB_URL = "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaGraos.txt"
-ARGENTINA_URL = "https://datos.gob.ar/api/3/action/package_show"
-ARGENTINA_SET = "agroindustria-soja---siembra-cosecha-produccion-rendimiento"
+ARGENTINA = (("https://datos.magyp.gob.ar/api/3/action/package_show", "soja-siembra-cosecha-produccion-rendimiento"),
+             ("https://datos.gob.ar/api/3/action/package_show", "agroindustria-soja---siembra-cosecha-produccion-rendimiento"))
 MONTHS = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
 
 
@@ -174,15 +174,21 @@ def brazil(today: str = None) -> pd.DataFrame:
 
 
 def argentina() -> pd.DataFrame:
-    for r in get(ARGENTINA_URL, id=ARGENTINA_SET).json()["result"]["resources"]:
-        if r["format"].upper() != "CSV":
-            continue
-        text = get(r["url"]).content.decode("utf-8", "replace")
-        head = text[:400].lower()
-        name = r["name"].lower()
-        if "departamento" in head and "1ra" not in name and "2da" not in name:
-            return parse_argentina(text)
-    raise RuntimeError("No department-level soybean file found")
+    """From the ministry's own portal, else the national one."""
+    errors = []
+    for url, dataset in ARGENTINA:
+        try:
+            for r in get(url, id=dataset).json()["result"]["resources"]:
+                name = r["name"].lower()
+                if r["format"].upper() != "CSV" or "1ra" in name or "2da" in name:
+                    continue
+                text = get(r["url"]).content.decode("utf-8-sig", "replace")
+                if "departamento" in text[:400].lower():
+                    return parse_argentina(text)
+            errors.append("no department-level file")
+        except Exception as e:
+            errors.append(f"{type(e).__name__} {str(e)[:120]}")
+    raise RuntimeError("; ".join(errors))
 
 
 def replace_region(yields: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:

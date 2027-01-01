@@ -41,6 +41,8 @@ MIN_STATE_AREA = 0.5       # share of a state's harvested area the predictors mu
 
 def key_month_ndvi(rows: pd.DataFrame, months: list) -> pd.Series:
     """{(fips, season): mean NDVI over the key months}, only where every key month was seen."""
+    if rows.empty:
+        return pd.Series(dtype=float)
     d = current_method(rows)
     d = d[d["cover"] >= MIN_COVER]
     if d.empty:
@@ -76,7 +78,7 @@ class Panel:
             f = key_month_weather(monthly, cells, months)
             f = f[f.index.get_level_values(0).isin(mine.index.get_level_values(0))]
             n = key_month_ndvi(ndvi_files.get(s.region_id, pd.DataFrame()), months).rename("ndvi")
-            n.index = n.index.set_names(["fips", "year"]) if len(n) else f.index[:0]
+            n.index = n.index.set_names(["fips", "year"]) if len(n) else mine.index[:0]
             d = mine[["yield", "harvested_acres"]].join([f, n], how="outer")
             frames.append(d.assign(region_id=s.region_id))
         d = pd.concat(frames) if frames else pd.DataFrame()

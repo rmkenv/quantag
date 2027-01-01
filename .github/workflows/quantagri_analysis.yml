@@ -33,6 +33,7 @@ jobs:
         run: python quantagri/quantagri_backtest.py
       - run: python quantagri/quantagri_monthly_analysis.py
       - name: Commit
+        if: always()     # keep what was fetched even if a later step failed
         run: |
           git config user.name "QuantAgri Bot"
           git config user.email "actions@github.com"

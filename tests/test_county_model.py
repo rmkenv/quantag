@@ -142,3 +142,12 @@ def test_backtest_shorts_a_big_crop_and_pays_costs():
 @pytest.mark.parametrize("r, low, high", [([.05] * 12, 0, .01), ([.05, -.05] * 6, .3, .8)])
 def test_sign_flip(r, low, high):
     assert low <= bt.sign_flip_p(np.array(r)) <= high
+
+
+def test_weather_model_runs_before_any_ndvi_exists():
+    data = world()
+    data["ndvi_files"] = {}
+    p = cm.Panel("corn", **data)
+    assert cm.evaluate(p, cm.SETS["both"], 9)["iowa_us"] == {"n_seasons": 0}
+    assert cm.evaluate(p, cm.SETS["weather"], 9)["iowa_us"]["n_seasons"] == 26
+    assert set(cm.report({"corn": p}, 9).model) == {"weather since 2000"}

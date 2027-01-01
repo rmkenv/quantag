@@ -1,5 +1,7 @@
 strategy,commodity,trades,first_year,last_year,won,mean_net_return,worst,p_value
 perfect foresight,corn,26,2000,2025,0.654,0.0382,-0.1083,0.014
+NDVI and weather,corn,5,2021,2025,0.2,-0.0122,-0.0412,0.911
 weather only,corn,16,2010,2025,0.625,0.0037,-0.1255,0.387
 perfect foresight,soy,26,2000,2025,0.538,0.0255,-0.0776,0.052
+NDVI and weather,soy,5,2021,2025,0.6,0.0106,-0.0392,0.305
 weather only,soy,16,2010,2025,0.688,0.0219,-0.0595,0.073

@@ -32,7 +32,7 @@ def build_season_features(df: pd.DataFrame, commodity: str, region_id: str) -> p
 
     rows = []
     for season_year, grp in sub.groupby("season_year"):
-        grp = grp.sort_values("month")
+        grp = grp.sort_values([c for c in ("year", "month") if c in grp])
 
         ndvi   = grp["ndvi_mean"].dropna()
         ndvi_x = grp["ndvi_max"].dropna()

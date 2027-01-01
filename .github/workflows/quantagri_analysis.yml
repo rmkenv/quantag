@@ -30,6 +30,7 @@ jobs:
       - name: Update official yields from USDA/CONAB APIs
         env:
           PYTHONPATH: quantagri
+          NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: |
           python quantagri/quantagri_yields_updater.py \
             --yields_csv official_yields.csv

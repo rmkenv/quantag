@@ -22,11 +22,11 @@ quantag/
 │   ├── quantagri_spectral_velocity_pc.py   ← Sentinel-2 STAC query, cloud mask, NDVI/LSWI composites
 │   ├── quantagri_commodity_config.py       ← 12 growing season configs
 │   ├── quantagri_metrics_engine_pc.py      ← NDVI/LSWI/velocity/SAR metrics engine
-│   ├── quantagri_batch_runner_pc.py        ← Historical batch runner
 │   ├── quantagri_live_monitor.py           ← Daily live monitor
 │   ├── quantagri_historical_monthly.py     ← 10-year historical monthly aggregator
-│   ├── quantagri_backtest_aggregator.py    ← Excel workbook builder
-│   ├── quantagri_yields_updater.py         ← Auto-updates official_yields.csv from USDA/CONAB APIs
+│   ├── quantagri_radiometry.py             ← Finds stored rows with the 2022 offset
+│   ├── quantagri_merge_live.py             ← Merges daily jobs, finds new alerts
+│   ├── quantagri_yields_updater.py         ← State yields from USDA NASS Quick Stats
 │   ├── quantagri_monthly_analysis.py       ← Monthly aggregation + statistical analysis
 │   │
 │   └── ml/                                 ← ML signal engine
@@ -60,12 +60,44 @@ quantag/
 │   ├── quantagri_correlations.csv          ← R² by month for each commodity/region
 │   └── quantagri_stats_report.txt          ← Human-readable summary report
 │
+├── web/                                    ← Next.js dashboard for Vercel
+├── tests/                                  ← Offline tests: pytest tests
 ├── ml_models/                              ← Persisted trained models (auto-updated daily)
 │   └── .gitkeep
 │
 ├── official_yields.csv                     ← USDA/CONAB yield forecasts
 └── requirements.txt                        ← Python dependencies
 ```
+
+---
+
+## Upgrading to pipeline version 2
+
+Version 1 never removed the +1000 offset ESA added to Sentinel-2 data on
+25 January 2022, so its NDVI from 2022 on reads about 0.2 low. Version 2 fixes
+this and marks its rows with `pipeline_version`. After merging:
+
+1. Run **QuantAgri Historical Monthly** for `soy`, `wheat`, `corn`, then `cotton`.
+   Only affected and missing seasons are processed.
+2. Add a free [NASS key](https://quickstats.nass.usda.gov/api) as the repository
+   secret `NASS_API_KEY`, then run **QuantAgri Monthly Analysis**.
+3. Enter yields for Mato Grosso, Rostov, Texas and Xinjiang by hand in
+   `official_yields.csv` and fill in `source`. Rows without a source are ignored.
+
+Until then signals are withheld and z-scores are blank where fewer than four
+comparable seasons exist.
+
+## Dashboard
+
+`web/` is a Next.js app that reads the CSVs in this repository and refreshes
+hourly. It needs no database and no keys.
+
+1. In Vercel, choose **Add New > Project** and import this repository.
+2. Set **Root Directory** to `web`, then deploy.
+
+Locally: `cd web && npm install && npm run dev`. `npm run snapshot` refreshes
+the stored copy it uses when GitHub cannot be reached. If this repository becomes
+private, set `QUANTAG_DATA_BASE` to another location that serves the files.
 
 ---
 
@@ -183,7 +215,7 @@ This data is required before the ML models and z-score columns will populate.
 Runs automatically on the 1st of every month. Can also be triggered manually.
 
 **Step 1 — Yield updater**
-Hits USDA PSD API and CONAB API, updates `official_yields.csv` automatically.
+Reads state yields from USDA NASS Quick Stats (needs `NASS_API_KEY`) and records the source.
 Regions without a free API (Xinjiang cotton, Indian sugar, Rostov wheat) are flagged for manual update.
 
 **Step 2 — Monthly aggregation**
@@ -225,24 +257,20 @@ The `quantagri/ml/` layer runs automatically after each daily data merge and pro
 
 ### Conviction Score
 
-Each commodity/region gets a score from -4 to +4 built from four components:
+A region is scored only if its classifier beats guessing by 10 points when each
+season is held out in turn, has at least 8 seasons, and 60% of the season has
+passed. Otherwise the scorecard says `withheld` and gives the reason.
 
-| Component | Max contribution | Source |
-|-----------|-----------------|--------|
-| ML signal direction (LONG/SHORT) | ±2 | YieldSurpriseClassifier |
-| ML confidence (high/medium) | ±1 | Classifier probability |
-| Anomaly flag | +1 | IsolationForest score < -0.05 |
-| Z-score alignment | ±1 | Historical monthly analysis |
+| Component | Contribution |
+|-----------|--------------|
+| Direction (LONG or SHORT) | ±2 |
+| High confidence | ±1 |
+| Monthly z-score agrees, or contradicts | ±1 |
 
-| Score | Conviction | Action |
-|-------|-----------|--------|
-| ±4 | Maximum | Act with full size |
-| ±3 | Strong | Act with normal size |
-| ±2 | Moderate | Small position or wait |
-| ±1 | Weak lean | Watch only |
-| 0 | Neutral | Stay flat |
+"Beat" means above the average of the last three official yields, not above WASDE
+or a trade estimate. Anomalies are reported but not scored: they have no direction.
 
-A GitHub Issue is opened (email sent) whenever any commodity hits ±3 or ±4.
+---
 
 ### What the models tell you
 
@@ -338,7 +366,7 @@ One row per active region per day in `quantagri_live_results.csv`:
 | `commodity` | corn | Crop |
 | `region_id` | iowa_us | Region |
 | `current_ndvi` | 0.407 | Latest composite value |
-| `current_ndvi_velocity` | -0.0086 | dNDVI/day — rate of change |
+| `current_ndvi_velocity` | -0.0005 | dNDVI/day — rate of change |
 | `peak_ndvi` | 0.497 | Season high |
 | `peak_ndvi_date` | 2026-01-05 | Date peak was reached |
 | `tercile_mean_early/mid/late` | 0.372 / 0.480 / 0.454 | Season thirds |
@@ -352,19 +380,13 @@ One row per active region per day in `quantagri_live_results.csv`:
 
 ## Signal Scorecard — Column Reference
 
-One row per commodity/region in `quantagri_live/quantagri_signal_scorecard.csv`:
-
-| Column | Example | Notes |
-|--------|---------|-------|
-| `commodity` | corn | Crop |
-| `region_id` | iowa_us | Region |
-| `conviction_score` | +3 | -4 to +4 — the bottom line |
-| `conviction` | STRONG LONG 🟢 | Human-readable label |
-| `ml_signal` | LONG | LONG / SHORT / NEUTRAL |
-| `ml_beat_prob` | 0.76 | Probability of beating consensus |
-| `ml_confidence` | high | high / medium / low |
-| `anomaly_score` | -0.14 | Below -0.05 = flagged |
-| `yield_surprise` | +2.1 | bpa vs USDA |
+| Column | Notes |
+|--------|-------|
+| `status`, `reason` | `published`, or `withheld` and why |
+| `conviction_score`, `conviction` | -4 to +4 and its label, blank when withheld |
+| `ml_signal`, `ml_beat_prob`, `ml_confidence` | Classifier output |
+| `anomaly_score` | Below -0.05 is unusual |
+| `ndvi_zscore` | Newest month against comparable past seasons |
 
 ---
 
@@ -398,9 +420,9 @@ print(df.tail(10).to_string())
 Thresholds in `quantagri/quantagri_live_monitor.py`:
 ```python
 SURPRISE_ALERT_BPS = 1.5   # bpa absolute value
-VELOCITY_ALERT     = 0.015  # dNDVI/day
+VELOCITY_ALERT     = 0.005  # dNDVI/day
 ```
-When breached, GitHub opens an Issue and you receive an email notification.
+The first time a composite breaches one, GitHub opens an Issue and you receive an email notification.
 
 Strong ML signals (conviction ±3 or ±4) open a separate Issue with the full scorecard table.
 
@@ -408,7 +430,7 @@ Strong ML signals (conviction ±3 or ±4) open a separate Issue with the full sc
 
 ## Updating official_yields.csv
 
-The monthly analysis workflow updates yields automatically from USDA/CONAB APIs.
+The monthly analysis workflow updates Iowa, Illinois and Kansas from USDA NASS. Other regions are entered by hand, with a source.
 For manual updates after a major WASDE revision:
 
 1. Edit `official_yields.csv` in the repo root
@@ -464,7 +486,7 @@ Set automatically per commodity — no manual configuration needed.
 | Historical job times out | Re-run — resumes from where it left off, skips completed season-years |
 | Z-scores all blank in analysis | Run historical workflow first to build the baseline |
 | `yield_surprise` blank | Add current season year rows to `official_yields.csv` with forecast values |
-| ML models all show NEUTRAL | Needs 3+ seasons per commodity — run historical workflow first |
+| Signals withheld | See the `reason` column |
 | `lightgbm` not found in ML step | Added to workflow install step — re-run the daily workflow to pick up |
 | `ImportError: attempted relative import with no known parent package` | PYTHONPATH must be set to `${{ github.workspace }}/quantagri/ml` (not just `quantagri`) in the Train and Scorecard workflow steps |
 | Workflow not running at scheduled time | GitHub delays scheduled runs up to 30 min under load |

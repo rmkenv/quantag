@@ -63,8 +63,9 @@ from quantagri_commodity_config     import COMMODITY_SEASONS, GrowingSeason, get
 from quantagri_spectral_velocity_pc import (
     get_spectral_audit, spatial_mean,
     PC_STAC_URL, TARGET_EPSG, bbox_from_geometry,
-    COMPOSITE_FREQ, SCL_VALID
+    COMPOSITE_FREQ, SCL_VALID, PIPELINE_VERSION
 )
+from quantagri_radiometry            import is_offset_affected
 from quantagri_metrics_engine_pc    import (
     compute_peak_ndvi, compute_peak_lswi,
     compute_velocity_stats, compute_tercile_means,
@@ -80,11 +81,16 @@ DEFAULT_OUTPUT_DIR  = "./quantagri_live"
 STATE_FILE          = "monitor_state.json"   # tracks last-run timestamps
 LIVE_RESULTS_CSV    = "quantagri_live_results.csv"
 ALERTS_CSV          = "quantagri_live_alerts.csv"
+COMPOSITES_CSV      = "quantagri_composites.csv"   # full season series, rewritten each run
 LOG_FILE            = "quantagri_monitor.log"
 
 # Alert thresholds — trigger an alert row when surprise exceeds these
 SURPRISE_ALERT_BPS  = 1.5    # bpa — absolute value threshold
-VELOCITY_ALERT      = 0.015  # dNDVI/day — strong green-up or stress signal
+VELOCITY_ALERT      = 0.005  # dNDVI/day, about 0.08 per 16-day composite
+
+# Peak NDVI to date is always below the full-season peak early on, so a yield
+# comparison made too early reads bearish by construction.
+MIN_SEASON_PCT_FOR_YIELD = 60
 
 # Resolution for live monitoring — 100m is fast enough for daily checks
 # Change to 20 or 10 for higher fidelity (slower, more RAM)
@@ -244,6 +250,7 @@ def compute_season_to_date(
 def compute_live_metrics(
     season:          GrowingSeason,
     s_date:          str,
+    e_date:          str,
     today_str:       str,
     composites:      xr.Dataset,
     official_yields: Dict[int, float],
@@ -254,7 +261,8 @@ def compute_live_metrics(
     Compute all season-to-date metrics. Returns a flat dict ready for CSV.
     """
     now = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    current_year = pd.Timestamp(today_str).year
+    # Year the season STARTED, same convention as the historical files
+    season_year  = pd.Timestamp(s_date).year
 
     base = {
         'run_timestamp':  now,
@@ -262,14 +270,16 @@ def compute_live_metrics(
         'commodity':      season.commodity,
         'region_id':      season.region_id,
         'season_start':   s_date,
-        'season_year':    current_year,
+        'season_year':    season_year,
+        'pipeline_version': PIPELINE_VERSION,
     }
 
     df = spatial_mean(composites)
 
     days_in = (pd.Timestamp(today_str) - pd.Timestamp(s_date)).days
+    season_days = (pd.Timestamp(e_date) - pd.Timestamp(s_date)).days
     base['days_into_season']    = days_in
-    base['season_pct_elapsed']  = round(min(days_in / 180 * 100, 100), 1)
+    base['season_pct_elapsed']  = round(min(days_in / season_days * 100, 100), 1)
 
     peak_ndvi_d = compute_peak_ndvi(df)
     peak_lswi_d = compute_peak_lswi(df)
@@ -287,10 +297,11 @@ def compute_live_metrics(
         base['latest_composite_date'] = None
 
     surp_d = {}
-    if peak_ndvi_d.get('peak_ndvi') and len(historical_ndvi) >= 3:
+    if (peak_ndvi_d.get('peak_ndvi') and len(historical_ndvi) >= 3
+            and base['season_pct_elapsed'] >= MIN_SEASON_PCT_FOR_YIELD):
         surp_d = compute_yield_surprise(
             peak_ndvi        = peak_ndvi_d['peak_ndvi'],
-            year             = current_year,
+            year             = season_year,
             official_yields  = official_yields,
             historical_ndvi  = historical_ndvi
         )
@@ -303,7 +314,8 @@ def compute_live_metrics(
 
     base['n_composites_to_date'] = composites.time.size
 
-    return {**base, **peak_ndvi_d, **peak_lswi_d, **vel_d, **tercile_d, **surp_d}
+    row = {**base, **peak_ndvi_d, **peak_lswi_d, **vel_d, **tercile_d, **surp_d}
+    return row, df
 
 
 # ---------------------------------------------------------------------------
@@ -347,21 +359,46 @@ LIVE_COLUMNS = [
     'velocity_mean', 'velocity_max', 'velocity_min', 'velocity_std',
     'tercile_mean_early', 'tercile_mean_mid', 'tercile_mean_late',
     'rs_yield_proxy', 'official_forecast', 'yield_surprise', 'surprise_pct',
-    'calibration_r2', 'calibration_n',
+    'calibration_r2', 'calibration_n', 'pipeline_version',
 ]
 
 
 def append_live_row(row: dict, output_dir: str) -> None:
-    path         = os.path.join(output_dir, LIVE_RESULTS_CSV)
-    write_header = not os.path.exists(path)
-    extra_cols   = sorted(set(row.keys()) - set(LIVE_COLUMNS))
-    fieldnames   = LIVE_COLUMNS + extra_cols
+    """Add one row. Re-reads the file so new columns never misalign old rows."""
+    path = os.path.join(output_dir, LIVE_RESULTS_CSV)
+    new  = pd.DataFrame([row])
+    if os.path.exists(path):
+        new = pd.concat([pd.read_csv(path), new], ignore_index=True)
+    extra = sorted(set(new.columns) - set(LIVE_COLUMNS))
+    new.reindex(columns=LIVE_COLUMNS + extra).to_csv(path, index=False)
 
-    with open(path, 'a', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
-        if write_header:
-            w.writeheader()
-        w.writerow(row)
+
+def write_composites(row: dict, series: pd.DataFrame, output_dir: str) -> None:
+    """
+    Save the whole season-to-date composite series, replacing the previous
+    version of the same season. The live CSV only keeps the newest composite,
+    so a season curve could not be drawn from it reliably.
+    """
+    path = os.path.join(output_dir, COMPOSITES_CSV)
+    s    = series.dropna(subset=['NDVI'])
+    new  = pd.DataFrame({
+        'commodity':      row['commodity'],
+        'region_id':      row['region_id'],
+        'season_year':    row['season_year'],
+        'composite_date': pd.to_datetime(s['time']).dt.strftime('%Y-%m-%d'),
+        'ndvi':           s['NDVI'].round(4),
+        'lswi':           s['LSWI'].round(4),
+        'ndvi_velocity':  s['NDVI_velocity'].round(5),
+        'run_timestamp':  row['run_timestamp'],
+        'pipeline_version': row['pipeline_version'],
+    })
+    if os.path.exists(path):
+        old  = pd.read_csv(path)
+        same = ((old['commodity'] == row['commodity']) &
+                (old['region_id'] == row['region_id']) &
+                (old['season_year'] == row['season_year']))
+        new  = pd.concat([old[~same], new], ignore_index=True)
+    new.to_csv(path, index=False)
 
 
 def append_alert_rows(alerts: List[str], row: dict, output_dir: str) -> None:
@@ -403,30 +440,26 @@ def load_official_yields(csv_path: str) -> Dict:
             reg = r['region_id'].strip()
             y   = int(r['year'].strip())
             val = float(r['official_yield'].strip())
+            # 0.0 rows are placeholders, and rows without a source have not
+            # been traced to a published figure. Neither may calibrate a yield.
+            if val <= 0 or not (r.get('source') or '').strip():
+                continue
             data.setdefault(c, {}).setdefault(reg, {})[y] = val
     return data
 
 
 def get_historical_ndvi(
-    live_csv:  str,
-    commodity: str,
-    region_id: str
+    historical_csv: str,
+    commodity:      str,
+    region_id:      str
 ) -> Dict[int, float]:
-    """
-    Build historical peak NDVI lookup from past live_results rows.
-    Only uses rows where the season is complete (season_pct_elapsed >= 95).
-    """
-    if not os.path.exists(live_csv):
+    """Peak NDVI per past season, using only rows on the current radiometry."""
+    if not os.path.exists(historical_csv):
         return {}
-    df = pd.read_csv(live_csv)
-    df = df[
-        (df['commodity']          == commodity) &
-        (df['region_id']          == region_id) &
-        (df['season_pct_elapsed'] >= 95) &
-        (df['peak_ndvi'].notna())
-    ]
-    df = df.sort_values('run_timestamp').groupby('season_year').last().reset_index()
-    return dict(zip(df['season_year'].astype(int), df['peak_ndvi'].astype(float)))
+    df = pd.read_csv(historical_csv)
+    df = df[(df['commodity'] == commodity) & (df['region_id'] == region_id)]
+    df = df[~is_offset_affected(df)].dropna(subset=['ndvi_max'])
+    return {int(y): float(v) for y, v in df.groupby('season_year')['ndvi_max'].max().items()}
 
 
 # ---------------------------------------------------------------------------
@@ -437,6 +470,7 @@ def run_monitor(
     mode:          str,
     output_dir:    str,
     yield_csv:     str,
+    historical_csv: str      = 'quantagri_historical/quantagri_monthly_ALL.csv',
     backfill_days: int       = 8,
     commodities:   List[str] = None,
     resolution:    int       = LIVE_RESOLUTION_M,
@@ -469,8 +503,6 @@ def run_monitor(
 
     state      = load_state(output_dir)
     yield_data = load_official_yields(yield_csv)
-    live_csv   = os.path.join(output_dir, LIVE_RESULTS_CSV)
-
     active = get_active_seasons(today)
 
     if commodities:
@@ -517,11 +549,12 @@ def run_monitor(
         logger.info(f"  {composites.time.size} composites available")
 
         official_yields = yield_data.get(season.commodity, {}).get(season.region_id, {})
-        historical_ndvi = get_historical_ndvi(live_csv, season.commodity, season.region_id)
+        historical_ndvi = get_historical_ndvi(historical_csv, season.commodity, season.region_id)
 
-        row = compute_live_metrics(
+        row, series = compute_live_metrics(
             season          = season,
             s_date          = s_date,
+            e_date          = e_date,
             today_str       = today_str,
             composites      = composites,
             official_yields = official_yields,
@@ -540,6 +573,7 @@ def run_monitor(
         # Skip CSV writes and state updates in dry run / test mode
         if not dry_run:
             append_live_row(row, output_dir)
+            write_composites(row, series, output_dir)
 
             alerts = check_alerts(row)
             if alerts:
@@ -630,6 +664,9 @@ def parse_args():
     p.add_argument('--yield_csv',
                    default='./official_yields.csv',
                    help='Path to official_yields.csv')
+    p.add_argument('--historical_csv',
+                   default='quantagri_historical/quantagri_monthly_ALL.csv',
+                   help='Monthly history used to calibrate NDVI against yield')
     p.add_argument('--commodities',
                    nargs='+',
                    default=None,
@@ -658,6 +695,7 @@ if __name__ == '__main__':
         mode          = args.mode,
         output_dir    = args.output_dir,
         yield_csv     = args.yield_csv,
+        historical_csv = args.historical_csv,
         backfill_days = args.backfill_days,
         commodities   = args.commodities,
         resolution    = args.resolution,

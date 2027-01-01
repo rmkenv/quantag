@@ -52,6 +52,45 @@ WARMUP_DAYS    = 16
 #           8=MedCloud 9=HighCloud 10=Cirrus 11=Snow
 SCL_VALID      = [4, 5, 6, 7]
 
+# Written to every output row. Version 2 = reflectance offset removed and
+# velocity expressed per day. Rows without a version are version 1.
+PIPELINE_VERSION = 2
+
+# From processing baseline 04.00 (25 Jan 2022) ESA adds 1000 to every L2A band.
+# Planetary Computer serves the values as delivered, so we remove it here.
+S2_OFFSET_BASELINE = 4.0
+S2_OFFSET_DN       = 1000
+
+
+# ---------------------------------------------------------------------------
+# RADIOMETRIC HARMONISATION
+# ---------------------------------------------------------------------------
+
+def harmonize_offset(stack: xr.DataArray) -> xr.DataArray:
+    """
+    Remove the +1000 DN offset from scenes with processing baseline >= 04.00.
+
+    Without this, NDVI drops by about 0.2 from 2022 onwards and every
+    comparison across that date is wrong. Decided per scene from its own
+    baseline, because older acquisitions are also reprocessed over time.
+    """
+    name = 's2:processing_baseline'
+    if name not in stack.coords:
+        raise KeyError(f"{name} missing: cannot tell which scenes carry the offset")
+
+    baseline = np.atleast_1d(stack.coords[name].values).astype(float)
+    baseline = np.broadcast_to(baseline, (stack.sizes['time'],))
+    offset   = np.where(baseline >= S2_OFFSET_BASELINE, S2_OFFSET_DN, 0)
+
+    # Positional, not label-based: two scenes can share a timestamp.
+    shape  = [stack.sizes['time'] if d == 'time' else 1 for d in stack.dims]
+    is_scl = (stack.coords['band'].values == 'SCL')
+    bshape = [stack.sizes['band'] if d == 'band' else 1 for d in stack.dims]
+    per_cell = offset.reshape(shape) * (~is_scl).reshape(bshape)
+
+    shifted = (stack - per_cell).clip(min=0)
+    return shifted.where(stack > 0)          # DN 0 is no-data, keep it out
+
 
 # ---------------------------------------------------------------------------
 # BBOX HELPER
@@ -141,11 +180,13 @@ def build_composites(ds: xr.Dataset, freq: str = COMPOSITE_FREQ) -> xr.Dataset:
 
 def calculate_velocity(composites: xr.Dataset) -> xr.Dataset:
     """
-    Spectral velocity: v(t) = NDVI(t) - NDVI(t-1).
+    Spectral velocity per day: v(t) = (NDVI(t) - NDVI(t-1)) / days between.
     First timestep is NaN by design — no predecessor exists.
     xarray .diff() is the correct, safe way to do this (no off-by-one risk).
     """
-    composites['NDVI_velocity'] = composites['NDVI'].diff(dim='time', label='upper')
+    step = composites['NDVI'].diff(dim='time', label='upper')
+    days = composites['time'].diff(dim='time', label='upper') / np.timedelta64(1, 'D')
+    composites['NDVI_velocity'] = step / days
     return composites
 
 
@@ -233,6 +274,8 @@ def get_spectral_audit(
         rescale       = False,
         chunksize     = 1024,    # Dask chunk size — keeps memory predictable
     )
+
+    stack = harmonize_offset(stack)
 
     # stackstac returns a DataArray with band as a dimension
     # Convert to Dataset so bands are named variables (ds['B04'] etc.)

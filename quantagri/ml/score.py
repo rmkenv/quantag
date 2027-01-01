@@ -1,181 +1,135 @@
 """
-Signal scorer — combines ML outputs with historical z-scores
-into a single conviction score per commodity/region.
+Signal scorer: one conviction score per commodity and region, or an explicit
+"withheld" row saying why there is none.
 
-Score ranges:
-  +3  to +4  → Strong LONG  (high conviction, act)
-  +1  to +2  → Mild LONG    (monitor, consider small position)
-   0         → Neutral      (no edge)
-  -1  to -2  → Mild SHORT
-  -3  to -4  → Strong SHORT (high conviction, act)
+A score is published only when all of these hold:
+  - a trained classifier exists for the region
+  - it beats always guessing the commoner outcome, leaving one season out
+  - at least 60% of the season has passed, so features resemble full seasons
+
+Score, -4 to +4. Every part is signed in the direction of the signal:
+  direction (LONG or SHORT)    2
+  high confidence              1
+  monthly z-score agrees       1, or -1 if it contradicts
+
+An anomaly is reported but not scored: unusual does not mean bullish or bearish.
 """
-import pandas as pd
-import numpy as np
+import argparse
+import json
+import pickle
+import sys
 from pathlib import Path
 
+import pandas as pd
 
-def compute_signal_score(
-    live_csv: str = "quantagri_live/quantagri_live_results.csv",
-    analysis_csv: str = "quantagri_analysis/quantagri_monthly_summary.csv",
-    model_dir: str = "ml_models",
-) -> pd.DataFrame:
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-    live = pd.read_csv(live_csv)
+MIN_SEASON_PCT = 60
+MIN_SKILL      = 0.10      # accuracy above the base rate, leaving one season out
+LABELS = {4: "STRONG", 3: "STRONG", 2: "MILD", 1: "LEAN"}
 
-    # Load z-scores if available
-    zscore_available = Path(analysis_csv).exists()
-    if zscore_available:
-        analysis = pd.read_csv(analysis_csv)
 
-    rows = []
+def combine(signal: str, confidence: str, zscore) -> tuple[int, dict]:
+    """Return (score, components). Symmetric: LONG and SHORT mirror each other."""
+    sign = {"LONG": 1, "SHORT": -1}.get(signal, 0)
+    parts = {"ml_signal": 2 * sign, "ml_confidence": sign if confidence == "high" else 0, "zscore": 0}
+    if sign and zscore is not None and pd.notna(zscore) and abs(zscore) > 1.0:
+        # Agreement pushes away from zero, contradiction pulls towards it
+        parts["zscore"] = 1 if zscore > 0 else -1
+    return sum(parts.values()), parts
+
+
+def label(score: int) -> str:
+    if score == 0:
+        return "NEUTRAL"
+    return f"{LABELS[abs(score)]} {'LONG' if score > 0 else 'SHORT'}"
+
+
+def gate(meta: dict | None, season_pct: float) -> str | None:
+    """Reason to withhold the signal, or None when it may be published."""
+    clf = (meta or {}).get("metrics", {}).get("classifier", {})
+    if "loo_accuracy" not in clf:
+        return "No trained model"
+    if clf["loo_accuracy"] < clf["base_rate"] + MIN_SKILL:
+        return (f"Model has no skill: {clf['loo_accuracy']:.0%} correct on {clf['n_seasons']} "
+                f"held-out seasons, guessing gets {clf['base_rate']:.0%}")
+    if season_pct < MIN_SEASON_PCT:
+        return f"Too early: {season_pct:.0f}% of the season has passed"
+    return None
+
+
+def _load(path: Path, reader):
+    if not path.exists():
+        return None
+    with open(path, "rb") as f:
+        return reader(f)
+
+
+def _latest_zscore(analysis: pd.DataFrame | None, commodity: str, region: str):
+    if analysis is None or "ndvi_zscore" not in analysis:
+        return None
+    sub = analysis[(analysis.commodity == commodity) & (analysis.region_id == region)]
+    return None if sub.empty else sub.sort_values(["year", "month"])["ndvi_zscore"].iloc[-1]
+
+
+def compute_signal_score(live_csv, analysis_csv, model_dir, historical_csv) -> pd.DataFrame:
+    live     = pd.read_csv(live_csv)
+    analysis = pd.read_csv(analysis_csv) if Path(analysis_csv).exists() else None
+    models   = Path(model_dir)
+    rows     = []
 
     for (commodity, region), grp in live.groupby(["commodity", "region_id"]):
-        # Auto-detect date column in live CSV
-        live_date_col = next(
-            (c for c in ["as_of_date", "date", "year_month", "run_date"]
-             if c in grp.columns),
-            None
-        )
-        if live_date_col:
-            latest = grp.sort_values(live_date_col).iloc[-1]
-        else:
-            latest = grp.iloc[-1]
+        latest = grp.sort_values("as_of_date").iloc[-1]
+        stem   = f"{commodity}_{region}"
+        z      = _latest_zscore(analysis, commodity, region)
+        reason = gate(_load(models / f"{stem}_meta.json", json.load), latest["season_pct_elapsed"])
+        row = {
+            "commodity": commodity, "region_id": region, "as_of_date": latest["as_of_date"],
+            "status": "withheld" if reason else "published", "reason": reason or "",
+            "conviction_score": None, "conviction": "WITHHELD" if reason else None,
+            "ml_signal": None, "ml_beat_prob": None, "ml_confidence": None,
+            "anomaly_score": None, "ndvi_zscore": z,
+            "yield_surprise": latest.get("yield_surprise"),
+        }
+        if not reason:
+            from features import add_lagged_features, build_season_features
+            from phenology import PhenologyExtractor
+            from train import load_sat_data
 
-        score = 0
-        components = {}
-
-        # ── Component 1: ML signal direction (+/-2) ──────────────────────────
-        signal = latest.get("ml_signal", "NEUTRAL")
-        prob   = latest.get("ml_beat_probability", 0.5)
-
-        if signal == "LONG":
-            score += 2
-            components["ml_signal"] = "+2 (LONG)"
-        elif signal == "SHORT":
-            score -= 2
-            components["ml_signal"] = "-2 (SHORT)"
-        else:
-            components["ml_signal"] = "0 (NEUTRAL)"
-
-        # ── Component 2: ML confidence (+/-1) ────────────────────────────────
-        confidence = latest.get("ml_confidence", "low")
-        if confidence == "high":
-            score += (1 if signal == "LONG" else -1 if signal == "SHORT" else 0)
-            components["ml_confidence"] = f"±1 ({confidence})"
-        elif confidence == "medium":
-            components["ml_confidence"] = f"0 ({confidence} — no bonus)"
-        else:
-            components["ml_confidence"] = "0 (low)"
-
-        # ── Component 3: Anomaly flag (+1 if flagged, direction-adjusted) ────
-        anomaly_score = latest.get("ml_anomaly_score", 0.0)
-        if pd.notna(anomaly_score) and anomaly_score < -0.05:
-            bonus = 1 if signal in ("LONG", "SHORT") else 0
-            score += bonus
-            components["anomaly"] = f"+{bonus} (flagged, score={anomaly_score:.3f})"
-        else:
-            components["anomaly"] = "0 (normal)"
-
-        # ── Component 4: Z-score alignment (+/-1) ────────────────────────────
-        if zscore_available:
-            # Auto-detect date column in analysis CSV
-            date_col = next(
-                (c for c in ["as_of_date", "year_month", "month_label", "year", "date"]
-                 if c in analysis.columns),
-                None
-            )
-            z_sub = analysis[
-                (analysis.commodity == commodity) &
-                (analysis.region_id == region)
-            ]
-            if date_col:
-                z_sub = z_sub.sort_values(date_col).tail(1)
+            sat    = load_sat_data(live_csv, historical_csv)
+            feats  = add_lagged_features(build_season_features(sat, commodity, region))
+            pheno  = PhenologyExtractor().batch_extract(
+                sat[(sat.commodity == commodity) & (sat.region_id == region)])
+            feats  = feats.merge(pheno.drop(columns=["commodity", "region_id"]), on="season_year", how="left")
+            season = pd.to_datetime(latest["season_start"]).year
+            now    = feats[feats.season_year == season]
+            if now.empty:
+                row.update(status="withheld", conviction="WITHHELD",
+                           reason="This season has no usable features yet")
             else:
-                z_sub = z_sub.tail(1)
+                clf = _load(models / f"{stem}_classifier.pkl", pickle.load)
+                det = _load(models / f"{stem}_anomaly.pkl", pickle.load)
+                out = clf.predict_signal(now.iloc[-1])
+                score, parts = combine(out["signal"], out["confidence"], z)
+                row.update(conviction_score=score, conviction=label(score), ml_signal=out["signal"],
+                           ml_beat_prob=out["beat_probability"], ml_confidence=out["confidence"],
+                           anomaly_score=round(det.score(now.iloc[-1]), 3) if det else None,
+                           **{f"component_{k}": v for k, v in parts.items()})
+        rows.append(row)
 
-            if not z_sub.empty and "ndvi_zscore" in z_sub.columns:
-                z = float(z_sub["ndvi_zscore"].iloc[0])
-                if signal == "LONG" and z > 1.0:
-                    score += 1
-                    components["zscore"] = f"+1 (z={z:.2f}, confirms LONG)"
-                elif signal == "SHORT" and z < -1.0:
-                    score += 1
-                    components["zscore"] = f"+1 (z={z:.2f}, confirms SHORT)"
-                elif signal == "LONG" and z < -1.0:
-                    score -= 1
-                    components["zscore"] = f"-1 (z={z:.2f}, CONTRADICTS LONG)"
-                elif signal == "SHORT" and z > 1.0:
-                    score -= 1
-                    components["zscore"] = f"-1 (z={z:.2f}, CONTRADICTS SHORT)"
-                else:
-                    components["zscore"] = f"0 (z={z:.2f}, inconclusive)"
-            else:
-                components["zscore"] = "0 (no z-score data yet)"
-        else:
-            components["zscore"] = "0 (analysis CSV not found)"
-
-        # ── Conviction label ──────────────────────────────────────────────────
-        if score >= 3:
-            conviction = "STRONG LONG 🟢"
-        elif score == 2:
-            conviction = "MILD LONG 🟡"
-        elif score == 1:
-            conviction = "LEAN LONG"
-        elif score == 0:
-            conviction = "NEUTRAL ⚪"
-        elif score == -1:
-            conviction = "LEAN SHORT"
-        elif score == -2:
-            conviction = "MILD SHORT 🟡"
-        else:
-            conviction = "STRONG SHORT 🔴"
-
-        rows.append({
-            "commodity":        commodity,
-            "region_id":        region,
-            "as_of_date":       latest.get(live_date_col) if live_date_col else None,
-            "conviction_score": score,
-            "conviction":       conviction,
-            "ml_signal":        signal,
-            "ml_beat_prob":     round(float(prob), 3),
-            "ml_confidence":    confidence,
-            "anomaly_score":    round(float(anomaly_score), 3) if pd.notna(anomaly_score) else None,
-            "yield_surprise":   latest.get("yield_surprise"),
-            **{f"component_{k}": v for k, v in components.items()},
-        })
-
-    df = pd.DataFrame(rows).sort_values("conviction_score", key=abs, ascending=False)
-    return df
-
-
-def print_scorecard(df: pd.DataFrame):
-    print("\n" + "=" * 65)
-    print("  QUANTAGRI SIGNAL SCORECARD")
-    print("=" * 65)
-    for _, row in df.iterrows():
-        print(f"\n  {row.commodity.upper()} / {row.region_id}")
-        print(f"  {'─' * 40}")
-        print(f"  Conviction : {row.conviction}  (score: {row.conviction_score:+d} / 4)")
-        print(f"  ML Signal  : {row.ml_signal} | prob={row.ml_beat_prob} | {row.ml_confidence}")
-        print(f"  Anomaly    : {row.anomaly_score}")
-        print(f"  Surprise   : {row.yield_surprise} bpa")
-        for k, v in row.items():
-            if k.startswith("component_"):
-                label = k.replace("component_", "").replace("_", " ").title()
-                print(f"    {label:<14}: {v}")
-    print("\n" + "=" * 65)
+    return pd.DataFrame(rows).sort_values(["status", "commodity", "region_id"])
 
 
 if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--live_csv",     default="quantagri_live/quantagri_live_results.csv")
-    parser.add_argument("--analysis_csv", default="quantagri_analysis/quantagri_monthly_summary.csv")
-    parser.add_argument("--model_dir",    default="ml_models")
-    parser.add_argument("--output_csv",   default="quantagri_live/quantagri_signal_scorecard.csv")
-    args = parser.parse_args()
+    p = argparse.ArgumentParser()
+    p.add_argument("--live_csv",       default="quantagri_live/quantagri_live_results.csv")
+    p.add_argument("--analysis_csv",   default="quantagri_analysis/quantagri_monthly_summary.csv")
+    p.add_argument("--historical_csv", default="quantagri_historical/quantagri_monthly_ALL.csv")
+    p.add_argument("--model_dir",      default="ml_models")
+    p.add_argument("--output_csv",     default="quantagri_live/quantagri_signal_scorecard.csv")
+    a = p.parse_args()
 
-    df = compute_signal_score(args.live_csv, args.analysis_csv, args.model_dir)
-    df.to_csv(args.output_csv, index=False)
-    print_scorecard(df)
-    print(f"\nSaved to {args.output_csv}")
+    df = compute_signal_score(a.live_csv, a.analysis_csv, a.model_dir, a.historical_csv)
+    df.to_csv(a.output_csv, index=False)
+    print(df[["commodity", "region_id", "conviction", "reason"]].to_string(index=False))

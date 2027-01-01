@@ -26,6 +26,8 @@ import pandas as pd
 from scipy import stats
 from datetime import datetime
 
+from quantagri_radiometry import is_offset_affected
+
 warnings.filterwarnings('ignore')
 
 DEFAULT_LIVE_CSV       = 'quantagri_live/quantagri_live_results.csv'
@@ -33,6 +35,7 @@ DEFAULT_HISTORICAL_CSV = 'quantagri_historical/quantagri_monthly_ALL.csv'
 DEFAULT_YIELDS_CSV     = 'official_yields.csv'
 DEFAULT_OUTPUT_DIR     = 'quantagri_analysis'
 
+MIN_BASELINE_YEARS     = 4     # fewer comparable seasons than this: no z-score
 Z_ALERT_THRESHOLD      = 1.5   # flag if current NDVI z-score beyond ±1.5σ
 
 
@@ -48,8 +51,17 @@ def aggregate_live_to_monthly(live_df: pd.DataFrame) -> pd.DataFrame:
     """
     live_df = live_df.copy()
     live_df['as_of_date'] = pd.to_datetime(live_df['as_of_date'])
-    live_df['year']  = live_df['as_of_date'].dt.year
-    live_df['month'] = live_df['as_of_date'].dt.month
+    # A month belongs to the composites dated in it, as in the historical file.
+    # The run date lags the composite by up to 16 days.
+    comp = pd.to_datetime(live_df['latest_composite_date']).fillna(live_df['as_of_date'])
+    live_df['year']  = comp.dt.year
+    live_df['month'] = comp.dt.month
+    if 'pipeline_version' not in live_df:
+        live_df['pipeline_version'] = 1
+    live_df['pipeline_version'] = live_df['pipeline_version'].fillna(1)
+    # Version 1 stored the change per 16-day composite, not per day
+    v1 = live_df['pipeline_version'] < 2
+    live_df.loc[v1, 'current_ndvi_velocity'] /= 16
 
     agg_rows = []
     group_cols = ['commodity', 'region_id', 'year', 'month']
@@ -58,6 +70,10 @@ def aggregate_live_to_monthly(live_df: pd.DataFrame) -> pd.DataFrame:
         commodity, region_id, year, month = keys
         grp = grp.sort_values('as_of_date')
         last = grp.iloc[-1]
+        # Never average rows from two pipeline versions together
+        grp = grp[grp['pipeline_version'] == last['pipeline_version']]
+        # Each composite is recomputed daily; keep its most settled value
+        settled = grp.groupby('latest_composite_date').last()
 
         row = {
             'commodity':            commodity,
@@ -66,6 +82,9 @@ def aggregate_live_to_monthly(live_df: pd.DataFrame) -> pd.DataFrame:
             'month':                month,
             'month_label':          pd.Timestamp(year=year, month=month, day=1).strftime('%b %Y'),
             'n_observations':       len(grp),
+            'pipeline_version':     last['pipeline_version'],
+            'season_start':         last['season_start'],
+            'ndvi_composite_mean':  settled['current_ndvi'].mean(),
             'season_pct_elapsed':   last['season_pct_elapsed'],
 
             # NDVI — end of month value + intra-month stats
@@ -114,6 +133,10 @@ def compute_zscore_vs_historical(
     For each live monthly row, compute z-score of current NDVI
     vs the same commodity+region+month across all historical years.
     """
+    if historical is not None and not historical.empty:
+        historical = historical.assign(offset_affected=is_offset_affected(historical))
+    monthly_live = monthly_live.assign(offset_affected=is_offset_affected(monthly_live))
+
     if historical is None or historical.empty:
         monthly_live['ndvi_zscore']      = np.nan
         monthly_live['ndvi_pct_rank']    = np.nan
@@ -127,10 +150,12 @@ def compute_zscore_vs_historical(
         hist = historical[
             (historical['commodity']  == row['commodity']) &
             (historical['region_id']  == row['region_id']) &
-            (historical['month']      == row['month'])
+            (historical['month']      == row['month']) &
+            (historical['offset_affected'] == row['offset_affected']) &
+            (historical['season_year'] != pd.Timestamp(row['season_start']).year)
         ]['ndvi_mean'].dropna()
 
-        if len(hist) < 3:
+        if len(hist) < MIN_BASELINE_YEARS:
             results.append({**row, 'ndvi_zscore': np.nan, 'ndvi_pct_rank': np.nan,
                              'hist_ndvi_mean': np.nan, 'hist_ndvi_std': np.nan,
                              'hist_n_years': len(hist)})
@@ -138,8 +163,9 @@ def compute_zscore_vs_historical(
 
         mean = hist.mean()
         std  = hist.std()
-        z    = (row['ndvi_eom'] - mean) / std if std > 0 else 0.0
-        pct  = float(stats.percentileofscore(hist, row['ndvi_eom']))
+        # Monthly mean against monthly means, not a month-end value
+        z    = (row['ndvi_composite_mean'] - mean) / std if std > 0 else 0.0
+        pct  = float(stats.percentileofscore(hist, row['ndvi_composite_mean']))
 
         results.append({
             **row,
@@ -170,6 +196,17 @@ def run_trend_test(series: pd.Series) -> dict:
         return {'trend': trend, 'tau': round(tau, 3), 'p_value': round(p, 3)}
     except Exception:
         return {'trend': 'error', 'tau': np.nan, 'p_value': np.nan}
+
+
+def correlation_input(historical: pd.DataFrame) -> pd.DataFrame:
+    """Past seasons in the shape compute_yield_correlation expects."""
+    if historical is None or historical.empty:
+        return pd.DataFrame(columns=['commodity', 'region_id', 'year', 'month', 'ndvi_eom'])
+    h = historical[~is_offset_affected(historical)]
+    return pd.DataFrame({
+        'commodity': h['commodity'], 'region_id': h['region_id'],
+        'year': h['season_year'], 'month': h['month'], 'ndvi_eom': h['ndvi_mean'],
+    })
 
 
 def compute_yield_correlation(
@@ -289,7 +326,7 @@ def write_text_report(
 
     # --- Summary by commodity/region ---
     lines.append("\n[1] MONTHLY NDVI SUMMARY (latest month per region)\n")
-    latest = monthly.sort_values('month_label').groupby(
+    latest = monthly.sort_values(['year', 'month']).groupby(
         ['commodity', 'region_id']
     ).last().reset_index()
 
@@ -340,15 +377,15 @@ def write_text_report(
     # --- Velocity trend ---
     lines.append("\n[4] NDVI VELOCITY TREND (season direction)\n")
     for (commodity, region_id), grp in monthly.groupby(['commodity', 'region_id']):
-        vel = grp.sort_values('month')['velocity_eom'].dropna()
+        vel = grp.sort_values(['year', 'month'])['velocity_eom'].dropna()
         if len(vel) < 2:
             continue
         trend = run_trend_test(vel)
         latest_vel = vel.iloc[-1]
-        arrow = "↑" if latest_vel > 0.005 else "↓" if latest_vel < -0.005 else "→"
+        arrow = "↑" if latest_vel > 0.001 else "↓" if latest_vel < -0.001 else "→"
         lines.append(
             f"  {commodity:<8} {region_id:<22}  "
-            f"velocity={latest_vel:.5f} {arrow}  "
+            f"velocity={latest_vel:.5f}/day {arrow}  "
             f"trend={trend['trend']}  τ={trend['tau']}"
         )
 
@@ -388,6 +425,11 @@ def run_analysis(
     yields_df = pd.DataFrame()
     if os.path.exists(yields_csv):
         yields_df = pd.read_csv(yields_csv)
+        # Only figures traced to a publisher may be correlated
+        if 'source' in yields_df:
+            yields_df = yields_df[yields_df['source'].fillna('').str.strip() != '']
+        else:
+            yields_df = yields_df.iloc[0:0]
 
     # Step 1 — aggregate to monthly
     print("\n[1] Aggregating daily → monthly...")
@@ -400,7 +442,7 @@ def run_analysis(
 
     # Step 3 — yield correlation
     print("[3] Computing yield correlations...")
-    correlations = compute_yield_correlation(monthly, yields_df)
+    correlations = compute_yield_correlation(correlation_input(historical), yields_df)
 
     # Step 4 — anomalies
     print("[4] Detecting anomalies...")

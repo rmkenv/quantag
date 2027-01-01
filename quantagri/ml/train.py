@@ -28,6 +28,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from quantagri_radiometry import is_offset_affected
 from features import build_season_features, add_lagged_features
 from models import YieldModel
 from anomaly import AnomalyDetector
@@ -51,7 +54,7 @@ COMBOS = [
 ]
 
 MIN_SEASONS_YIELD_MODEL      = 3   # minimum seasons to train YieldModel
-MIN_SEASONS_CLASSIFIER       = 4   # minimum seasons to train classifier
+MIN_SEASONS_CLASSIFIER       = 8   # minimum seasons to train classifier
 MIN_SEASONS_ANOMALY          = 4   # minimum seasons to train anomaly detector
 RETRAIN_THRESHOLD_NEW_ROWS   = 5   # only retrain if this many new rows since last train
 
@@ -88,6 +91,9 @@ def load_sat_data(sat_csv: str, historical_csv: str | None) -> pd.DataFrame:
         raise FileNotFoundError("No satellite data found — cannot train")
 
     combined = pd.concat(frames, ignore_index=True)
+    affected = is_offset_affected(combined)
+    print(f"  Dropped {int(affected.sum())} rows that still carry the 2022 offset")
+    combined = combined[~affected]
 
     # Deduplicate — keep historical row if duplicate exists (more stable)
     combined = combined.drop_duplicates(
@@ -104,8 +110,20 @@ def _normalise_live_columns(df: pd.DataFrame) -> pd.DataFrame:
         "current_ndvi":          "ndvi_mean",
         "current_ndvi_velocity": "velocity_mean",
         "peak_ndvi":             "ndvi_max",
+        "current_lswi":          "lswi_mean",
+        "peak_lswi":             "lswi_max",
     }
+    # Live velocity_mean is a season average; drop it so the rename cannot
+    # leave two columns with one name (which crashed the concat below).
+    df = df.drop(columns=["velocity_mean"], errors="ignore")
     df = df.rename(columns={k: v for k, v in rename.items() if k in df.columns})
+
+    # Rows before pipeline version 2 stored the calendar year as season_year,
+    # which splits seasons that cross New Year. season_start is always right.
+    if "season_start" in df.columns:
+        df["season_year"] = pd.to_datetime(df["season_start"]).dt.year
+        when = pd.to_datetime(df["latest_composite_date"]).fillna(pd.to_datetime(df["as_of_date"]))
+        df["month"], df["year"] = when.dt.month, when.dt.year
 
     # Derive season_year and month from as_of_date if not present
     if "season_year" not in df.columns and "as_of_date" in df.columns:
@@ -128,7 +146,10 @@ def load_yield_data(yield_csv: str) -> pd.DataFrame:
     """Load official yields, drop placeholder zeros."""
     yld = pd.read_csv(yield_csv)
     yld = yld[yld["official_yield"] > 0].copy()
-    print(f"  Loaded yield CSV: {len(yld)} rows (after dropping zeros)")
+    if "source" not in yld.columns:
+        yld["source"] = ""
+    yld = yld[yld["source"].fillna("").str.strip() != ""]
+    print(f"  Loaded yield CSV: {len(yld)} rows with a source and a value")
     return yld
 
 
@@ -346,7 +367,10 @@ def train_all(
                         pickle.dump(clf, f)
 
                     combo_metrics["classifier"] = {
-                        "feature_importance": report.get("feature_importance", {})
+                        "feature_importance": report.get("feature_importance", {}),
+                        "n_seasons":    report["n_seasons"],
+                        "loo_accuracy": report["loo_accuracy"],
+                        "base_rate":    report["base_rate"],
                     }
                     print(f"  ✅ Classifier     : fitted")
                     # Print top 3 features

@@ -10,7 +10,23 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import classification_report
 from sklearn.model_selection import TimeSeriesSplit
 
-from .features import FEAT_COLS
+from features import FEAT_COLS
+
+
+def _loo_accuracy(X, y) -> float:
+    """Leave one season out. Compare with base_rate to see if there is skill."""
+    hits = 0
+    for i in range(len(y)):
+        keep = np.arange(len(y)) != i
+        if len(set(y[keep])) < 2:
+            hits += int(y[keep][0] == y[i])
+            continue
+        s = StandardScaler().fit(X[keep])
+        m = RandomForestClassifier(n_estimators=200, max_depth=4,
+                                   class_weight="balanced", random_state=42)
+        m.fit(s.transform(X[keep]), y[keep])
+        hits += int(m.predict(s.transform(X[i:i + 1]))[0] == y[i])
+    return hits / len(y)
 
 
 class YieldSurpriseClassifier:
@@ -75,6 +91,9 @@ class YieldSurpriseClassifier:
             trues.extend(y[test_idx])
 
         return {
+            "n_seasons": len(y),
+            "loo_accuracy": _loo_accuracy(X, y),
+            "base_rate": float(max(y.mean(), 1 - y.mean())),
             "report": classification_report(trues, preds, zero_division=0),
             "feature_importance": dict(zip(available_cols, self.clf.feature_importances_)),
         }

@@ -62,7 +62,7 @@ class PhenologyExtractor:
         for (commodity, region_id, season_year), grp in df.groupby(
             ["commodity", "region_id", "season_year"]
         ):
-            grp = grp.sort_values("month")
+            grp = grp.sort_values([c for c in ("year", "month") if c in grp])
             ndvi_col = "ndvi_mean" if "ndvi_mean" in grp.columns else "ndvi_mean_avg"
             if ndvi_col not in grp.columns:
                 continue

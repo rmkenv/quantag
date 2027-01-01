@@ -41,8 +41,9 @@ from quantagri_commodity_config import (
     COMMODITY_SEASONS, GrowingSeason, get_season_date_range, list_seasons
 )
 from quantagri_spectral_velocity_pc import (
-    get_spectral_audit, spatial_mean
+    get_spectral_audit, spatial_mean, PIPELINE_VERSION
 )
+from quantagri_radiometry import is_offset_affected
 
 # ---------------------------------------------------------------------------
 # CONFIG
@@ -120,6 +121,7 @@ def aggregate_by_month(
 
             # Coverage
             'n_composites':   len(group),
+            'pipeline_version': PIPELINE_VERSION,
         })
 
     return rows
@@ -134,21 +136,22 @@ MONTHLY_COLUMNS = [
     'ndvi_mean', 'ndvi_max', 'ndvi_min', 'ndvi_std',
     'lswi_mean', 'lswi_max',
     'velocity_mean', 'velocity_max', 'velocity_min',
-    'n_composites',
+    'n_composites', 'pipeline_version',
 ]
 
 
 def append_rows(rows: List[dict], path: str) -> None:
     if not rows:
         return
-    write_header = not os.path.exists(path)
-    extra = sorted(set(k for r in rows for k in r) - set(MONTHLY_COLUMNS))
-    fieldnames = MONTHLY_COLUMNS + extra
-    with open(path, 'a', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
-        if write_header:
-            w.writeheader()
-        w.writerows(rows)
+    new = pd.DataFrame(rows)
+    if os.path.exists(path):
+        old = pd.read_csv(path)
+        # Replace the season rather than append, so a re-run never duplicates
+        new = pd.concat([old[~old['season_year'].isin(new['season_year'])], new],
+                        ignore_index=True)
+    new = new.sort_values(['season_year', 'year', 'month'])
+    extra = sorted(set(new.columns) - set(MONTHLY_COLUMNS))
+    new.reindex(columns=MONTHLY_COLUMNS + extra).to_csv(path, index=False)
 
 
 def write_combined(output_dir: str) -> None:
@@ -184,7 +187,10 @@ def load_completed(output_dir: str) -> set:
             continue
         path = os.path.join(output_dir, fname)
         try:
-            df = pd.read_csv(path, usecols=['commodity', 'region_id', 'season_year'])
+            df = pd.read_csv(path)
+            # Seasons written before the offset fix count as not done
+            stale = df.loc[is_offset_affected(df), 'season_year'].unique()
+            df = df[~df['season_year'].isin(stale)]
             for _, row in df.drop_duplicates().iterrows():
                 done.add(f"{row['commodity']}__{row['region_id']}__{int(row['season_year'])}")
         except Exception:

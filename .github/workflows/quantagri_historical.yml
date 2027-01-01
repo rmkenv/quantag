@@ -43,14 +43,6 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Restore cache
-        uses: actions/cache@v4
-        with:
-          path: quantagri_historical/
-          key: historical-${{ github.event.inputs.commodity }}-${{ github.run_number }}
-          restore-keys: |
-            historical-${{ github.event.inputs.commodity }}-
-
       - name: Run historical monthly
         env:
           PYTHONPATH: quantagri

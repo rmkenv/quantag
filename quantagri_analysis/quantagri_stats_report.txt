@@ -1,11 +1,19 @@
-QuantAgri monthly report, 2027-01-01 20:28 UTC
+QuantAgri monthly report, 2027-01-01 20:40 UTC
 
 Newest complete month
-  soy/buenos_aires_ar 2026-12: NDVI 0.440, too few past seasons (3 seasons)
-  soy/mato_grosso_br 2026-12: NDVI 0.754, too few past seasons (2 seasons)
+  soy/buenos_aires_ar 2026-12: NDVI 0.440, z +0.7, q 0.55 (5 seasons)
+  soy/mato_grosso_br 2026-12: NDVI 0.754, z +0.6, q 0.55 (6 seasons)
   sugar/sao_paulo_br 2026-12: NDVI 0.599, too few past seasons (2 seasons)
 
 Unusual after correction (q <= 0.1): 0
 
 Detrended NDVI against detrended yield, by month
-  Needs 6 seasons with sourced yields.
+  wheat/colorado_us month 3: r +0.58, n 7, q 0.25
+  wheat/colorado_us month 4: r +0.81, n 7, q 0.10
+  wheat/colorado_us month 5: r +0.87, n 7, q 0.07
+  wheat/colorado_us month 6: r +0.80, n 7, q 0.10
+  wheat/colorado_us month 7: r +0.75, n 7, q 0.13
+  wheat/kansas_us month 3: r +0.65, n 7, q 0.21
+  wheat/kansas_us month 4: r +0.87, n 7, q 0.07
+  wheat/kansas_us month 5: r +0.99, n 8, q 0.00
+  wheat/kansas_us month 6: r +0.32, n 8, q 0.48

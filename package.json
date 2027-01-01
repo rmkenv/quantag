@@ -1,0 +1,12 @@
+{
+  "name": "quantag",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "workspaces": ["web"],
+  "scripts": {
+    "dev": "npm run dev --workspace web",
+    "build": "npm run build --workspace web",
+    "test": "npm test --workspace web"
+  },
+  "dependencies": { "next": "^16.5.3" }
+}

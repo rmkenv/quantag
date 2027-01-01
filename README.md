@@ -93,9 +93,9 @@ comparable seasons exist.
 hourly. It needs no database and no keys.
 
 1. In Vercel, choose **Add New > Project** and import this repository.
-2. Set **Root Directory** to `web`, then deploy.
+2. Deploy. The root `vercel.json` points Vercel at `web/`, so no settings are needed.
 
-Locally: `cd web && npm install && npm run dev`. `npm run snapshot` refreshes
+Locally: `npm install && npm run dev`. `npm run snapshot --workspace web` refreshes
 the stored copy it uses when GitHub cannot be reached. If this repository becomes
 private, set `QUANTAG_DATA_BASE` to another location that serves the files.
 

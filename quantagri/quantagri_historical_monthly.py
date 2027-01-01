@@ -10,6 +10,7 @@ season is saved as soon as it is measured.
 import argparse
 import glob
 import os
+import shutil
 import sys
 
 import pandas as pd
@@ -52,6 +53,24 @@ def write_combined(folder: str) -> None:
         pd.concat([pd.read_csv(f) for f in parts], ignore_index=True).to_csv(f"{folder}/quantagri_monthly_ALL.csv", index=False)
 
 
+def merge_regions(source: str, end_year: int, root: str = ".") -> None:
+    """
+    Bring in what the region jobs measured. They run for hours, so the daily
+    monitor may have added the current season meanwhile: keep those rows.
+    """
+    for path in sorted(glob.glob(f"{source}/*/*.csv")):
+        folder, name = path.split(os.sep)[-2:]
+        target = os.path.join(root, folder, name)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        if folder == "quantagri_tiles" and os.path.exists(target):
+            new, held = pd.read_csv(path), pd.read_csv(target)
+            new = new[(new["season_year"] <= end_year) | ~new["season_year"].isin(held["season_year"])]
+            held = held[~held["season_year"].isin(new["season_year"])]
+            pd.concat([held, new]).sort_values(["season_year", "window", "tile"]).to_csv(target, index=False)
+        else:
+            shutil.copy(path, target)
+
+
 def run(commodities, regions, start_year: int, end_year: int, folder: str, today: str) -> int:
     os.makedirs(folder, exist_ok=True)
     failed = 0
@@ -87,9 +106,12 @@ if __name__ == "__main__":
     p.add_argument("--commodities", nargs="+")
     p.add_argument("--regions", nargs="+")
     p.add_argument("--combine_only", action="store_true", help="Rebuild the ALL file and stop")
+    p.add_argument("--merge_from", help="Folder of region job outputs to bring in first")
     p.add_argument("--output_dir", default="quantagri_historical")
     a = p.parse_args()
-    if a.combine_only:
+    if a.merge_from:
+        merge_regions(a.merge_from, a.end_year)
+    if a.combine_only or a.merge_from:
         write_combined(a.output_dir)
         sys.exit(0)
     bad = run(a.commodities, a.regions, a.start_year, a.end_year, a.output_dir, pd.Timestamp.now("UTC").strftime("%Y-%m-%d"))

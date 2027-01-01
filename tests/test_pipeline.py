@@ -331,3 +331,15 @@ def test_nass_separates_finals_from_forecasts():
                         {"commodity": "soy", "region_id": "x", "year": 2022, "official_yield": 50, "source": ""}])
     y, f = update(old, pd.DataFrame(columns=["commodity", "region_id", "year", "month", "forecast"]), "corn", "iowa_us", records)
     assert sorted(y.official_yield) == [50, 211] and len(f) == 2
+
+
+def test_region_jobs_keep_the_season_the_daily_monitor_added(tmp_path):
+    from quantagri_historical_monthly import merge_regions
+    row = lambda y, v: {"season_year": y, "window": 0, "tile": "15TUG", "ndvi": v}
+    for folder, rows in (("main", [row(2024, .1), row(2026, .9)]), ("jobs", [row(2024, .5), row(2025, .6), row(2026, .2)])):
+        d = tmp_path / folder / "quantagri_tiles"
+        d.mkdir(parents=True)
+        pd.DataFrame(rows).to_csv(d / "soy_x.csv", index=False)
+    merge_regions(str(tmp_path / "jobs"), 2025, str(tmp_path / "main"))
+    out = pd.read_csv(tmp_path / "main/quantagri_tiles/soy_x.csv")
+    assert dict(zip(out.season_year, out.ndvi)) == {2024: .5, 2025: .6, 2026: .9}

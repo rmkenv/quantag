@@ -48,6 +48,8 @@ jobs:
     if: always()
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # not the commit this run started from, which may be hours old
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

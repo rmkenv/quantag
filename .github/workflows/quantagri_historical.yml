@@ -56,6 +56,8 @@ jobs:
     if: always()
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # not the commit this run started from, which may be hours old
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -67,10 +69,11 @@ jobs:
           pattern: region-*
           merge-multiple: true
       - name: Merge and score
+        env:
+          END: ${{ inputs.end_year }}
         run: |
-          cp -r regions/* .
+          python quantagri/quantagri_historical_monthly.py --merge_from regions --end_year "$END"
           rm -rf regions
-          python quantagri/quantagri_historical_monthly.py --combine_only
           python quantagri/quantagri_yield_model.py
           python quantagri/quantagri_monthly_analysis.py
       - name: Commit

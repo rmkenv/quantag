@@ -1,0 +1,11 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+corn,minnesota_us,2016,2016,5,May 2016,0.4271,0.4638,0.0188,-0.0769,0.00557,0.509,2,3
+corn,minnesota_us,2016,2016,6,Jun 2016,0.6829,0.7312,0.0202,0.1725,0.00769,0.333,2,3
+corn,minnesota_us,2016,2016,7,Jul 2016,0.8056,0.8191,0.0101,0.3316,0.00047,0.382,2,3
+corn,minnesota_us,2016,2016,8,Aug 2016,0.7805,0.8032,0.0077,0.2968,-0.00084,0.569,2,3
+corn,minnesota_us,2016,2016,9,Sep 2016,0.6463,0.6463,0.0301,0.1241,-0.00448,0.268,1,3
+corn,minnesota_us,2017,2017,5,May 2017,0.4234,0.4234,0.0174,-0.0846,,0.539,1,3
+corn,minnesota_us,2017,2017,6,Jun 2017,0.6664,0.7241,0.0281,0.1638,0.00682,0.559,2,3
+corn,minnesota_us,2017,2017,7,Jul 2017,0.7904,0.8019,0.0126,0.3069,0.0023,0.683,2,3
+corn,minnesota_us,2017,2017,8,Aug 2017,0.7845,0.7941,0.0133,0.3204,-0.00087,0.463,2,3
+corn,minnesota_us,2017,2017,9,Sep 2017,0.6709,0.717,0.0166,0.1706,-0.00528,0.558,2,3

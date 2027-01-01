@@ -47,12 +47,10 @@ class GrowingSeason:
     end_month    : int
     hemisphere   : str = 'N'
     notes        : str = ''
+    boundary     : str = ''     # id in region_boundaries.geojson
 
     def crosses_year(self) -> bool:
         return self.end_month < self.start_month
-
-    def to_ee_geometry(self):
-        raise NotImplementedError("GEE not used in PC version. Use season.geometry tuple directly.")
 
 
 # ---------------------------------------------------------------------------
@@ -66,7 +64,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     # -----------------------------------------------------------------------
     GrowingSeason(
         label='Corn — Iowa (US Corn Belt)',
-        commodity='corn', region_id='iowa_us',
+        commodity='corn', region_id='iowa_us', boundary='iowa',
         geometry=(40.5, -96.7, 43.5, -90.1),
         start_month=5, end_month=9, hemisphere='N',
         notes=(
@@ -76,7 +74,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     ),
     GrowingSeason(
         label='Corn — Illinois (US Corn Belt)',
-        commodity='corn', region_id='illinois_us',
+        commodity='corn', region_id='illinois_us', boundary='illinois',
         geometry=(37.0, -91.5, 42.5, -87.5),
         start_month=5, end_month=9, hemisphere='N',
         notes=(
@@ -90,7 +88,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     # -----------------------------------------------------------------------
     GrowingSeason(
         label='Soy — Mato Grosso Principal (Safra)',
-        commodity='soy', region_id='mato_grosso_br',
+        commodity='soy', region_id='mato_grosso_br', boundary='mato_grosso',
         geometry=(-18.0, -61.0, -7.0, -50.0),
         start_month=10, end_month=3, hemisphere='S',
         notes=(
@@ -100,7 +98,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     ),
     GrowingSeason(
         label='Soy — Illinois (US)',
-        commodity='soy', region_id='illinois_us',
+        commodity='soy', region_id='illinois_us', boundary='illinois',
         geometry=(37.0, -91.5, 42.5, -87.5),
         start_month=5, end_month=10, hemisphere='N',
         notes=(
@@ -114,7 +112,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     # -----------------------------------------------------------------------
     GrowingSeason(
         label='Wheat — Kansas HRW (US)',
-        commodity='wheat', region_id='kansas_us',
+        commodity='wheat', region_id='kansas_us', boundary='kansas',
         geometry=(37.0, -102.0, 40.0, -94.6),
         start_month=3, end_month=6, hemisphere='N',
         notes=(
@@ -124,7 +122,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     ),
     GrowingSeason(
         label='Wheat — Rostov Oblast (Black Sea)',
-        commodity='wheat', region_id='rostov_ru',
+        commodity='wheat', region_id='rostov_ru', boundary='rostov',
         geometry=(45.8, 38.2, 50.2, 44.3),
         start_month=3, end_month=7, hemisphere='N',
         notes=(
@@ -140,7 +138,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     # Texas: split into South Texas and Panhandle (~2-3 week emergence offset)
     GrowingSeason(
         label='Cotton — South Texas (US)',
-        commodity='cotton', region_id='south_texas_us',
+        commodity='cotton', region_id='south_texas_us', boundary='texas',
         geometry=(25.8, -106.6, 31.5, -93.5),
         start_month=4, end_month=9, hemisphere='N',
         notes=(
@@ -151,7 +149,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     ),
     GrowingSeason(
         label='Cotton — Texas Panhandle & Rolling Plains (US)',
-        commodity='cotton', region_id='north_texas_us',
+        commodity='cotton', region_id='north_texas_us', boundary='texas',
         geometry=(31.5, -106.6, 36.5, -93.5),
         start_month=5, end_month=10, hemisphere='N',
         notes=(
@@ -164,7 +162,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     # Xinjiang: split into Tarim Basin (south) and Northern Oasis Belt
     GrowingSeason(
         label='Cotton — Xinjiang Tarim Basin (China)',
-        commodity='cotton', region_id='xinjiang_tarim_cn',
+        commodity='cotton', region_id='xinjiang_tarim_cn', boundary='xinjiang',
         geometry=(34.3, 73.5, 41.5, 96.4),
         start_month=4, end_month=9, hemisphere='N',
         notes=(
@@ -176,7 +174,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     ),
     GrowingSeason(
         label='Cotton — Xinjiang Northern Oasis Belt (China)',
-        commodity='cotton', region_id='xinjiang_north_cn',
+        commodity='cotton', region_id='xinjiang_north_cn', boundary='xinjiang',
         geometry=(41.5, 73.5, 49.2, 96.4),
         start_month=5, end_month=9, hemisphere='N',
         notes=(
@@ -191,7 +189,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     # -----------------------------------------------------------------------
     GrowingSeason(
         label='Sugar Cane — Sao Paulo (Brazil)',
-        commodity='sugar', region_id='sao_paulo_br',
+        commodity='sugar', region_id='sao_paulo_br', boundary='sao_paulo',
         geometry=(-25.3, -53.1, -19.8, -44.2),
         start_month=10, end_month=4, hemisphere='S',
         notes=(
@@ -203,7 +201,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
     ),
     GrowingSeason(
         label='Sugar Cane — Uttar Pradesh (India)',
-        commodity='sugar', region_id='uttar_pradesh_in',
+        commodity='sugar', region_id='uttar_pradesh_in', boundary='uttar_pradesh',
         geometry=(23.8, 77.0, 30.4, 84.6),
         start_month=2, end_month=11, hemisphere='N',
         notes=(

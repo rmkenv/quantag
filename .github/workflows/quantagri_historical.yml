@@ -1,74 +1,80 @@
-name: QuantAgri Historical Monthly
+name: QuantAgri Historical Seasons
 
+# One run measures every past season for every region. Re-run it if any region
+# fails: finished seasons are skipped.
 on:
   workflow_dispatch:
     inputs:
-      commodity:
-        description: 'Commodity to run'
-        required: true
-        default: 'wheat'
-        type: choice
-        options:
-          - wheat
-          - corn
-          - soy
-          - cotton
-          - sugar
       start_year:
-        description: 'Start year'
-        required: true
+        description: First season
         default: '2016'
       end_year:
-        description: 'End year'
-        required: true
+        description: Last season
         default: '2025'
 
+permissions:
+  contents: write
+
 jobs:
-  run-historical:
+  measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [iowa_us, illinois_us, mato_grosso_br, kansas_us, rostov_ru,
+                 south_texas_us, north_texas_us, xinjiang_tarim_cn, xinjiang_north_cn]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
-
-      - name: Install dependencies
-        run: |
-          pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run historical monthly
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Measure
+        timeout-minutes: 340
         env:
-          PYTHONPATH: quantagri
-        run: |
-          # Resolution is set per-commodity inside the script automatically.
-          # No need to pass --resolution — COMMODITY_RESOLUTION dict handles it.
-          python quantagri/quantagri_historical_monthly.py \
-            --commodities ${{ github.event.inputs.commodity }} \
-            --start_year  ${{ github.event.inputs.start_year }} \
-            --end_year    ${{ github.event.inputs.end_year }} \
-            --output_dir  quantagri_historical
+          START: ${{ inputs.start_year }}
+          END: ${{ inputs.end_year }}
+        run: python quantagri/quantagri_historical_monthly.py --regions ${{ matrix.region }} --start_year "$START" --end_year "$END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: region-${{ matrix.region }}
+          path: |
+            quantagri_historical/*_${{ matrix.region }}.csv
+            quantagri_tiles/*_${{ matrix.region }}.csv
+            quantagri_panel/*_${{ matrix.region }}.csv
+          retention-days: 30
 
-      - name: Commit results
+  publish:
+    runs-on: ubuntu-latest
+    needs: measure
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: regions/
+          pattern: region-*
+          merge-multiple: true
+      - name: Merge and score
+        run: |
+          cp -r regions/* .
+          rm -rf regions
+          python quantagri/quantagri_historical_monthly.py --combine_only
+          python quantagri/quantagri_yield_model.py
+          python quantagri/quantagri_monthly_analysis.py
+      - name: Commit
         run: |
           git config user.name "QuantAgri Bot"
           git config user.email "actions@github.com"
-          git add quantagri_historical/
-          git diff --staged --quiet || git commit -m \
-            "data: historical ${{ github.event.inputs.commodity }} ${{ github.event.inputs.start_year }}-${{ github.event.inputs.end_year }} [skip ci]"
+          git add quantagri_historical quantagri_tiles quantagri_panel quantagri_live quantagri_analysis
+          git diff --staged --quiet || git commit -m "data: historical seasons [skip ci]"
           git pull --rebase origin main
           git push
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: historical-${{ github.event.inputs.commodity }}-${{ github.run_number }}
-          path: quantagri_historical/
-          retention-days: 90

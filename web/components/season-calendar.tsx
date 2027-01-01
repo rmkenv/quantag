@@ -48,7 +48,7 @@ export function SeasonCalendar({ regions, end }: { regions: Region[]; end: strin
                 })}
                 {hover?.id === r.id && (
                   <div className="tip" style={{ bottom: "calc(100% + 6px)", ...(hover.x > 60 ? { right: `${100 - hover.x}%` } : { left: `${hover.x}%` }) }}>
-                    <b>NDVI {f2(hover.c.ndvi)}</b><br />
+                    <b>NDVI {f2(hover.c.ndvi)}</b>{hover.c.provisional && ", provisional"}<br />
                     16 days from {day(hover.c.date)}<br />
                     {perDay(hover.c.velocity)} a day
                   </div>

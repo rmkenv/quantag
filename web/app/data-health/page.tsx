@@ -19,9 +19,11 @@ export default async function Health() {
   const wrong = pairs.filter((x) => Math.abs(x.gap) > 1);
   const withheld = regions.filter((r) => !r.signal.published);
   const years = Array.from({ length: 10 }, (_, i) => 2016 + i);
-  const have = (r: (typeof regions)[number], y: number) => r.past.some((p) => p.season === y);
+  const have = (r: (typeof regions)[number], y: number) => r.past.some((p) => p.season === y && p.group === "current");
   const gaps = regions.reduce((n, r) => n + years.filter((y) => !have(r, y)).length, 0);
   const place = (c: string, g: string) => { const r = regions.find((x) => x.commodity === c && x.region === g); return r ? `${r.crop}, ${r.place}` : g; };
+
+  const older = regions.filter((r) => { const g = r.seasons.at(-1)?.composites.at(-1)?.group; return g && g !== "current"; });
 
   const il = (c: string) => regions.find((r) => r.commodity === c && r.region === "illinois_us")?.seasons.at(-1)?.composites ?? [];
   const same = il("corn").flatMap((a) => { const b = il("soy").find((x) => x.date === a.date); return b ? [Math.abs(a.ndvi - b.ndvi)] : []; }).sort((a, b) => a - b);
@@ -38,7 +40,7 @@ export default async function Health() {
           <p>ESA began adding 1000 to every Sentinel-2 value on 25 January 2022. Past seasons from before and after that date cannot be compared until the later ones are processed again.</p>
           <StepChart rows={steps} />
           <p className="soft small">Mean NDVI over the calendar months that exist on both sides.</p>
-          <p><b>To fix:</b> run the historical workflow for soy, wheat and corn. It now redoes only the affected and missing seasons.</p>
+          <p><b>To fix:</b> run QuantAgri Historical Seasons. It replaces these values, and this section disappears.</p>
         </section>
       )}
 
@@ -69,8 +71,9 @@ export default async function Health() {
 
       {gaps > 0 && (
         <section className="panel">
-          <h2>{gaps} of {regions.length * years.length} past seasons are missing</h2>
+          <h2>{gaps} of {regions.length * years.length} past seasons still need the current method</h2>
           <p>A model needs at least eight seasons with both imagery and a sourced yield.</p>
+          <p><b>To fix:</b> run QuantAgri Historical Seasons once. It measures every region and can be re-run if any fail.</p>
           <div className="scroll"><table>
             <thead><tr><th>Region</th>{years.map((y) => <th key={y}>{y}</th>)}</tr></thead>
             <tbody>{regions.map((r) => (
@@ -81,14 +84,14 @@ export default async function Health() {
         </section>
       )}
 
-      <section className="panel">
-        <h2>The averages cover rectangles, not fields</h2>
+      {older.length > 0 && <section className="panel">
+        <h2>{older.length} regions still show averages of rectangles, not fields</h2>
         <p>
-          Each region is a box that includes towns, forest and other crops, and only the clearest image tile is kept for each day.
+          Their latest season was measured the old way: a box that includes towns, forest and other crops, using only the clearest image tile each day.
           {same.length > 0 && typical < 0.01 && <> Illinois corn and soy use the same box, so their NDVI typically differs by {typical < 0.001 ? "less than 0.001" : typical.toFixed(3)}.</>}
         </p>
-        <p><b>To fix:</b> mask to cropland for each crop and sample every tile. This is a design change and is not in the current pipeline.</p>
-      </section>
+        <p>Each region moves to the current method, with crop masks and a fixed set of tiles, the next time it is in season.</p>
+      </section>}
     </>
   );
 }

@@ -7,3 +7,8 @@ node_modules/
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+*.npz
+new_alerts.csv
+new_signals.csv
+all_artifacts/
+regions/

@@ -7,6 +7,7 @@ whether it has rows opened a GitHub issue every day, whatever happened.
 import argparse
 import glob
 import os
+import shutil
 
 import pandas as pd
 
@@ -15,7 +16,7 @@ RESULTS, ALERTS, COMPOSITES = (
 
 
 def _gather(name: str, artifacts: str, live_dir: str) -> pd.DataFrame:
-    paths = [os.path.join(live_dir, name)] + sorted(glob.glob(f"{artifacts}/live-*/{name}"))
+    paths = [os.path.join(live_dir, name)] + sorted(glob.glob(f"{artifacts}/live-*/quantagri_live/{name}"))
     frames = [pd.read_csv(p) for p in paths if os.path.exists(p)]
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
@@ -25,6 +26,19 @@ def alert_key(df: pd.DataFrame) -> pd.Series:
     kind = df["alert"].str.split(":").str[0]
     comp = df["alert"].str.extract(r"as of (\d{4}-\d{2}-\d{2})")[0].fillna(df["as_of_date"])
     return kind + "|" + df["commodity"] + "|" + df["region_id"] + "|" + comp
+
+
+def copy_measurements(artifacts: str, root: str) -> None:
+    """
+    Tile values and panels. Each job also carries copies of the other
+    commodities' files as they were at checkout, so take only its own.
+    """
+    for job in sorted(glob.glob(f"{artifacts}/live-*")):
+        commodity = os.path.basename(job).split("-")[1]
+        for folder in ("quantagri_tiles", "quantagri_panel"):
+            for path in glob.glob(f"{job}/{folder}/{commodity}_*.csv"):
+                os.makedirs(os.path.join(root, folder), exist_ok=True)
+                shutil.copy(path, os.path.join(root, folder))
 
 
 def merge(artifacts: str, live_dir: str) -> pd.DataFrame:
@@ -67,6 +81,7 @@ if __name__ == "__main__":
     p.add_argument("--new_alerts_csv", default="new_alerts.csv")
     a = p.parse_args()
 
+    copy_measurements(a.artifacts, ".")
     new = merge(a.artifacts, a.live_dir)
     new.to_csv(a.new_alerts_csv, index=False)
     print(f"{len(new)} new alerts")

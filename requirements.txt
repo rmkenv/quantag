@@ -1,20 +1,8 @@
-# existing deps
-planetary-computer
-pystac-client
-stackstac
-rioxarray
-xarray
 numpy
 pandas
-scipy
-matplotlib
-openpyxl
+planetary-computer
+pystac-client
+rasterio
 requests
-tqdm
-python-dateutil
-
-# ML additions
-lightgbm
-scikit-learn>=1.3
-shap
-ruptures
+scipy
+shapely

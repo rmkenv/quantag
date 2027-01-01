@@ -42,7 +42,7 @@ export default async function RegionPage({ params }: Props) {
       </p>
       {!r.signal.published
         ? <div className="note"><p><b>Signal withheld.</b> {r.signal.reason}. <Link href="/data-health">See data health</Link></p></div>
-        : <p><b>{r.signal.label}</b>, score {r.signal.score} of 4.</p>}
+        : <p><b>{r.signal.label}</b>: predicted yield {r.signal.predicted} against {r.signal.benchmarkYield} ({r.signal.benchmark}).</p>}
 
       {season ? (
         <section className="panel">
@@ -54,9 +54,9 @@ export default async function RegionPage({ params }: Props) {
           <details>
             <summary>Show the composites as a table</summary>
             <div className="scroll"><table>
-              <thead><tr><th>16 days from</th><th className="n">NDVI</th><th className="n">LSWI, canopy water</th><th className="n">Change a day</th></tr></thead>
+              <thead><tr><th>16 days from</th><th className="n">NDVI</th><th className="n">Standard error</th><th className="n">LSWI, canopy water</th><th className="n">Change a day</th></tr></thead>
               <tbody>{[...season.composites].reverse().map((x) => (
-                <tr key={x.date}><td>{day(x.date)}</td><td className="n">{x.ndvi.toFixed(3)}</td><td className="n">{x.lswi?.toFixed(3) ?? "none"}</td><td className="n">{perDay(x.velocity)}</td></tr>
+                <tr key={x.date}><td>{day(x.date)}{x.provisional && ", provisional"}</td><td className="n">{x.ndvi.toFixed(3)}</td><td className="n">{x.se?.toFixed(3) ?? "none"}</td><td className="n">{x.lswi?.toFixed(3) ?? "none"}</td><td className="n">{perDay(x.velocity)}</td></tr>
               ))}</tbody>
             </table></div>
           </details>

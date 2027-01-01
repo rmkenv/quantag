@@ -1,180 +1,95 @@
 """
 QUANTAGRI YIELD UPDATER
 -----------------------
-Updates official_yields.csv with state-level yields from USDA NASS Quick Stats
-and records where each figure came from. Needs NASS_API_KEY (free).
+Reads state yields from USDA NASS Quick Stats. Needs NASS_API_KEY, which is
+free at https://quickstats.nass.usda.gov/api
 
-Regions without a state-level source are entered by hand. Fill in `source`
-too: rows without one are ignored by calibration, correlation and training.
+  official_yields.csv   final yields only, each with its source
+  usda_forecasts.csv    what USDA was forecasting in each month of the season,
+                        which is the benchmark a signal has to beat
 
-Usage:
-    python quantagri_yields_updater.py --yields_csv official_yields.csv [--dry_run]
+Regions without a state-level feed are entered by hand in official_yields.csv.
+Rows without a `source` are ignored everywhere.
 """
-
-import os
-import json
-import os
 import argparse
-import requests
+import os
+import re
+import sys
+
 import pandas as pd
-from datetime import datetime
+import requests
 
-# ---------------------------------------------------------------------------
-# NASS QUICK STATS: state-level US yields
-# PSD only publishes national averages, which must never be written to a state.
-# Free key: https://quickstats.nass.usda.gov/api
-# ---------------------------------------------------------------------------
+URL = "https://quickstats.nass.usda.gov/api/api_GET/"
+FIRST_YEAR = 2000     # a longer record than the imagery steadies the yield trend
+SOURCE = "USDA NASS Quick Stats"
+SERIES = {
+    ("corn",  "iowa_us"):     ("CORN, GRAIN - YIELD, MEASURED IN BU / ACRE", "IA"),
+    ("corn",  "illinois_us"): ("CORN, GRAIN - YIELD, MEASURED IN BU / ACRE", "IL"),
+    ("soy",   "illinois_us"): ("SOYBEANS - YIELD, MEASURED IN BU / ACRE", "IL"),
+    ("wheat", "kansas_us"):   ("WHEAT, WINTER - YIELD, MEASURED IN BU / ACRE", "KS"),
+}
+MONTHS = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
 
-NASS_URL = "https://quickstats.nass.usda.gov/api/api_GET/"
 
-
-def parse_nass(records: list) -> dict:
-    """{year: yield}. The final 'YEAR' figure wins, else the newest forecast."""
-    best = {}
+def parse(records: list) -> tuple[dict, dict]:
+    """({year: final yield}, {(year, month): forecast}). Withheld values are skipped."""
+    final, forecast = {}, {}
     for r in records:
         try:
-            value = float(str(r['Value']).replace(',', ''))
-        except ValueError:                     # "(D)" and "(NA)" are withheld
+            value = float(str(r["Value"]).replace(",", ""))
+        except ValueError:
             continue
-        year  = int(r['year'])
-        final = r.get('reference_period_desc') == 'YEAR'
-        rank  = (final, r.get('load_time', ''))
-        if year not in best or rank > best[year][0]:
-            best[year] = (rank, value)
-    return {y: v for y, (_, v) in best.items()}
+        period = r.get("reference_period_desc", "")
+        ahead = re.fullmatch(r"YEAR - ([A-Z]{3}) FORECAST", period)
+        if period == "YEAR":
+            final[int(r["year"])] = value
+        elif ahead and ahead[1] in MONTHS:
+            forecast[int(r["year"]), MONTHS[ahead[1]]] = value
+    return final, forecast
 
 
-def fetch_nass_state(short_desc: str, state: str) -> dict:
-    key = os.environ.get('NASS_API_KEY')
-    if not key:
-        print("  [NASS] NASS_API_KEY not set, leaving state yields unchanged")
-        return {}
+def fetch(short_desc: str, state: str, key: str) -> list:
     try:
-        resp = requests.get(NASS_URL, timeout=30, params={
-            'key': key, 'source_desc': 'SURVEY', 'agg_level_desc': 'STATE',
-            'state_alpha': state, 'short_desc': short_desc,
-            'year__GE': MIN_YEAR, 'format': 'JSON',
-        })
+        resp = requests.get(URL, timeout=60, params={
+            "key": key, "source_desc": "SURVEY", "agg_level_desc": "STATE", "state_alpha": state,
+            "short_desc": short_desc, "year__GE": FIRST_YEAR, "format": "JSON"})
         resp.raise_for_status()
-        return parse_nass(resp.json().get('data', []))
-    except Exception as e:
-        # Type only: the message of a requests error contains the URL and key
-        print(f"  [NASS ERROR] {state}: {type(e).__name__}")
-        return {}
+        return resp.json()["data"]
+    except (requests.RequestException, KeyError, ValueError) as e:
+        # Type only: the message of a requests error contains the URL and the key
+        raise RuntimeError(f"NASS request failed for {state}: {type(e).__name__}") from None
 
 
-# ---------------------------------------------------------------------------
-# MAIN UPDATE LOGIC
-# ---------------------------------------------------------------------------
-
-FETCH_MAP = {
-    ('corn',   'iowa_us'):           lambda: fetch_nass_state('CORN, GRAIN - YIELD, MEASURED IN BU / ACRE', 'IA'),
-    ('corn',   'illinois_us'):       lambda: fetch_nass_state('CORN, GRAIN - YIELD, MEASURED IN BU / ACRE', 'IL'),
-    ('soy',    'mato_grosso_br'):    None,   # Enter CONAB's Mato Grosso figure by hand, with its source
-    ('soy',    'illinois_us'):       lambda: fetch_nass_state('SOYBEANS - YIELD, MEASURED IN BU / ACRE', 'IL'),
-    ('wheat',  'kansas_us'):         lambda: fetch_nass_state('WHEAT, WINTER - YIELD, MEASURED IN BU / ACRE', 'KS'),
-    ('wheat',  'rostov_ru'):         None,   # PSD only has all Russia
-    ('cotton', 'south_texas_us'):    None,   # Sub-state: needs NASS district figures
-    ('cotton', 'north_texas_us'):    None,
-    ('cotton', 'xinjiang_tarim_cn'): None,   # No free API — update manually
-    ('cotton', 'xinjiang_north_cn'): None,
-    ('sugar',  'sao_paulo_br'):      None,   # CONAB sugar — update manually
-    ('sugar',  'uttar_pradesh_in'):  None,   # Indian sugar — update manually
-}
-
-MIN_YEAR = 2016
-FORECAST_YEARS = 2   # Add forecast rows this many years into the future
+def update(yields: pd.DataFrame, forecasts: pd.DataFrame, commodity: str, region: str, records: list) -> tuple:
+    """Replace everything held for one region with what NASS publishes."""
+    final, ahead = parse(records)
+    if not final:
+        raise RuntimeError(f"NASS returned no final yields for {commodity}/{region}")
+    here = lambda df: (df["commodity"] == commodity) & (df["region_id"] == region)
+    new_y = pd.DataFrame([{"commodity": commodity, "region_id": region, "year": y, "official_yield": v, "source": SOURCE}
+                          for y, v in final.items()])
+    new_f = pd.DataFrame([{"commodity": commodity, "region_id": region, "year": y, "month": m, "forecast": v}
+                          for (y, m), v in ahead.items()], columns=forecasts.columns)
+    join = lambda old, new: new if old.empty else old if new.empty else pd.concat([old, new], ignore_index=True)
+    return join(yields[~here(yields)], new_y), join(forecasts[~here(forecasts)], new_f)
 
 
-def update_yields(yields_csv: str, dry_run: bool = False) -> None:
-    print(f"\n{'='*60}")
-    print(f"  QuantAgri Yield Updater — {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"  {'DRY RUN — no changes written' if dry_run else 'LIVE RUN'}")
-    print(f"{'='*60}\n")
-
-    df = pd.read_csv(yields_csv)
-    if 'source' not in df:
-        df['source'] = ''
-    df['source'] = df['source'].fillna('').astype(object)
-    current_year = datetime.utcnow().year
-    updates = 0
-    skipped = 0
-
-    for (commodity, region_id), fetch_fn in FETCH_MAP.items():
-        print(f"\n--- {commodity} / {region_id} ---")
-
-        if fetch_fn is None:
-            print(f"  [SKIP] No API available — update manually from CONAB/USDA/IGC")
-            skipped += 1
-            continue
-
-        fetched = fetch_fn()
-        if not fetched:
-            print(f"  [EMPTY] No data returned from API")
-            continue
-
-        for year in range(MIN_YEAR, current_year + FORECAST_YEARS + 1):
-            api_val = fetched.get(year)
-
-            # Find existing row
-            mask = (
-                (df['commodity']  == commodity) &
-                (df['region_id']  == region_id) &
-                (df['year']       == year)
-            )
-            existing = df[mask]
-
-            if api_val is None:
-                continue
-
-            if existing.empty:
-                # Insert new row
-                new_row = pd.DataFrame([{
-                    'commodity':      commodity,
-                    'region_id':      region_id,
-                    'year':           year,
-                    'official_yield': api_val,
-                    'source':         'USDA NASS Quick Stats'
-                }])
-                df = pd.concat([df, new_row], ignore_index=True)
-                print(f"  {year}: ADDED {api_val}")
-                updates += 1
-            else:
-                df.loc[mask, 'source'] = 'USDA NASS Quick Stats'
-                old_val = float(existing['official_yield'].iloc[0])
-                if old_val == 0.0 or abs(old_val - api_val) > 0.1:
-                    df.loc[mask, 'official_yield'] = api_val
-                    print(f"  {year}: UPDATED {old_val} → {api_val}")
-                    updates += 1
-                else:
-                    print(f"  {year}: unchanged ({old_val})")
-
-    # Sort and save
-    df = df.sort_values(['commodity', 'region_id', 'year']).reset_index(drop=True)
-
-    print(f"\n{'='*60}")
-    print(f"  {updates} updates, {skipped} skipped (manual)")
-    if not dry_run:
-        df.to_csv(yields_csv, index=False)
-        print(f"  Saved → {yields_csv}")
-    else:
-        print(f"  DRY RUN — nothing written")
-    print(f"{'='*60}\n")
-
-
-# ---------------------------------------------------------------------------
-# CLI
-# ---------------------------------------------------------------------------
-
-def parse_args():
-    p = argparse.ArgumentParser(description='QuantAgri Yield Updater')
-    p.add_argument('--yields_csv', default='official_yields.csv',
-                   help='Path to official_yields.csv')
-    p.add_argument('--dry_run', action='store_true',
-                   help='Print changes without writing to file')
-    return p.parse_args()
-
-
-if __name__ == '__main__':
-    args = parse_args()
-    update_yields(args.yields_csv, dry_run=args.dry_run)
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--yields_csv", default="official_yields.csv")
+    p.add_argument("--forecasts_csv", default="usda_forecasts.csv")
+    a = p.parse_args()
+    key = os.environ.get("NASS_API_KEY")
+    if not key:
+        print("NASS_API_KEY is not set: yields left as they are.")
+        sys.exit(0)
+    yields = pd.read_csv(a.yields_csv)
+    if "source" not in yields:
+        yields["source"] = ""
+    columns = ["commodity", "region_id", "year", "month", "forecast"]
+    forecasts = pd.read_csv(a.forecasts_csv) if os.path.exists(a.forecasts_csv) else pd.DataFrame(columns=columns)
+    for (commodity, region), (desc, state) in SERIES.items():
+        yields, forecasts = update(yields, forecasts, commodity, region, fetch(desc, state, key))
+        print(f"{commodity}/{region}: updated")
+    yields.sort_values(["commodity", "region_id", "year"]).to_csv(a.yields_csv, index=False)
+    forecasts.sort_values(["commodity", "region_id", "year", "month"]).to_csv(a.forecasts_csv, index=False)

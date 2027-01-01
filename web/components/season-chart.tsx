@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { day, f2, perDay } from "@/lib/format";
-import type { Composite, PastMonth } from "@/lib/model";
+import { monthOf, type Composite, type PastMonth } from "@/lib/model";
 import { MONTHS } from "@/lib/regions";
 import { useWidth } from "./use-width";
 
@@ -16,8 +16,9 @@ const tipLeft = (px: number, width: number, tip: number) =>
 interface Props { composites: Composite[]; past: PastMonth[]; months: number[]; seasonYear: number }
 
 /** Months since the season began, so seasons crossing New Year line up. */
-function position(iso: string, months: number[]) {
-  const d = new Date(iso);
+function position({ date, group }: Composite, months: number[]) {
+  // Current windows sit at their midpoint, like the monthly means of past seasons
+  const d = new Date(Date.parse(date) + (group === "current" ? 8 * 86_400_000 : 0));
   const days = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
   return months.indexOf(d.getUTCMonth() + 1) + (d.getUTCDate() - 1) / days;
 }
@@ -29,19 +30,19 @@ export function SeasonChart({ composites, past, months, seasonYear }: Props) {
   const x = (p: number) => M.l + PAD + (p / months.length) * (iw - PAD);
   const y = (v: number) => M.t + (1 - v / 0.9) * ih;
 
-  const now = composites.map((c) => ({ ...c, p: position(c.date, months) })).filter((c) => c.p >= 0);
-  const offsetNow = now.at(-1)?.offset ?? true;
+  const now = composites.map((c) => ({ ...c, p: position(c, months) })).filter((c) => c.p >= 0);
+  const groupNow = now.at(-1)?.group ?? "current";
   const seasons = [...new Set(past.map((p) => p.season))].filter((s) => s !== seasonYear).sort();
   const lines = seasons.flatMap((season) => [true, false].map((like) => ({
     season, like,
-    pts: past.filter((p) => p.season === season && (p.offset === offsetNow) === like)
+    pts: past.filter((p) => p.season === season && (p.group === groupNow) === like)
       .map((p) => ({ p: months.indexOf(p.month) + 0.5, v: p.ndvi })).sort((a, b) => a.p - b.p),
   }))).filter((l) => l.pts.length);
 
   const path = (pts: { p: number; v: number }[]) => pts.map((q, i) => `${i ? "L" : "M"}${x(q.p).toFixed(1)},${y(q.v).toFixed(1)}`).join("");
   const tip = at === null ? null : now[at];
-  const tipMonth = tip ? months[Math.floor(tip.p)] : null;
-  const likeNow = past.filter((p) => p.month === tipMonth && p.offset === offsetNow && p.season !== seasonYear);
+  const tipMonth = tip ? monthOf(tip.date, tip.group).month : null;
+  const likeNow = past.filter((p) => p.month === tipMonth && p.group === groupNow && p.season !== seasonYear);
 
   const move = (clientX: number, box: DOMRect) => {
     if (!now.length) return;
@@ -52,9 +53,10 @@ export function SeasonChart({ composites, past, months, seasonYear }: Props) {
   return (
     <>
       <div className="legend">
-        <span><i style={{ borderColor: "var(--veg)" }} />Season from {seasonYear}</span>
+        <span><i style={{ borderColor: "var(--veg)" }} />Season from {seasonYear}{now.some((c) => c.se !== null) && ", with 95% range"}</span>
+        {now.some((c) => c.provisional) && <span>Hollow point: provisional</span>}
         {lines.some((l) => l.like) && <span><i style={{ borderColor: "var(--water)" }} />Comparable past seasons</span>}
-        {lines.some((l) => !l.like) && <span><i style={{ borderColor: "var(--muted)" }} />Not comparable: {offsetNow ? "before the 2022 offset" : "2022 offset not removed"}</span>}
+        {lines.some((l) => !l.like) && <span><i style={{ borderColor: "var(--muted)" }} />Not comparable: {groupNow === "current" ? "older method" : "before the 2022 offset"}</span>}
       </div>
       <div className="chart" ref={ref}>
         <svg
@@ -81,14 +83,21 @@ export function SeasonChart({ composites, past, months, seasonYear }: Props) {
             </g>
           ))}
           {tip && <line x1={x(tip.p)} x2={x(tip.p)} y1={M.t} y2={H - M.b} stroke="var(--axis)" />}
+          {now.filter((c) => c.se !== null).map((c) => (
+            <line key={c.date} x1={x(c.p)} x2={x(c.p)} y1={y(c.ndvi - 2 * c.se!)} y2={y(c.ndvi + 2 * c.se!)} stroke="var(--veg)" strokeOpacity={0.45} strokeWidth={2} />
+          ))}
           <path d={path(now.map((c) => ({ p: c.p, v: c.ndvi })))} fill="none" stroke="var(--veg)" strokeWidth={3} strokeLinejoin="round" />
-          {now.map((c, i) => <circle key={c.date} cx={x(c.p)} cy={y(c.ndvi)} r={i === at ? 6.5 : 4.5} fill="var(--veg)" stroke="var(--surface)" strokeWidth={2} />)}
+          {now.map((c, i) => <circle key={c.date} cx={x(c.p)} cy={y(c.ndvi)} r={i === at ? 6.5 : 4.5} fill={c.provisional ? "var(--surface)" : "var(--veg)"} stroke={c.provisional ? "var(--veg)" : "var(--surface)"} strokeWidth={2} />)}
         </svg>
         {tip && (
           <div className="tip" style={{ top: M.t, width: 236, left: tipLeft(x(tip.p), width, 236) }}>
-            <b>NDVI {f2(tip.ndvi)}</b>, 16 days from {day(tip.date)}<br />
+            <b>NDVI {f2(tip.ndvi)}</b>{tip.se !== null && ` ± ${f2(tip.se)}`}<br />
+            16 days from {day(tip.date)}{tip.provisional && ", provisional"}<br />
             {perDay(tip.velocity)} a day
-            {likeNow.sort((a, b) => a.season - b.season).map((p) => <div key={p.season}>{MONTHS[p.month - 1]} {p.year}: {f2(p.ndvi)}</div>)}
+            {likeNow.length > 0 && <div>
+              {MONTHS[tipMonth! - 1]} in {likeNow.length} past {likeNow.length === 1 ? "season" : "seasons"}:{" "}
+              {f2(Math.min(...likeNow.map((p) => p.ndvi)))} to {f2(Math.max(...likeNow.map((p) => p.ndvi)))}
+            </div>}
           </div>
         )}
       </div>
@@ -101,7 +110,7 @@ export function VelocityChart({ composites, months }: Pick<Props, "composites" |
   const { ref, width } = useWidth();
   const [at, setAt] = useState<number | null>(null);
   const H = 170, iw = width - 52 - M.r, ih = H - 20 - M.b;
-  const pts = composites.filter((c) => c.velocity !== null).map((c) => ({ ...c, v: c.velocity!, p: position(c.date, months) })).filter((c) => c.p >= 0);
+  const pts = composites.filter((c) => c.velocity !== null).map((c) => ({ ...c, v: c.velocity!, p: position(c, months) })).filter((c) => c.p >= 0);
   const top = Math.max(0.006, ...pts.map((p) => Math.abs(p.v)));
   const x = (p: number) => 52 + PAD + (p / months.length) * (iw - PAD);
   const y = (v: number) => 20 + (0.5 - v / top / 2) * ih;

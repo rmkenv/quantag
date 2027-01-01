@@ -10,7 +10,7 @@ export default async function Home() {
   const { regions, asOf } = await getData();
   const active = regions.filter((r) => inSeason(r, new Date(asOf)));
   const published = regions.filter((r) => r.signal.published);
-  const offset = regions.some((r) => r.seasons.at(-1)?.composites.at(-1)?.offset);
+  const offset = regions.some((r) => r.seasons.at(-1)?.composites.at(-1)?.group === "shifted");
   const names = active.map((r) => `${r.place} ${r.crop.toLowerCase()}`);
 
   return (
@@ -27,8 +27,8 @@ export default async function Home() {
 
       {(!published.length || offset) && (
         <div className="note">
-          {!published.length && <p><b>No trading signals are published.</b> No region has a model that passes its checks.</p>}
-          {offset && <p>NDVI reads about 0.2 low everywhere, so only seasons since 2022 are compared. <Link href="/data-health">See what needs fixing</Link></p>}
+          {!published.length && <p><b>No trading signals are published.</b> No region has shown that NDVI predicts its yield better than the trend.</p>}
+          {offset && <p>Regions not yet measured with the current method read about 0.2 low and cover more than cropland. <Link href="/data-health">See what needs fixing</Link></p>}
         </div>
       )}
 
@@ -41,12 +41,13 @@ export default async function Home() {
       {published.length > 0 && (
         <section className="panel">
           <h2>Signals that passed their checks</h2>
+          <p className="soft">SHORT means a bigger crop than the benchmark, so more supply and pressure on price. LONG means a smaller one.</p>
           <div className="scroll"><table>
-            <thead><tr><th>Region</th><th>Signal</th><th className="n">Score, −4 to +4</th><th className="n">Chance of beating the 3-year average</th></tr></thead>
+            <thead><tr><th>Region</th><th>Signal</th><th className="n">Predicted yield</th><th>Benchmark</th><th className="n">Chance yield is above it</th></tr></thead>
             <tbody>{published.map((r) => (
               <tr key={r.id}>
                 <td><Link href={`/region/${r.id}`}>{r.crop}, {r.place}</Link></td><td>{r.signal.label}</td>
-                <td className="n">{r.signal.score}</td><td className="n">{r.signal.probability === null ? "" : `${Math.round(r.signal.probability * 100)}%`}</td>
+                <td className="n">{r.signal.predicted}</td><td>{r.signal.benchmarkYield}, {r.signal.benchmark}</td><td className="n">{r.signal.probability === null ? "" : `${Math.round(r.signal.probability * 100)}%`}</td>
               </tr>))}
             </tbody>
           </table></div>

@@ -1,0 +1,64 @@
+name: Wheat Alpha Test
+
+# Rules: alpha/PREREGISTRATION.md. Run by hand. Finished years are not measured again.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        years: ['2000 2001 2002', '2003 2004 2005', '2006 2007 2008', '2009 2010 2011', '2012 2013 2014',
+                '2015 2016 2017', '2018 2019 2020', '2021 2022 2023', '2024 2025 2026']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -u alpha/modis.py --years ${{ matrix.years }}
+      - id: name
+        if: always()
+        run: echo "n=$(echo '${{ matrix.years }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modis-${{ steps.name.outputs.n }}
+          path: alpha/data/ndvi_*.csv
+          retention-days: 30
+
+  test:
+    runs-on: ubuntu-latest
+    needs: measure
+    if: always()
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {path: alpha/data/, pattern: modis-*, merge-multiple: true}
+      - name: Ratings, acres, weather and futures
+        env:
+          NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
+        run: python -u alpha/sources.py
+      - name: All years are in
+        run: for y in $(seq 2000 2026); do [ -f alpha/data/ndvi_$y.csv ] || { echo "::error::$y is missing. Run again."; exit 1; }; done
+      - run: python -u alpha/stage1.py
+      - run: python -u alpha/stage2.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "QuantAgri Bot"
+          git config user.email "actions@github.com"
+          git add alpha
+          git diff --staged --quiet || git commit -m "alpha: wheat test [skip ci]"
+          git pull --rebase -X theirs origin main
+          git push

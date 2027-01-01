@@ -1,1 +1,8 @@
 commodity,region_id,month,r,r2,n_years,p_value,q_value
+soy,mato_grosso_br,1,-0.178,0.032,8,0.703,0.703
+soy,mato_grosso_br,2,-0.567,0.321,7,0.241,0.671
+soy,mato_grosso_br,3,0.277,0.077,8,0.548,0.671
+soy,mato_grosso_br,4,0.329,0.108,7,0.524,0.671
+soy,mato_grosso_br,10,-0.366,0.134,8,0.42,0.671
+soy,mato_grosso_br,11,0.444,0.197,8,0.319,0.671
+soy,mato_grosso_br,12,0.292,0.085,7,0.575,0.671

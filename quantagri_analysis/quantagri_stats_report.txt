@@ -1,4 +1,4 @@
-QuantAgri monthly report, 2027-01-01 20:48 UTC
+QuantAgri monthly report, 2027-01-01 20:57 UTC
 
 Newest complete month
   soy/buenos_aires_ar 2026-12: NDVI 0.440, z +0.7, q 0.58 (6 seasons)
@@ -8,4 +8,10 @@ Newest complete month
 Unusual after correction (q <= 0.1): 0
 
 Detrended NDVI against detrended yield, by month
-  Needs 6 seasons with sourced yields.
+  soy/mato_grosso_br month 1: r -0.18, n 8, q 0.70
+  soy/mato_grosso_br month 2: r -0.57, n 7, q 0.67
+  soy/mato_grosso_br month 3: r +0.28, n 8, q 0.67
+  soy/mato_grosso_br month 4: r +0.33, n 7, q 0.67
+  soy/mato_grosso_br month 10: r -0.37, n 8, q 0.67
+  soy/mato_grosso_br month 11: r +0.44, n 8, q 0.67
+  soy/mato_grosso_br month 12: r +0.29, n 7, q 0.67

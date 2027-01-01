@@ -52,6 +52,17 @@ export async function getMarkets() {
 export interface Score { commodity: string; region: string; model: string; seasons: number; skill: number | null; p: number | null; vsUsda: number | null; vsNext: number | null }
 export interface Backtest { strategy: string; commodity: string; trades: number; first: number; last: number; won: number; mean: number; worst: number; p: number | null }
 
+export interface AlphaTest { rows: number; years: number; ndvi_gain: number; needed: number; p_holm: number; passed: boolean }
+
+/** The pre-registered wheat test, or null before it has run. */
+export async function getAlpha(): Promise<Record<string, AlphaTest> | null> {
+  try {
+    return JSON.parse((await loadText("alpha/results/stage1.json")) ?? "").tests;
+  } catch {
+    return null;
+  }
+}
+
 /** How good the models are. Empty until the weekly analysis has run. */
 export async function getEvidence() {
   const [report, tests] = await Promise.all([

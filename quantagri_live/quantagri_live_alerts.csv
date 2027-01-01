@@ -446,3 +446,4 @@ timestamp,alert,commodity,region_id,as_of_date,yield_surprise,current_ndvi_veloc
 2026-12-29 14:44 UTC,VELOCITY_GREENUP: soy/mato_grosso_br dNDVI/dt = +0.0358/day as of 2026-12-20,soy,mato_grosso_br,2026-12-29,,0.03578
 2026-12-30 13:51 UTC,VELOCITY_GREENUP: soy/mato_grosso_br dNDVI/dt = +0.0358/day as of 2026-12-20,soy,mato_grosso_br,2026-12-30,,0.03578
 2026-12-31 14:03 UTC,VELOCITY_GREENUP: soy/mato_grosso_br dNDVI/dt = +0.0358/day as of 2026-12-20,soy,mato_grosso_br,2026-12-31,,0.03578
+2027-01-01 14:42 UTC,VELOCITY_GREENUP: soy/mato_grosso_br dNDVI/dt = +0.0245/day as of 2026-12-20,soy,mato_grosso_br,2027-01-01,,0.02452

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T19:52:11.202858+00:00",
+  "generatedAt": "2027-01-01T20:06:23.262107+00:00",
   "date": "2027-01-01",
   "version": "v3",
   "source": "Sentinel-2 L2A, Planetary Computer",
-  "measuredCount": 0,
+  "measuredCount": 3,
   "signalCount": 0,
   "signals": [
     {
@@ -24,7 +24,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "Only 3 complete seasons, 8 needed"
     },
     {
       "commodity": "Corn",
@@ -44,7 +44,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "Only 2 complete seasons, 8 needed"
     },
     {
       "commodity": "Corn",
@@ -64,7 +64,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "Only 3 complete seasons, 8 needed"
     },
     {
       "commodity": "Corn",
@@ -84,7 +84,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "Only 2 complete seasons, 8 needed"
     },
     {
       "commodity": "Corn",
@@ -104,7 +104,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "Only 2 complete seasons, 8 needed"
     },
     {
       "commodity": "Corn",
@@ -124,7 +124,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "Only 2 complete seasons, 8 needed"
     },
     {
       "commodity": "Soybeans",
@@ -144,7 +144,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Soybeans",
@@ -184,7 +184,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Soybeans",
@@ -204,7 +204,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Soybeans",
@@ -224,7 +224,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Corn",
@@ -244,19 +244,19 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Soybeans",
       "region": "Mato Grosso",
       "label": "Soybeans, Mato Grosso",
-      "inSeason": false,
-      "asOf": null,
-      "ndvi": null,
-      "ndviError": null,
-      "velocityPerDay": null,
-      "provisional": null,
-      "cropAreaSeen": null,
+      "inSeason": true,
+      "asOf": "2027-01-01",
+      "ndvi": 0.773,
+      "ndviError": 0.012,
+      "velocityPerDay": 0.0013,
+      "provisional": true,
+      "cropAreaSeen": 0.98,
       "anomalyZ": null,
       "action": null,
       "sentiment": null,
@@ -264,7 +264,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Corn",
@@ -284,19 +284,19 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Soybeans",
       "region": "Buenos Aires",
       "label": "Soybeans, Buenos Aires",
-      "inSeason": false,
-      "asOf": null,
-      "ndvi": null,
-      "ndviError": null,
-      "velocityPerDay": null,
-      "provisional": null,
-      "cropAreaSeen": null,
+      "inSeason": true,
+      "asOf": "2027-01-01",
+      "ndvi": 0.536,
+      "ndviError": 0.027,
+      "velocityPerDay": 0.0052,
+      "provisional": true,
+      "cropAreaSeen": 0.91,
       "anomalyZ": null,
       "action": null,
       "sentiment": null,
@@ -304,7 +304,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Wheat",
@@ -324,7 +324,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "Only 1 complete seasons, 8 needed"
     },
     {
       "commodity": "Wheat",
@@ -344,7 +344,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "Only 2 complete seasons, 8 needed"
     },
     {
       "commodity": "Wheat",
@@ -364,7 +364,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "Only 2 complete seasons, 8 needed"
     },
     {
       "commodity": "Wheat",
@@ -404,7 +404,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Wheat",
@@ -424,19 +424,19 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Sugar",
       "region": "S\u00e3o Paulo",
       "label": "Sugarcane, S\u00e3o Paulo",
-      "inSeason": false,
-      "asOf": null,
-      "ndvi": null,
-      "ndviError": null,
-      "velocityPerDay": null,
-      "provisional": null,
-      "cropAreaSeen": null,
+      "inSeason": true,
+      "asOf": "2027-01-01",
+      "ndvi": 0.642,
+      "ndviError": 0.006,
+      "velocityPerDay": 0.0032,
+      "provisional": true,
+      "cropAreaSeen": 0.87,
       "anomalyZ": null,
       "action": null,
       "sentiment": null,
@@ -444,7 +444,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Sugar",
@@ -464,7 +464,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "Out of season"
+      "withheldBecause": "No past seasons measured with the current method"
     },
     {
       "commodity": "Cotton",
@@ -484,7 +484,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Cotton",
@@ -504,7 +504,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Cotton",
@@ -524,7 +524,7 @@
       "predictedYield": null,
       "benchmark": null,
       "benchmarkYield": null,
-      "withheldBecause": "No past seasons measured with the current method"
+      "withheldBecause": "No yields with a named source"
     },
     {
       "commodity": "Cotton",

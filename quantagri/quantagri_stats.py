@@ -3,7 +3,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from quantagri_commodity_config import COMMODITY_SEASONS
 from quantagri_imagery import METHOD_VERSION, WINDOW_DAYS
+
+VERSIONS = {(s.commodity, s.region_id): s.method_version for s in COMMODITY_SEASONS}
 
 MIN_SEASONS = 4      # past seasons needed before a value can be called unusual
 
@@ -17,7 +20,11 @@ def current_method(df: pd.DataFrame) -> pd.DataFrame:
     """Rows measured the current way. Older ones covered other land and carry the 2022 offset."""
     if "method_version" not in df:
         return df.iloc[0:0]
-    return df[pd.to_numeric(df["method_version"], errors="coerce") == METHOD_VERSION]
+    version = pd.to_numeric(df["method_version"], errors="coerce")
+    if "region_id" not in df or "commodity" not in df:
+        return df[version == METHOD_VERSION]
+    wanted = [VERSIONS.get(k, METHOD_VERSION) for k in zip(df["commodity"], df["region_id"])]
+    return df[version == np.array(wanted, float)]
 
 
 def anomaly(value: float, past) -> tuple[float, float]:

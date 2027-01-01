@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        commodity: [soy, wheat, corn, cotton, sugar]
+        commodity: [soy, wheat, corn]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +35,7 @@ jobs:
       - name: Drop files this job did not measure
         if: always()
         run: |
-          git ls-files quantagri_tiles quantagri_panel | while read -r f; do
+          git ls-files quantagri_tiles quantagri_counties quantagri_panel | while read -r f; do
             if git diff --quiet -- "$f"; then rm -f "$f"; fi
           done
       - uses: actions/upload-artifact@v4
@@ -45,6 +45,7 @@ jobs:
           path: |
             quantagri_live/
             quantagri_tiles/
+            quantagri_counties/
             quantagri_panel/*.csv
           retention-days: 7
 
@@ -80,7 +81,7 @@ jobs:
         run: |
           git config user.name "QuantAgri Bot"
           git config user.email "actions@github.com"
-          for d in quantagri_live quantagri_tiles quantagri_panel data/prices data/signals; do [ -d $d ] && git add $d; done
+          for d in quantagri_live quantagri_tiles quantagri_counties quantagri_panel data/prices data/signals; do [ -d $d ] && git add $d; done
           git diff --staged --quiet || git commit -m "chore: live monitor $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"
           git pull --rebase origin main
           git push

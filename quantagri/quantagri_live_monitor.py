@@ -17,8 +17,8 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from quantagri_commodity_config import COMMODITY_SEASONS, get_season_date_range
-from quantagri_imagery import METHOD_VERSION, season_series
+from quantagri_commodity_config import ACTIVE_SEASONS, get_season_date_range
+from quantagri_imagery import season_series
 from quantagri_stats import anomaly, current_method, month_of
 
 RESULTS, COMPOSITES, ALERTS = "quantagri_live_results.csv", "quantagri_composites.csv", "quantagri_live_alerts.csv"
@@ -28,7 +28,7 @@ ALERT_P = 0.05
 def active_seasons(today: str) -> list:
     """(season, first day, last day) for every region in season today."""
     out, year = [], int(today[:4])
-    for season in COMMODITY_SEASONS:
+    for season in ACTIVE_SEASONS:
         for y in (year, year - 1):
             first, last = get_season_date_range(season, y)
             if first <= today <= last:
@@ -54,7 +54,7 @@ def summarise(season, first: str, last: str, today: str, series: pd.DataFrame, r
         "coverage": num(now["coverage"], 3), "n_tiles": int(now["n_tiles"]),
         "peak_ndvi": num(peak["NDVI"], 4) if peak is not None else None,
         "peak_ndvi_date": f"{peak['time']:%Y-%m-%d}" if peak is not None else None,
-        "method_version": METHOD_VERSION,
+        "method_version": season.method_version,
     }
 
 
@@ -64,7 +64,7 @@ def composite_rows(row: dict, series: pd.DataFrame) -> pd.DataFrame:
         "composite_date": series["time"].dt.strftime("%Y-%m-%d"), "ndvi": series["NDVI"].round(4),
         "ndvi_se": series["NDVI_se"].round(4), "lswi": series["LSWI"].round(4),
         "ndvi_velocity": series["NDVI_velocity"].round(5), "coverage": series["coverage"].round(3),
-        "provisional": series["provisional"], "run_timestamp": row["run_timestamp"], "method_version": METHOD_VERSION,
+        "provisional": series["provisional"], "run_timestamp": row["run_timestamp"], "method_version": row["method_version"],
     })
 
 

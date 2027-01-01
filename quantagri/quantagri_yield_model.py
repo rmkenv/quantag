@@ -12,6 +12,9 @@ Ten seasons of Sentinel-2 support one predictor, not a dozen. So:
   - a permutation test asks how often shuffled NDVI does as well
   - regions are corrected for multiple testing
 
+US corn, soybeans and wheat have county yields, so they use the larger model in
+quantagri_county_model.py. Everything after the score is the same for both.
+
 Price direction: a yield ABOVE the benchmark means more supply, which is
 bearish, so the signal is SHORT. Below it is LONG.
 """
@@ -22,7 +25,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from quantagri_commodity_config import COMMODITY_SEASONS
+from quantagri_commodity_config import ACTIVE_SEASONS
+from quantagri_county_model import MODEL, SETS, evaluate, load_panels, predict, report
 from quantagri_stats import current_method, month_of, q_values
 
 MIN_SEASONS  = 8
@@ -129,10 +133,12 @@ def put(table: pd.DataFrame, i, **values) -> None:
         table.at[i, k] = v
 
 
-def scorecard(history, composites, yields, forecasts, live) -> pd.DataFrame:
+def scorecard(history, composites, yields, forecasts, live, panels: dict = None) -> pd.DataFrame:
+    """`panels` are the county panels by crop. None scores every region with the state model."""
     history, composites, yields = current_method(history), current_method(composites), sourced(yields)
     rows = []
-    for season in COMMODITY_SEASONS:
+    county = {c: evaluate(p, SETS[MODEL]) for c, p in (panels or {}).items()}
+    for season in ACTIVE_SEASONS:
         if not season.yield_months:
             continue
         commodity, region = season.commodity, season.region_id
@@ -155,6 +161,16 @@ def scorecard(history, composites, yields, forecasts, live) -> pd.DataFrame:
         if y.empty:
             row["reason"] = "No yields with a named source"
             continue
+        if panels is not None and season.is_county:
+            row["model"] = "counties, NDVI and weather"
+            scores = county.get(commodity, {}).get(region, {})
+            row.update(scores)
+            if "skill" not in scores:
+                row["reason"] = f"Only {row['n_seasons']} seasons with yield, NDVI and weather by county, {MIN_SEASONS} needed"
+                continue
+            row["_ready"] = (None, y, f, c, months)
+            continue
+        row["model"] = "region, NDVI"
         x = season_predictor(h, months, "ndvi_mean")
         row.update(skill(x, y, f))
         velocity = skill(season_predictor(h, greenup, "velocity_mean"), y)
@@ -172,15 +188,26 @@ def scorecard(history, composites, yields, forecasts, live) -> pd.DataFrame:
             continue
         x, y, f, c, months = ready
         if row["skill"] < MIN_SKILL or row["q_value"] > MAX_Q:
-            put(table, i, reason=f"No proven skill: NDVI removes {max(row['skill'], 0):.0%} of the error left by the trend "
+            put(table, i, reason=f"No proven skill: the model removes {max(row['skill'], 0):.0%} of the error left by the trend "
                         f"(q = {row['q_value']:.2f})")
+            continue
+        if row.get("skill_vs_usda", np.nan) <= 0:
+            put(table, i, reason="Beats the trend but not USDA's own forecast, which the market already has")
             continue
         season = c["season_year"].max() if len(c) else None
         now = live_predictor(c[c["season_year"] == season], months, "ndvi") if season is not None else None
         if now is None:
             put(table, i, reason="The months that set yield are not complete yet")
             continue
-        fit = fit_predict(x.to_numpy(), list(x.index), y, int(season), now)
+        if x is None:
+            p = panels[row["commodity"]]
+            guess = predict(p, SETS[MODEL], int(season), p.years < season).get(row["region_id"]) if season in p.years else None
+            if guess is None:
+                put(table, i, reason="Weather or county NDVI for the key months is not in yet")
+                continue
+            fit = {"pred": guess[0], "trend": guess[1], "se": 0.0, "df": max(int(row["n_seasons"]) - 5, 3)}
+        else:
+            fit = fit_predict(x.to_numpy(), list(x.index), y, int(season), now)
         # Judge against USDA only if the model has beaten USDA before
         usda_ok = season in f.index and row.get("skill_vs_usda", np.nan) > 0
         bench = float(f.loc[season]) if usda_ok else fit["trend"]
@@ -199,13 +226,19 @@ if __name__ == "__main__":
     p.add_argument("--live_csv",       default="quantagri_live/quantagri_live_results.csv")
     p.add_argument("--yields_csv",     default="official_yields.csv")
     p.add_argument("--forecasts_csv",  default="usda_forecasts.csv")
+    p.add_argument("--report_csv", help="Also compare NDVI, weather and both, and write the table here")
     p.add_argument("--output_csv",     default="quantagri_live/quantagri_signal_scorecard.csv")
     a = p.parse_args()
 
-    before = read(a.output_csv)
-    out = scorecard(read(a.historical_csv), read(a.composites_csv), read(a.yields_csv), read(a.forecasts_csv), read(a.live_csv))
+    before, panels = read(a.output_csv), load_panels()
+    out = scorecard(read(a.historical_csv), read(a.composites_csv), read(a.yields_csv), read(a.forecasts_csv), read(a.live_csv), panels)
     out.to_csv(a.output_csv, index=False)
     print(out[["commodity", "region_id", "status", "signal", "reason"]].to_string(index=False))
+
+    if a.report_csv and panels:
+        compared = report(panels).round(3)
+        compared.to_csv(a.report_csv, index=False)
+        print(compared.to_string(index=False))
 
     # Tell the workflow only about signals that changed since the last run
     act = out[out["signal"].isin(["LONG", "SHORT"])]

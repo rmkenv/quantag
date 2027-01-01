@@ -23,10 +23,8 @@ jobs:
       fail-fast: false
       matrix:
         region: [iowa_us, illinois_us, indiana_us, minnesota_us, nebraska_us,
-                 ohio_us, heilongjiang_cn, mato_grosso_br, buenos_aires_ar, kansas_us,
-                 oklahoma_us, colorado_us, rostov_ru, saskatchewan_ca, grand_est_fr,
-                 sao_paulo_br, uttar_pradesh_in, south_texas_us, north_texas_us, xinjiang_tarim_cn,
-                 xinjiang_north_cn]
+                 ohio_us, mato_grosso_br, buenos_aires_ar, kansas_us, oklahoma_us,
+                 colorado_us]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,7 +37,7 @@ jobs:
         env:
           START: ${{ inputs.start_year }}
           END: ${{ inputs.end_year }}
-        run: python quantagri/quantagri_historical_monthly.py --regions ${{ matrix.region }} --start_year "$START" --end_year "$END"
+        run: python -u quantagri/quantagri_historical_monthly.py --regions ${{ matrix.region }} --start_year "$START" --end_year "$END"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,6 +45,7 @@ jobs:
           path: |
             quantagri_historical/*_${{ matrix.region }}.csv
             quantagri_tiles/*_${{ matrix.region }}.csv
+            quantagri_counties/*_${{ matrix.region }}.csv
             quantagri_panel/*_${{ matrix.region }}.csv
           retention-days: 30
 
@@ -80,6 +79,7 @@ jobs:
         run: |
           git config user.name "QuantAgri Bot"
           git config user.email "actions@github.com"
+          [ -d quantagri_counties ] && git add quantagri_counties
           git add quantagri_historical quantagri_tiles quantagri_panel quantagri_live quantagri_analysis
           git diff --staged --quiet || git commit -m "data: historical seasons [skip ci]"
           git pull --rebase origin main

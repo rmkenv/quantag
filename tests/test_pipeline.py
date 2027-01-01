@@ -223,7 +223,7 @@ def test_held_out_year_never_reaches_its_own_forecast():
 def scenario(now_ndvi, usda=None):
     rng = np.random.default_rng(3)
     x = {y: .7 + rng.normal(0, .03) for y in range(2016, 2026)}
-    key = {"commodity": "corn", "region_id": "iowa_us", "method_version": 3}
+    key = {"commodity": "corn", "region_id": "iowa_us", "method_version": 4}
     history = pd.DataFrame([{**key, "season_year": y, "year": y, "month": m, "ndvi_mean": v, "velocity_mean": .01}
                             for y, v in x.items() for m in range(5, 10)])
     composites = pd.DataFrame([{**key, "season_year": 2026, "composite_date": d, "ndvi": now_ndvi, "ndvi_velocity": .01,
@@ -249,7 +249,8 @@ def test_usda_benchmark_needs_a_record_of_beating_usda():
     weak = {k: v + (8 if k % 2 else -8) for k, v in y.items() if k >= 2016} | {2026: 200}
     exact = {k: v for k, v in y.items() if k >= 2016} | {2026: 200}
     assert scenario(.8, weak)[0].benchmark == "USDA forecast"
-    assert scenario(.8, exact)[0].benchmark == "trend"
+    beaten = scenario(.8, exact)[0]
+    assert beaten.status == "withheld" and "USDA's own forecast" in beaten.reason
 
 
 def test_signal_waits_and_unsourced_yields_are_ignored():
@@ -271,7 +272,7 @@ def test_live_run_writes_once_per_season_and_alerts_on_the_unusual(world, monkey
             world.add(t, d, .3 + .15 * i)
     monkeypatch.setattr(live, "active_seasons", lambda today: [(WHEAT, "2024-03-01", "2024-06-30")])
     past = pd.DataFrame([{"commodity": "wheat", "region_id": "kansas_us", "season_year": y, "month": 4, "ndvi_mean": .5,
-                          "velocity_mean": .002 + .0001 * (y % 3), "method_version": 3} for y in range(2016, 2024)])
+                          "velocity_mean": .002 + .0001 * (y % 3), "method_version": 4} for y in range(2016, 2024)])
     past.to_csv("hist.csv", index=False)
     for day in ("2024-05-12", "2024-05-13"):
         assert live.run(["wheat"], "out", "hist.csv", today=day) == 0
@@ -300,7 +301,9 @@ def test_history_replaces_old_method_rows_and_resumes(world):
         world.add(t, "2024-06-25", .5)
     assert hist.run(None, ["kansas_us"], 2024, 2024, "quantagri_historical", "2025-01-01") == 0
     d = pd.read_csv("quantagri_historical/quantagri_monthly_ALL.csv")
-    assert set(d.season_year) == {2024} and (d.method_version == 3).all()
+    assert set(d.season_year) == {2024} and (d.method_version == 4).all()
+    counties = pd.read_csv("quantagri_counties/wheat_kansas_us.csv")
+    assert set(counties.fips // 1000) == {20} and np.allclose(counties.ndvi, .5, atol=.01)
     before = world.reads
     hist.run(None, ["kansas_us"], 2024, 2024, "quantagri_historical", "2025-01-01")
     assert world.reads == before

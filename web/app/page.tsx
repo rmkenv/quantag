@@ -8,11 +8,13 @@ export const revalidate = 3600;
 
 export default async function Home() {
   const { regions, asOf } = await getData();
-  const active = regions.filter((r) => inSeason(r, new Date(asOf)));
-  const seen = regions.filter((r) => r.seasons.length);
-  const unseen = regions.filter((r) => !r.seasons.length);
+  const watched = regions.filter((r) => r.active);
+  const paused = regions.filter((r) => !r.active);
+  const active = watched.filter((r) => inSeason(r, new Date(asOf)));
+  const seen = watched.filter((r) => r.seasons.length);
+  const unseen = watched.filter((r) => !r.seasons.length);
   const published = regions.filter((r) => r.signal.published);
-  const offset = regions.some((r) => r.seasons.at(-1)?.composites.at(-1)?.group === "shifted");
+  const offset = watched.some((r) => r.seasons.at(-1)?.composites.at(-1)?.group === "shifted");
   const names = active.map((r) => `${r.place} ${r.crop.toLowerCase()}`);
 
   return (
@@ -29,7 +31,7 @@ export default async function Home() {
 
       {(!published.length || offset) && (
         <div className="note">
-          {!published.length && <p><b>No trading signals are published.</b> No region has shown that NDVI predicts its yield better than the trend.</p>}
+          {!published.length && <p><b>No trading signals are published.</b> No region has shown that it can predict yield better than the trend and USDA. <Link href="/evidence">See the evidence</Link></p>}
           {offset && <p>Regions not yet measured with the current method read about 0.2 low and cover more than cropland. <Link href="/data-health">See what needs fixing</Link></p>}
         </div>
       )}
@@ -38,6 +40,11 @@ export default async function Home() {
         <h2>The last 12 months, as the satellite saw them</h2>
         <p className="soft">Each block is a 16-day composite. Darker means denser green vegetation.</p>
         <div style={{ marginTop: 20 }}><SeasonCalendar regions={seen} end={asOf} /></div>
+        {paused.length > 0 && (
+          <p className="soft" style={{ marginTop: 20 }}>
+            Paused until they have official yields to be tested against: {paused.map((r, i) => <span key={r.id}>{i > 0 && ", "}<Link href={`/region/${r.id}`}>{r.place} {r.crop.toLowerCase()}</Link></span>)}.
+          </p>
+        )}
         {unseen.length > 0 && (
           <p className="soft" style={{ marginTop: 20 }}>
             Not measured yet: {unseen.map((r, i) => <span key={r.id}>{i > 0 && ", "}<Link href={`/region/${r.id}`}>{r.place} {r.crop.toLowerCase()}</Link></span>)}.

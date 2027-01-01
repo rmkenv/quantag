@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { parseCsv, type Row } from "./csv.ts";
+import { num, parseCsv, type Row } from "./csv.ts";
 import { buildRegions, readYields } from "./model.ts";
 
 const BASE = process.env.QUANTAG_DATA_BASE ?? "https://raw.githubusercontent.com/rmkenv/quantag/main";
@@ -47,6 +47,25 @@ export async function getMarkets() {
     // Shown as unavailable
   }
   return { futures, etfs, newsletter, digest };
+}
+
+export interface Score { commodity: string; region: string; model: string; seasons: number; skill: number | null; p: number | null; vsUsda: number | null }
+export interface Backtest { strategy: string; commodity: string; trades: number; first: number; last: number; won: number; mean: number; worst: number; p: number | null }
+
+/** How good the models are. Empty until the weekly analysis has run. */
+export async function getEvidence() {
+  const [report, tests] = await Promise.all([
+    loadText("quantagri_analysis/quantagri_model_report.csv"), loadText("quantagri_analysis/quantagri_backtest.csv"),
+  ]);
+  const scores = parseCsv(report ?? "").map((r): Score => ({
+    commodity: r.commodity, region: r.region_id, model: r.model, seasons: num(r.n_seasons) ?? 0,
+    skill: num(r.skill), p: num(r.p_value), vsUsda: num(r.skill_vs_usda),
+  }));
+  const backtests = parseCsv(tests ?? "").map((r): Backtest => ({
+    strategy: r.strategy, commodity: r.commodity, trades: num(r.trades) ?? 0, first: num(r.first_year) ?? 0, last: num(r.last_year) ?? 0,
+    won: num(r.won) ?? 0, mean: num(r.mean_net_return) ?? 0, worst: num(r.worst) ?? 0, p: num(r.p_value),
+  }));
+  return { scores, backtests };
 }
 
 export async function getData() {

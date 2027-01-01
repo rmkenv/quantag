@@ -1,14 +1,15 @@
 # Methods
 
 How a satellite image becomes a number, and when that number becomes a signal.
-Method version 3. Rows measured another way are never compared with these.
+US corn, soybeans and winter wheat use method version 4; other regions use version 3.
+Rows measured another way are never compared with these.
 
 ## Measurement
 
 | Problem in the earlier method | What is done now |
 |---|---|
 | ESA added 1000 to all values from processing baseline 04.00 (25 Jan 2022). NDVI fell by about 0.2 | Removed scene by scene, using each scene's own baseline |
-| Regions were rectangles of towns, forest, water and every crop | State or province boundary, and only land that grows the crop: USDA crop-frequency layers in the US, ESA WorldCover cropland elsewhere |
+| Regions were rectangles of towns, forest, water and every crop | State or province boundary, and only land that grows the crop: for US corn and soybeans the fields expected to carry it that year (below), for US wheat USDA's crop-frequency layer, and ESA WorldCover cropland elsewhere |
 | One image tile, the clearest, was kept per day. The area measured changed daily | A fixed panel of up to 30 tiles per region, chosen once |
 | Cloud classes were sampled at a single pixel | A 180 m cell counts only if 95% of its native pixels are vegetation or bare soil |
 | 16-day windows started at the first image found, so they shifted between years | Windows start on the first day of the season |
@@ -23,6 +24,21 @@ window, which does not exist yet when a live signal is made.
 Cells are NDVI = (B08 - B04) / (B08 + B04) and LSWI = (B08 - B11) / (B08 + B11),
 the median of up to six scenes per window.
 
+### Which field is corn this year?
+
+Corn and soybeans swap fields, so "land that often grows corn" is also land that often
+grows soybeans, and the two used to read the same. USDA's map of a season comes out only
+after harvest, so using it would give past seasons something the live season cannot have.
+Every season therefore uses the two maps published before planting:
+
+- corn: soybeans last year, or corn two years running
+- soybeans: corn last year and soybeans the year before
+
+A 180 m cell counts if at least 60% of it is expected to carry the crop. Once the real
+map is out, the run log reports how much of the mask was right.
+
+US regions are also measured county by county (`quantagri_counties/`).
+
 ## Is this month unusual?
 
 The newest complete month is compared with the same month in past seasons using
@@ -31,21 +47,40 @@ spread come from few seasons. With five seasons, a plain z-score of 2 happens by
 chance about 14% of the time. At least four seasons are required, and results are
 corrected for the number of regions tested (Benjamini-Hochberg).
 
-## Does NDVI predict yield?
+## Does it predict yield?
 
-Ten seasons cannot support a dozen features or a tree ensemble, so the LightGBM,
-random forest and isolation forest models are gone. In their place:
+**US corn, soybeans and wheat: by county.** Ten state seasons cannot support more than one
+predictor, but counties give hundreds of observations:
 
-- **One predictor**: mean NDVI in key months, fixed in advance from crop biology
-  (`yield_months` in the region config). Choosing the month with the best R² guarantees a good-looking R².
-- **Detrended target**: yield minus its own linear trend, fitted without the season
-  being tested. The trend uses yields from 2000 on where available.
-- **Leave one season out** for every score.
-- **Skill** is the share of the trend's squared error that NDVI removes. It must
-  reach 10%, hold up against 999 random shuffles, and survive correction across
-  regions (q <= 0.10).
-- Spectral velocity over green-up is scored the same way and reported beside it
-  (`velocity_skill`, `velocity_p`). It does not drive the signal.
+> yield, % from the county's own trend = a + b NDVI + c heat + d rain + e rain²
+
+- Heat is degree days above 29 °C and rain is the total, both from NASA POWER, over the same
+  key months as NDVI. The months are fixed in advance from crop biology.
+- Each predictor is measured from that county's own average. One equation per crop, weighted
+  by harvested area.
+- Counties share a summer, so a hundred counties are **not** a hundred tests. Each score
+  leaves out a whole year in every state, and the permutation test shuffles whole years.
+- County predictions are added up and judged at state level, against the trend and USDA.
+- The model with NDVI and weather was chosen before any result was seen. NDVI alone, weather
+  alone, and weather since 2000 are reported beside it, never picked from.
+
+**Mato Grosso and Buenos Aires: by region.** One predictor, mean NDVI in the key months,
+against detrended yield from CONAB and Argentina's agriculture ministry.
+
+Both must remove at least 10% of the trend's squared error, leaving out the season tested,
+hold up against random shuffles, and survive correction across regions (q <= 0.10).
+
+## Would it pay?
+
+`quantagri_backtest.py` makes one trade a year in corn and in soybeans, from mid-September,
+when the key months and USDA's September forecast are in, to mid-October, after the next
+report. It trades the gap between the model and USDA, refitted on earlier years only, and
+charges 0.2%. It also trades on the final yield, which nobody had: if that does not pay, no
+yield forecast can pay this way.
+
+The price series is Yahoo's continuous front contract, which is the new-crop contract for
+the whole trade. There is one trade a year, so the test is weak. Wheat is left out because
+its contract rolls inside the window.
 
 ## Signal
 
@@ -55,22 +90,21 @@ the benchmark comes from the prediction error, and 65% is needed either way.
 **Direction is the price direction.** Yield above the benchmark is more supply, which
 is bearish: SHORT. Yield below it is LONG. Earlier versions had this backwards.
 
-The benchmark is USDA's forecast for the same month, if the model has beaten that
-forecast over at least eight seasons. Otherwise it is the trend, and the signal says so.
-A signal against the trend is **not** evidence of a surprise to the market, which
-already knows the weather and USDA's numbers.
+Where USDA publishes a forecast, the model must have beaten it over at least eight seasons,
+and it is the benchmark. Beating only the trend is not enough: the market already has
+USDA's number. Elsewhere the benchmark is the trend, and the signal says so.
 
 The old -4 to +4 conviction score is gone. It counted the same NDVI several times.
 
 ## Known limits
 
-- No trading backtest. Skill at predicting yield is not profit: prices, costs and
-  timing are not modelled.
-- One state is a small part of a world market.
-- Corn and soy rotate. In Illinois their masks overlap heavily, so their NDVI is
-  similar and the two are not independent evidence.
+- The backtest has too few trades to prove a profit, and ignores slippage beyond its flat cost.
+- The states modelled are a large part of the US crop but not the world market.
+- The rotation mask misses fields that break the pattern, such as a wet spring switch to soybeans.
+- Weather is on a grid of about 50 km and misses local storms. Irrigation is not modelled.
+- USDA publishes fewer county yields than it used to, and leaves out counties with few reports.
 - The non-US mask is all cropland, not one crop.
-- Masks are fixed (US 2008-2021, elsewhere 2021), so new or abandoned fields are missed.
+- Wheat and non-US masks are fixed (wheat 2008-2021, elsewhere 2021), so new or abandoned fields are missed.
 - The tile + window model assumes tiles green up together. Where planting moves
   north over weeks, it only partly corrects for missing tiles.
 - NDVI saturates in dense canopy, which weakens it for high-yield corn.

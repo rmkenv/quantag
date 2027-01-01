@@ -1,8 +1,8 @@
-name: QuantAgri Monthly Analysis
+name: QuantAgri Weekly Analysis
 
 on:
   schedule:
-    - cron: '0 8 1 * *'
+    - cron: '0 8 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -11,9 +11,11 @@ permissions:
 jobs:
   analyse:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -23,14 +25,19 @@ jobs:
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: python quantagri/quantagri_yields_updater.py
-      - run: python quantagri/quantagri_yield_model.py
+      - name: Update weather
+        run: python quantagri/quantagri_weather.py
+      - name: Score the models
+        run: python quantagri/quantagri_yield_model.py --report_csv quantagri_analysis/quantagri_model_report.csv
+      - name: Backtest
+        run: python quantagri/quantagri_backtest.py
       - run: python quantagri/quantagri_monthly_analysis.py
       - name: Commit
         run: |
           git config user.name "QuantAgri Bot"
           git config user.email "actions@github.com"
           git add quantagri_analysis official_yields.csv quantagri_live/quantagri_signal_scorecard.csv
-          [ -f usda_forecasts.csv ] && git add usda_forecasts.csv
-          git diff --staged --quiet || git commit -m "analysis: monthly stats $(date -u '+%Y-%m') [skip ci]"
+          for f in usda_forecasts.csv county_yields.csv quantagri_weather data/prices/history.csv; do [ -e $f ] && git add $f; done
+          git diff --staged --quiet || git commit -m "analysis: weekly $(date -u '+%Y-%m-%d') [skip ci]"
           git pull --rebase origin main
           git push

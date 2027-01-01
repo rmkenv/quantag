@@ -22,10 +22,30 @@ class GrowingSeason:
     yield_months: Tuple[int, ...]                 # when yield is set
     greenup_months: Tuple[int, ...]               # for spectral velocity
 
+    @property
+    def is_county(self) -> bool:
+        """US grain: USDA publishes county yields, so it is measured and modelled by county."""
+        return self.region_id.endswith("_us") and self.commodity in ("corn", "soy", "wheat")
+
+    @property
+    def rotates(self) -> bool:
+        """Corn and soybeans swap fields, so the mask has to follow the rotation."""
+        return self.is_county and self.commodity in ("corn", "soy")
+
+    @property
+    def active(self) -> bool:
+        """Measured daily. The rest are paused: no sourced yields to test them against."""
+        return self.is_county or (self.commodity, self.region_id) in TESTABLE_ABROAD
+
+    @property
+    def method_version(self) -> int:
+        return 4 if self.is_county else 3
+
     def crosses_year(self) -> bool:
         return self.end_month < self.start_month
 
 
+TESTABLE_ABROAD = {("soy", "mato_grosso_br"), ("corn", "mato_grosso_br"), ("soy", "buenos_aires_ar")}
 WORLD = (-90.0, -180.0, 90.0, 180.0)              # no box: use the whole boundary
 CORN, SOY = ((7, 8), (6, 7)), ((8,), (6, 7))
 
@@ -73,6 +93,9 @@ COMMODITY_SEASONS = [
     _region("cotton", "xinjiang_tarim_cn", "Cotton, Tarim Basin",    4, 9,  ((7, 8), (6, 7)), (34.3, 73.5, 41.5, 96.4), "xinjiang"),
     _region("cotton", "xinjiang_north_cn", "Cotton, North Xinjiang", 5, 9,  ((7, 8), (6, 7)), (41.5, 73.5, 49.2, 96.4), "xinjiang"),
 ]
+
+
+ACTIVE_SEASONS = [s for s in COMMODITY_SEASONS if s.active]
 
 
 def get_season_date_range(season: GrowingSeason, year: int) -> Tuple[str, str]:

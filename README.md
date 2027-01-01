@@ -1,6 +1,6 @@
 # QuantAg
 
-Daily Sentinel-2 crop monitoring for 27 regions, with a strict test of whether
+Daily Sentinel-2 crop monitoring for 17 regions, with a strict test of whether
 it predicts yield, plus market prices and weekly newsletters. Dashboard: https://quantag-sable.vercel.app
 
 Read [METHODS.md](METHODS.md) before using any number here.
@@ -14,13 +14,13 @@ or podcast scripts were brought here. Its prices and remote sensing news are rea
 Everything was re-based on method version 3, so past seasons must be measured once.
 
 1. **Actions > QuantAgri Historical Seasons > Run workflow.** Measures 2016-2025 for
-   all 27 in parallel. Re-run it if a region fails: finished seasons are skipped.
+   all active regions in parallel. Re-run it if a region fails: finished seasons are skipped.
 2. Add a free [NASS key](https://quickstats.nass.usda.gov/api) as the repository secret
-   `NASS_API_KEY`, then run **QuantAgri Monthly Analysis**. This fills yields and USDA
+   `NASS_API_KEY`, then run **QuantAgri Weekly Analysis**. This fills yields, weather and USDA
    forecasts for the nine US states covered (corn, soy and winter wheat).
-3. For other regions, enter yields in `official_yields.csv` with their `source`.
-   `year` is the year the season **starts**, so Mato Grosso 2016/17 is 2016.
-
+3. Ten more regions are configured but paused, because they have no sourced yields to be tested
+   against. To restart one, add yields with their `source` to `official_yields.csv` and add the
+   region to `TESTABLE_ABROAD` in the region config.
 4. Add the secrets `OLLAMA_API_KEY` and `GNEWS_API_KEY` for the newsletters.
 
 Until then the dashboard shows older data, marked as not comparable, and withholds signals.
@@ -31,7 +31,7 @@ Until then the dashboard shows older data, marked as not comparable, and withhol
 |---|---|---|
 | Daily Monitor | 06:00 UTC | Measures regions in season, scores signals, fetches prices, opens an issue for a new signal or unusual velocity |
 | Historical Seasons | By hand | Measures past seasons |
-| Monthly Analysis | 1st, 08:00 UTC | Updates yields, tests anomalies and correlations |
+| Weekly Analysis | Monday 08:00 UTC | Updates yields and weather, scores the models, runs the backtest |
 | Publications | Friday 22:00 and 23:00 UTC, 1st 10:00 | Remote sensing digest, crop newsletter, podcast script. The crop newsletter stops if nothing was measured |
 
 Actions needs **Settings > Actions > General > Workflow permissions > Read and write**.
@@ -45,9 +45,13 @@ Actions needs **Settings > Actions > General > Workflow permissions > Read and w
 | `quantagri_live_monitor.py` | Daily run |
 | `quantagri_historical_monthly.py` | Past seasons |
 | `quantagri_stats.py` | Small-sample tests |
-| `quantagri_yield_model.py` | Yield model and signal |
+| `quantagri_rotation.py` | Which fields carry corn or soybeans each year |
+| `quantagri_weather.py` | Heat and rain from NASA POWER |
+| `quantagri_county_model.py` | County yield model |
+| `quantagri_yield_model.py` | Signal, and the model for regions without counties |
+| `quantagri_backtest.py` | Would it have made money? |
 | `quantagri_monthly_analysis.py` | Monthly report |
-| `quantagri_yields_updater.py` | USDA yields and forecasts |
+| `quantagri_yields_updater.py` | Yields from USDA, CONAB and Argentina, and USDA forecasts |
 | `quantagri_merge_live.py` | Combines the daily jobs |
 
 `scripts/` holds prices, the signal file, newsletters and the podcast script. A language model
@@ -63,6 +67,8 @@ It is unchanged and no workflow runs it.
 | Path | Content |
 |---|---|
 | `quantagri_tiles/` | NDVI per tile and window. Everything else can be rebuilt from it |
+| `quantagri_counties/` | NDVI per US county and window |
+| `county_yields.csv`, `quantagri_weather/` | Inputs of the county model |
 | `quantagri_panel/` | The fixed tiles for each region |
 | `quantagri_historical/` | Monthly means of past seasons |
 | `quantagri_live/quantagri_composites.csv` | Current season, with standard errors |

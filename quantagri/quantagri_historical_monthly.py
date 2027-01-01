@@ -15,8 +15,8 @@ import sys
 
 import pandas as pd
 
-from quantagri_commodity_config import COMMODITY_SEASONS, get_season_date_range
-from quantagri_imagery import METHOD_VERSION, season_series
+from quantagri_commodity_config import ACTIVE_SEASONS, get_season_date_range
+from quantagri_imagery import season_series
 from quantagri_stats import current_method, month_of
 
 COLUMNS = ["commodity", "region_id", "season_year", "year", "month", "month_label",
@@ -35,7 +35,7 @@ def monthly(series: pd.DataFrame, season, year: int) -> pd.DataFrame:
                 coverage=("coverage", "mean"), n_composites=("NDVI", "size")).reset_index()
     out["commodity"], out["region_id"], out["season_year"] = season.commodity, season.region_id, year
     out["month_label"] = pd.to_datetime(out[["year", "month"]].assign(day=1)).dt.strftime("%b %Y")
-    out["method_version"] = METHOD_VERSION
+    out["method_version"] = season.method_version
     return out[COLUMNS].round({"ndvi_mean": 4, "ndvi_max": 4, "ndvi_se": 4, "lswi_mean": 4, "velocity_mean": 5, "coverage": 3})
 
 
@@ -62,11 +62,11 @@ def merge_regions(source: str, end_year: int, root: str = ".") -> None:
         folder, name = path.split(os.sep)[-2:]
         target = os.path.join(root, folder, name)
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        if folder == "quantagri_tiles" and os.path.exists(target):
+        if folder in ("quantagri_tiles", "quantagri_counties") and os.path.exists(target):
             new, held = pd.read_csv(path), pd.read_csv(target)
             new = new[(new["season_year"] <= end_year) | ~new["season_year"].isin(held["season_year"])]
             held = held[~held["season_year"].isin(new["season_year"])]
-            pd.concat([held, new]).sort_values(["season_year", "window", "tile"]).to_csv(target, index=False)
+            pd.concat([held, new]).sort_values(["season_year", "window"], kind="stable").to_csv(target, index=False)
         else:
             shutil.copy(path, target)
 
@@ -74,7 +74,7 @@ def merge_regions(source: str, end_year: int, root: str = ".") -> None:
 def run(commodities, regions, start_year: int, end_year: int, folder: str, today: str) -> int:
     os.makedirs(folder, exist_ok=True)
     failed = 0
-    for season in COMMODITY_SEASONS:
+    for season in ACTIVE_SEASONS:
         if (commodities and season.commodity not in commodities) or (regions and season.region_id not in regions):
             continue
         path = f"{folder}/quantagri_monthly_{season.commodity}_{season.region_id}.csv"

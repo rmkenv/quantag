@@ -8,7 +8,8 @@ export const revalidate = 3600;
 export const metadata: Metadata = { title: "Data health" };
 
 export default async function Health() {
-  const { regions, yields } = await getData();
+  const { regions: all, yields } = await getData();
+  const regions = all.filter((r) => r.active);
   const steps = regions.flatMap((r) => { const s = offsetStep(r.past); return s ? [{ name: `${r.crop}, ${r.place}`, ...s }] : []; });
   const lift = steps.length ? steps.reduce((a, s) => a + s.before - s.after, 0) / steps.length : 0;
   const unsourced = yields.filter((y) => !y.source).length;

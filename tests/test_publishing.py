@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "quantagri")]
 
 import generate_signals as gs
+from quantagri_commodity_config import COMMODITY_SEASONS
 import newsletter
 
 LIVE = {"commodity": "corn", "region_id": "iowa_us", "season_year": 2026, "as_of_date": "2026-09-10", "current_ndvi": .7,
-        "current_ndvi_se": .01, "current_ndvi_velocity": -.004, "coverage": .9, "provisional": False, "method_version": 3}
+        "current_ndvi_se": .01, "current_ndvi_velocity": -.004, "coverage": .9, "provisional": False, "method_version": 4}
 SCORE = {"commodity": "corn", "region_id": "iowa_us", "status": "published", "signal": "SHORT", "prob_above": .8, "reason": None,
          "predicted_yield": 215.0, "benchmark": "trend", "benchmark_yield": 205.0}
 MONTH = {"commodity": "corn", "region_id": "iowa_us", "season_year": 2026, "month": 8, "ndvi_zscore": 1.4, "newest": True}
@@ -67,11 +68,11 @@ def test_empty_pipeline_publishes_nothing(tmp_path, monkeypatch):
 def test_newsletter_prompt_states_only_measured_facts():
     text = newsletter.summarise_signals(snapshot())
     assert "SIGNAL SHORT: predicted yield 215.0 against 205.0 (trend)" in text
-    assert "Cotton, South Texas" in text.split("NOT MEASURED")[1]
+    assert "Winter wheat, Kansas" in text.split("NOT MEASURED")[1]
     assert "May" not in newsletter.build_newsletter_prompt("x", text, {"etfs": {}, "futures": {}}).split("== SATELLITE")[0]
 
 
 def test_dashboard_lists_the_same_regions():
     text = (ROOT / "web/lib/regions.ts").read_text()
-    web = re.findall(r'commodity: "(\w+)", region: "(\w+)".*start: (\d+), end: (\d+)', text)
-    assert web == [(s.commodity, s.region_id, str(s.start_month), str(s.end_month)) for s in gs.COMMODITY_SEASONS]
+    web = re.findall(r'commodity: "(\w+)", region: "(\w+)".*start: (\d+), end: (\d+), active: (\w+)', text)
+    assert web == [(s.commodity, s.region_id, str(s.start_month), str(s.end_month), str(s.active).lower()) for s in COMMODITY_SEASONS]

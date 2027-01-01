@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from config import ENGINE_DIR, ROOT, SIG_DIR
 
 sys.path.insert(0, str(ENGINE_DIR))
-from quantagri_commodity_config import COMMODITY_SEASONS
-from quantagri_imagery import METHOD_VERSION
+from quantagri_commodity_config import ACTIVE_SEASONS
+from quantagri_stats import current_method
 
 NAMES = {"corn": "Corn", "soy": "Soybeans", "wheat": "Wheat", "sugar": "Sugar", "cotton": "Cotton"}
 STALE_DAYS = 20          # older than this and a region is out of season, not "current"
@@ -47,9 +47,9 @@ def last(df: pd.DataFrame, season, order: str):
 def build(live: pd.DataFrame, scores: pd.DataFrame, months: pd.DataFrame, today: str) -> dict:
     # Files written before method 3 have neither column
     months = months[months["newest"].astype(bool)] if "newest" in months else months.iloc[:0]
-    live = live[live["method_version"] == METHOD_VERSION] if "method_version" in live else live.iloc[:0]
+    live = current_method(live)
     out = []
-    for s in COMMODITY_SEASONS:
+    for s in ACTIVE_SEASONS:
         now, score, month = last(live, s, "as_of_date"), last(scores, s, "commodity"), last(months, s, "season_year")
         current = now is not None and (pd.Timestamp(today) - pd.Timestamp(now["as_of_date"])).days <= STALE_DAYS
         signal = value(score, "signal") if value(score, "status") == "published" and current else None

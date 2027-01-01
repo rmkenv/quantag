@@ -33,13 +33,13 @@ import numpy as np
 import pandas as pd
 import rasterio
 from rasterio.enums import Resampling
-from rasterio.features import geometry_mask
+from rasterio.features import geometry_mask, rasterize
 from rasterio.transform import Affine
 from rasterio.vrt import WarpedVRT
 from rasterio.warp import transform_bounds, transform_geom
 from shapely.geometry import box, mapping, shape
 
-METHOD_VERSION = 3
+METHOD_VERSION = 3       # the base method. Each region's own version is season.method_version
 STAC_URL       = "https://planetarycomputer.microsoft.com/api/stac/v1"
 
 WINDOW_DAYS    = 16
@@ -59,6 +59,7 @@ CDL_YEARS      = 14
 CDL_ASSET      = {"corn": "corn", "soy": "soybeans", "wheat": "wheat", "cotton": "cotton"}
 MIN_SHARE_CDL  = 0.30
 MIN_SHARE_WC   = 0.60
+MIN_SHARE_ROTATION = 0.60   # of a cell expected to carry the crop this year
 
 OFFSET_BASELINE, OFFSET_DN = 4.0, 1000
 
@@ -69,6 +70,8 @@ for _k, _v in dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY
 
 TILE_COLUMNS = ["commodity", "region_id", "season_year", "window", "window_start", "tile",
                 "ndvi", "lswi", "obs_day", "cover", "n_scenes", "method_version"]
+COUNTY_COLUMNS = ["commodity", "region_id", "season_year", "window", "window_start", "fips",
+                  "ndvi", "lswi", "area", "cover", "method_version"]
 
 
 # ---------------------------------------------------------------------------
@@ -208,6 +211,14 @@ def save_mask(panel_dir: str, season, tile: str, mask: np.ndarray) -> None:
     np.savez_compressed(path, share=mask)
 
 
+def season_masks(panel_dir: str, season, panel: pd.DataFrame, year: int) -> dict:
+    """{tile: crop share of each cell} for one season."""
+    if not season.rotates:
+        return load_masks(panel_dir, season, panel)
+    from quantagri_rotation import rotation_masks
+    return rotation_masks(season, panel, year, region_geometry(season))
+
+
 def load_masks(panel_dir: str, season, panel: pd.DataFrame) -> dict:
     """Masks are cached, not committed. Missing ones are rebuilt from the same static layer."""
     missing = [g for g in panel.to_dict("records") if not mask_path(panel_dir, season, g["tile"]).exists()]
@@ -264,8 +275,11 @@ def read_with_retry(item, tries: int = 3):
             time.sleep(5 * 2 ** attempt)
 
 
-def tile_window(items: list, share: np.ndarray, start: pd.Timestamp) -> dict:
-    """Median of each cell over the window, then the crop-weighted tile mean."""
+def tile_window(items: list, share: np.ndarray, start: pd.Timestamp, county: np.ndarray = None) -> dict:
+    """
+    Median of each cell over the window, then the crop-weighted tile mean.
+    `county` holds a county number per cell, 0 for none; each gets its own mean.
+    """
     got = [(i, r) for i in items if (r := read_with_retry(i)) is not None]
     out = {"failed": len(items) - len(got), "n_scenes": len(got)}
     if not got:
@@ -281,9 +295,16 @@ def tile_window(items: list, share: np.ndarray, start: pd.Timestamp) -> dict:
     use = w > 0
     weight = w[use]
     days = (seen * day[:, None, None]).sum(0)[use] / seen.sum(0)[use]
+    cell_ndvi, cell_lswi = np.nanmedian(ndvi[:, use], axis=0), np.nanmedian(lswi[:, use], axis=0)
+    if county is not None:
+        n, where = int(county.max()) + 1, county[use]
+        add = lambda ids, v: np.bincount(ids, v, minlength=n)
+        got_w, all_w = add(where, weight), add(county.ravel(), share.ravel())
+        out["counties"] = [(c, add(where, weight * cell_ndvi)[c] / got_w[c], add(where, weight * cell_lswi)[c] / got_w[c],
+                            got_w[c], all_w[c]) for c in np.flatnonzero(got_w > 0) if c]
     return {**out, "cover": cover,
-            "ndvi": float(np.average(np.nanmedian(ndvi[:, use], axis=0), weights=weight)),
-            "lswi": float(np.average(np.nanmedian(lswi[:, use], axis=0), weights=weight)),
+            "ndvi": float(np.average(cell_ndvi, weights=weight)),
+            "lswi": float(np.average(cell_lswi, weights=weight)),
             "obs_day": float(np.average(days, weights=weight))}
 
 
@@ -292,18 +313,18 @@ def tile_window(items: list, share: np.ndarray, start: pd.Timestamp) -> dict:
 # ---------------------------------------------------------------------------
 
 def measure_tiles(season, season_start: str, until: str, panel_dir: str,
-                  done: pd.DataFrame = None, workers: int = 16) -> pd.DataFrame:
+                  done: pd.DataFrame = None, workers: int = 16, counties: list = None) -> pd.DataFrame:
     """
     Tile-by-window measurements from the season start to `until`.
     Settled windows already in `done` are reused, so a daily run only reads
-    the newest ones.
+    the newest ones. County rows, where the region has them, go into `counties`.
     """
     start, last = pd.Timestamp(season_start), pd.Timestamp(until)
     panel = build_panel(season, panel_dir)
     settled = set()
     if done is not None and not done.empty:
         ends = pd.to_datetime(done["window_start"]) + pd.Timedelta(days=WINDOW_DAYS + SETTLE_DAYS)
-        done = done[(done["method_version"] == METHOD_VERSION) & (ends <= last - pd.Timedelta(days=WINDOW_DAYS))]
+        done = done[(done["method_version"] == season.method_version) & (ends <= last - pd.Timedelta(days=WINDOW_DAYS))]
         settled = set(done["window"])
 
     first = next((k for k in range((last - start).days // WINDOW_DAYS + 1) if k not in settled), None)
@@ -326,14 +347,15 @@ def measure_tiles(season, season_start: str, until: str, panel_dir: str,
         if tile in wanted and k not in settled and k >= 0:
             groups[tile, k].append(i)
     jobs = {key: sorted(v, key=lambda i: i.properties["eo:cloud_cover"])[:MAX_SCENES] for key, v in groups.items()}
-    masks = load_masks(panel_dir, season, panel) if jobs else {}
+    masks = season_masks(panel_dir, season, panel, start.year) if jobs else {}
+    grids = county_grids(season, panel) if jobs and season.is_county else {}
 
     def one(job):
         (tile, k), scenes = job
         w0 = start + pd.Timedelta(days=k * WINDOW_DAYS)
         return {"commodity": season.commodity, "region_id": season.region_id, "season_year": start.year,
-                "window": k, "window_start": f"{w0:%Y-%m-%d}", "tile": tile, "method_version": METHOD_VERSION,
-                **tile_window(scenes, masks[tile], w0)}
+                "window": k, "window_start": f"{w0:%Y-%m-%d}", "tile": tile, "method_version": season.method_version,
+                **tile_window(scenes, masks[tile], w0, grids.get(tile))}
 
     with ThreadPoolExecutor(workers) as pool:
         rows = list(pool.map(one, sorted(jobs.items())))
@@ -342,9 +364,48 @@ def measure_tiles(season, season_start: str, until: str, panel_dir: str,
     if read and failed / read > MAX_FAILED:
         raise RuntimeError(f"{failed} of {read} scenes could not be read: refusing to report partial data")
 
+    if counties is not None and season.is_county:
+        counties.append(county_means(rows))
     new = pd.DataFrame(rows).reindex(columns=TILE_COLUMNS)
     new = new.dropna(subset=["ndvi"])
     return new if done is None or done.empty else pd.concat([done, new], ignore_index=True)
+
+
+# ---------------------------------------------------------------------------
+# COUNTIES
+# ---------------------------------------------------------------------------
+
+def county_shapes(region_id: str) -> dict:
+    """{FIPS number: geometry} for one state."""
+    found = json.loads(Path(__file__).with_name("us_counties.geojson").read_text())["features"]
+    return {int(f["properties"]["fips"]): shape(f["geometry"]) for f in found if f["properties"]["region_id"] == region_id}
+
+
+def county_grids(season, panel: pd.DataFrame) -> dict:
+    """{tile: FIPS number of each analysis cell, 0 outside the state}."""
+    shapes, out = county_shapes(season.region_id), {}
+    for g in panel.to_dict("records"):
+        crs, size = f"EPSG:{int(g['epsg'])}", int(g["size"])
+        transform = Affine(g["cell_m"], 0, g["left"], 0, -g["cell_m"], g["top"])
+        here = box(*transform_bounds(crs, "EPSG:4326", g["left"], g["top"] - size * g["cell_m"],
+                                     g["left"] + size * g["cell_m"], g["top"]))
+        parts = [(transform_geom("EPSG:4326", crs, mapping(s)), fips) for fips, s in shapes.items() if s.intersects(here)]
+        out[g["tile"]] = rasterize(parts, (size, size), transform=transform, dtype="int32") if parts \
+            else np.zeros((size, size), "int32")
+    return out
+
+
+def county_means(rows: list) -> pd.DataFrame:
+    """One row per county and window, joining the tiles a county falls on."""
+    flat = [{**{k: r[k] for k in ("commodity", "region_id", "season_year", "window", "window_start", "method_version")},
+             "fips": int(c), "n": n * seen, "l": l * seen, "seen": seen, "area": total}
+            for r in rows for c, n, l, seen, total in r.get("counties", [])]
+    if not flat:
+        return pd.DataFrame(columns=COUNTY_COLUMNS)
+    keys = ["commodity", "region_id", "season_year", "window", "window_start", "method_version", "fips"]
+    d = pd.DataFrame(flat).groupby(keys, as_index=False).sum()
+    d["ndvi"], d["lswi"], d["cover"] = d["n"] / d["seen"], d["l"] / d["seen"], d["seen"] / d["area"]
+    return d[COUNTY_COLUMNS]
 
 
 # ---------------------------------------------------------------------------
@@ -419,15 +480,33 @@ def tiles_path(data_dir: str, season) -> str:
     return os.path.join(data_dir, f"{season.commodity}_{season.region_id}.csv")
 
 
+def save_counties(new: pd.DataFrame, folder: str, season, year: int) -> None:
+    """Replace the windows just measured, keep the rest."""
+    if new.empty:
+        return
+    os.makedirs(folder, exist_ok=True)
+    path = tiles_path(folder, season)
+    if os.path.exists(path):
+        old = pd.read_csv(path)
+        again = (old["season_year"] == year) & old["window"].isin(new["window"]) | (old["method_version"] != season.method_version)
+        new = pd.concat([old[~again], new], ignore_index=True) if (~again).any() else new
+    new.sort_values(["season_year", "window", "fips"]).round(
+        {"ndvi": 4, "lswi": 4, "area": 1, "cover": 3}).to_csv(path, index=False)
+
+
 def season_series(season, season_start: str, until: str, data_dir: str = "quantagri_tiles",
-                  panel_dir: str = "quantagri_panel", save: bool = True, as_of: str = None) -> pd.DataFrame:
+                  panel_dir: str = "quantagri_panel", save: bool = True, as_of: str = None,
+                  county_dir: str = "quantagri_counties") -> pd.DataFrame:
     """
     Measure, store the tile values, and return the region series.
     `as_of` is the run date, if later than `until` (a finished season).
     """
     path, year = tiles_path(data_dir, season), pd.Timestamp(season_start).year
     stored = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=TILE_COLUMNS)
-    tiles = measure_tiles(season, season_start, until, panel_dir, stored[stored["season_year"] == year])
+    counties = []
+    tiles = measure_tiles(season, season_start, until, panel_dir, stored[stored["season_year"] == year], counties=counties)
+    if save and counties:
+        save_counties(counties[0], county_dir, season, year)
     if save and tiles is not None and not tiles.empty:
         os.makedirs(data_dir, exist_ok=True)
         keep = stored[stored["season_year"] != year]

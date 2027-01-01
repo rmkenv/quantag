@@ -36,15 +36,15 @@ def copy_measurements(artifacts: str, root: str) -> None:
     """
     for job in sorted(glob.glob(f"{artifacts}/live-*")):
         commodity = os.path.basename(job).split("-")[1]
-        for folder in ("quantagri_tiles", "quantagri_panel"):
+        for folder in ("quantagri_tiles", "quantagri_counties", "quantagri_panel"):
             for path in glob.glob(f"{job}/{folder}/{commodity}_*.csv"):
                 target = os.path.join(root, folder, os.path.basename(path))
                 os.makedirs(os.path.dirname(target), exist_ok=True)
-                if folder == "quantagri_tiles" and os.path.exists(target):
+                if folder != "quantagri_panel" and os.path.exists(target):
                     new, held = pd.read_csv(path), pd.read_csv(target)
                     season = new["season_year"].max()
                     pd.concat([held[held["season_year"] != season], new[new["season_year"] == season]]).sort_values(
-                        ["season_year", "window", "tile"]).to_csv(target, index=False)
+                        ["season_year", "window"], kind="stable").to_csv(target, index=False)
                 elif not os.path.exists(target):
                     shutil.copy(path, target)
 

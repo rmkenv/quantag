@@ -32,6 +32,9 @@ SERIES = {
 # Whole states only. Part-states such as South Texas must not get a state figure.
 STATES = {"iowa_us": "IA", "illinois_us": "IL", "indiana_us": "IN", "minnesota_us": "MN", "nebraska_us": "NE",
           "ohio_us": "OH", "kansas_us": "KS", "oklahoma_us": "OK", "colorado_us": "CO"}
+# Before these dates Quick Stats already has a "YEAR" figure, but it is only the last forecast.
+# (years after the crop year, month, day)
+FINAL_FROM = {"corn": (1, 1, 20), "soy": (1, 1, 20), "wheat": (0, 10, 5)}
 MONTHS = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
 
 
@@ -64,9 +67,13 @@ def fetch(short_desc: str, state: str, key: str) -> list:
         raise RuntimeError(f"NASS request failed for {state}: {type(e).__name__}") from None
 
 
-def update(yields: pd.DataFrame, forecasts: pd.DataFrame, commodity: str, region: str, records: list) -> tuple:
+def update(yields: pd.DataFrame, forecasts: pd.DataFrame, commodity: str, region: str, records: list,
+           today: str = None) -> tuple:
     """Replace everything held for one region with what NASS publishes."""
     final, ahead = parse(records)
+    later, month, day = FINAL_FROM[commodity]
+    now = pd.Timestamp(today) if today else pd.Timestamp.now()
+    final = {y: v for y, v in final.items() if now >= pd.Timestamp(y + later, month, day)}
     if not final:
         raise RuntimeError(f"NASS returned no final yields for {commodity}/{region}")
     here = lambda df: (df["commodity"] == commodity) & (df["region_id"] == region)

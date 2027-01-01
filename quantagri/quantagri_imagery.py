@@ -121,7 +121,9 @@ def crop_share(items: list, asset: str, crs, transform, size: int, decode) -> np
 
 
 def decode_cdl(a):
-    return np.clip(a.filled(0).astype("float32") / CDL_YEARS, 0, 1)
+    """Years planted, 1 to 14. Any other code is background, whatever the file says about nodata."""
+    years = a.filled(0).astype("float32")
+    return np.where((years >= 1) & (years <= CDL_YEARS), years / CDL_YEARS, 0).astype("float32")
 
 
 def decode_worldcover(a):
@@ -191,7 +193,8 @@ def build_panel(season, panel_dir: str, max_tiles: int = MAX_TILES) -> pd.DataFr
     panel = pd.DataFrame([g for g, _ in chosen])
     panel["eligible_tiles"] = len(eligible)
     panel.to_csv(index, index=False)
-    print(f"  Panel: {len(chosen)} of {len(eligible)} tiles, {panel.crop_area.sum() / total:.0%} of crop area")
+    print(f"  Panel: {len(chosen)} of {len(eligible)} tiles, {panel.crop_area.sum() / total:.0%} of crop area, "
+          f"{panel.crop_area.sum() * (panel.cell_m.iloc[0] ** 2) / 1e10:.2f} Mha a year")
     return panel
 
 

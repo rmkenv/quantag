@@ -25,7 +25,6 @@ corn,illinois_us,2022,214.0,USDA NASS Quick Stats
 corn,illinois_us,2023,206.0,USDA NASS Quick Stats
 corn,illinois_us,2024,217.0,USDA NASS Quick Stats
 corn,illinois_us,2025,214.0,USDA NASS Quick Stats
-corn,illinois_us,2026,200.0,USDA NASS Quick Stats
 corn,indiana_us,2000,146.0,USDA NASS Quick Stats
 corn,indiana_us,2001,156.0,USDA NASS Quick Stats
 corn,indiana_us,2002,121.0,USDA NASS Quick Stats
@@ -52,7 +51,6 @@ corn,indiana_us,2022,190.0,USDA NASS Quick Stats
 corn,indiana_us,2023,203.0,USDA NASS Quick Stats
 corn,indiana_us,2024,198.0,USDA NASS Quick Stats
 corn,indiana_us,2025,204.0,USDA NASS Quick Stats
-corn,indiana_us,2026,195.0,USDA NASS Quick Stats
 corn,iowa_us,2000,144.0,USDA NASS Quick Stats
 corn,iowa_us,2001,146.0,USDA NASS Quick Stats
 corn,iowa_us,2002,163.0,USDA NASS Quick Stats
@@ -79,7 +77,6 @@ corn,iowa_us,2022,200.0,USDA NASS Quick Stats
 corn,iowa_us,2023,201.0,USDA NASS Quick Stats
 corn,iowa_us,2024,211.0,USDA NASS Quick Stats
 corn,iowa_us,2025,210.0,USDA NASS Quick Stats
-corn,iowa_us,2026,219.0,USDA NASS Quick Stats
 corn,minnesota_us,2000,145.0,USDA NASS Quick Stats
 corn,minnesota_us,2001,130.0,USDA NASS Quick Stats
 corn,minnesota_us,2002,157.0,USDA NASS Quick Stats
@@ -106,7 +103,6 @@ corn,minnesota_us,2022,195.0,USDA NASS Quick Stats
 corn,minnesota_us,2023,185.0,USDA NASS Quick Stats
 corn,minnesota_us,2024,174.0,USDA NASS Quick Stats
 corn,minnesota_us,2025,201.0,USDA NASS Quick Stats
-corn,minnesota_us,2026,204.0,USDA NASS Quick Stats
 corn,nebraska_us,2000,126.0,USDA NASS Quick Stats
 corn,nebraska_us,2001,147.0,USDA NASS Quick Stats
 corn,nebraska_us,2002,128.0,USDA NASS Quick Stats
@@ -133,7 +129,6 @@ corn,nebraska_us,2022,165.0,USDA NASS Quick Stats
 corn,nebraska_us,2023,182.0,USDA NASS Quick Stats
 corn,nebraska_us,2024,188.0,USDA NASS Quick Stats
 corn,nebraska_us,2025,194.0,USDA NASS Quick Stats
-corn,nebraska_us,2026,184.0,USDA NASS Quick Stats
 corn,ohio_us,2000,147.0,USDA NASS Quick Stats
 corn,ohio_us,2001,138.0,USDA NASS Quick Stats
 corn,ohio_us,2002,89.0,USDA NASS Quick Stats
@@ -160,7 +155,6 @@ corn,ohio_us,2022,187.0,USDA NASS Quick Stats
 corn,ohio_us,2023,198.0,USDA NASS Quick Stats
 corn,ohio_us,2024,177.0,USDA NASS Quick Stats
 corn,ohio_us,2025,184.0,USDA NASS Quick Stats
-corn,ohio_us,2026,200.0,USDA NASS Quick Stats
 cotton,north_texas_us,2016,760.0,
 cotton,north_texas_us,2017,820.0,
 cotton,north_texas_us,2018,700.0,
@@ -231,7 +225,6 @@ soy,illinois_us,2022,63.0,USDA NASS Quick Stats
 soy,illinois_us,2023,63.0,USDA NASS Quick Stats
 soy,illinois_us,2024,64.0,USDA NASS Quick Stats
 soy,illinois_us,2025,62.5,USDA NASS Quick Stats
-soy,illinois_us,2026,64.0,USDA NASS Quick Stats
 soy,indiana_us,2000,46.0,USDA NASS Quick Stats
 soy,indiana_us,2001,49.0,USDA NASS Quick Stats
 soy,indiana_us,2002,41.5,USDA NASS Quick Stats
@@ -258,7 +251,6 @@ soy,indiana_us,2022,57.5,USDA NASS Quick Stats
 soy,indiana_us,2023,61.0,USDA NASS Quick Stats
 soy,indiana_us,2024,59.0,USDA NASS Quick Stats
 soy,indiana_us,2025,59.5,USDA NASS Quick Stats
-soy,indiana_us,2026,63.0,USDA NASS Quick Stats
 soy,iowa_us,2000,43.5,USDA NASS Quick Stats
 soy,iowa_us,2001,44.0,USDA NASS Quick Stats
 soy,iowa_us,2002,48.0,USDA NASS Quick Stats
@@ -285,7 +277,6 @@ soy,iowa_us,2022,58.5,USDA NASS Quick Stats
 soy,iowa_us,2023,58.0,USDA NASS Quick Stats
 soy,iowa_us,2024,60.0,USDA NASS Quick Stats
 soy,iowa_us,2025,63.5,USDA NASS Quick Stats
-soy,iowa_us,2026,65.0,USDA NASS Quick Stats
 soy,mato_grosso_br,2016,53.9,
 soy,mato_grosso_br,2017,57.8,
 soy,mato_grosso_br,2018,55.7,
@@ -323,7 +314,6 @@ soy,minnesota_us,2022,50.0,USDA NASS Quick Stats
 soy,minnesota_us,2023,48.0,USDA NASS Quick Stats
 soy,minnesota_us,2024,45.0,USDA NASS Quick Stats
 soy,minnesota_us,2025,52.5,USDA NASS Quick Stats
-soy,minnesota_us,2026,54.0,USDA NASS Quick Stats
 soy,nebraska_us,2000,38.0,USDA NASS Quick Stats
 soy,nebraska_us,2001,45.5,USDA NASS Quick Stats
 soy,nebraska_us,2002,38.5,USDA NASS Quick Stats
@@ -350,7 +340,6 @@ soy,nebraska_us,2022,49.0,USDA NASS Quick Stats
 soy,nebraska_us,2023,51.5,USDA NASS Quick Stats
 soy,nebraska_us,2024,57.5,USDA NASS Quick Stats
 soy,nebraska_us,2025,65.5,USDA NASS Quick Stats
-soy,nebraska_us,2026,62.0,USDA NASS Quick Stats
 sugar,sao_paulo_br,2016,72.5,
 sugar,sao_paulo_br,2017,73.2,
 sugar,sao_paulo_br,2018,69.4,

@@ -38,8 +38,8 @@ class World:
     def __init__(self, folder):
         self.dir, self.scenes, self.reads = folder, [], 0
         for tile, (x, y) in self.ORIGIN.items():
-            count = np.zeros((90, 90), "uint8"); count[:, :45] = 7        # wheat in 7 of 14 years
-            self.write(f"cdl_{tile}", count, 20, x, y, nodata=255)
+            count = np.full((90, 90), 255, "uint8"); count[:, :45] = 7    # wheat in 7 of 14 years, else background
+            self.write(f"cdl_{tile}", count, 20, x, y, nodata=None)
         self.land = [NS(id=t, geometry=self.footprint(t), assets={"wheat": NS(href=str(folder / f"cdl_{t}.tif"))})
                      for t in self.ORIGIN]
 
@@ -331,6 +331,11 @@ def test_nass_separates_finals_from_forecasts():
                         {"commodity": "soy", "region_id": "x", "year": 2022, "official_yield": 50, "source": ""}])
     y, f = update(old, pd.DataFrame(columns=["commodity", "region_id", "year", "month", "forecast"]), "corn", "iowa_us", records)
     assert sorted(y.official_yield) == [50, 211] and len(f) == 2
+    # On 1 January the figure for last year is still the November forecast
+    both = [r("YEAR", "219", 2026), r("YEAR", "210", 2025)]
+    for today, years in (("2027-01-01", [2025]), ("2027-01-25", [2025, 2026])):
+        y, _ = update(old.iloc[:0], f.iloc[:0], "corn", "iowa_us", both, today)
+        assert sorted(y.year) == years
 
 
 def test_region_jobs_keep_the_season_the_daily_monitor_added(tmp_path):
@@ -343,3 +348,14 @@ def test_region_jobs_keep_the_season_the_daily_monitor_added(tmp_path):
     merge_regions(str(tmp_path / "jobs"), 2025, str(tmp_path / "main"))
     out = pd.read_csv(tmp_path / "main/quantagri_tiles/soy_x.csv")
     assert dict(zip(out.season_year, out.ndvi)) == {2024: .5, 2025: .6, 2026: .9}
+
+
+def test_daily_merge_leaves_past_seasons_alone(tmp_path):
+    row = lambda y, v: {"season_year": y, "window": 0, "tile": "15TUG", "ndvi": v}
+    for folder, rows in (("main", [row(2025, .7), row(2026, .1)]), ("art/live-soy-1", [row(2025, .2), row(2026, .9)])):
+        d = tmp_path / folder / "quantagri_tiles"
+        d.mkdir(parents=True)
+        pd.DataFrame(rows).to_csv(d / "soy_x.csv", index=False)
+    mg.copy_measurements(str(tmp_path / "art"), str(tmp_path / "main"))
+    out = pd.read_csv(tmp_path / "main/quantagri_tiles/soy_x.csv")
+    assert dict(zip(out.season_year, out.ndvi)) == {2025: .7, 2026: .9}

@@ -30,15 +30,23 @@ def alert_key(df: pd.DataFrame) -> pd.Series:
 
 def copy_measurements(artifacts: str, root: str) -> None:
     """
-    Tile values and panels. Each job also carries copies of the other
-    commodities' files as they were at checkout, so take only its own.
+    Tile values and panels. Each job also carries copies of other files as
+    they were at checkout, so take only its own commodity, and only the season
+    in progress: past seasons may have been measured again meanwhile.
     """
     for job in sorted(glob.glob(f"{artifacts}/live-*")):
         commodity = os.path.basename(job).split("-")[1]
         for folder in ("quantagri_tiles", "quantagri_panel"):
             for path in glob.glob(f"{job}/{folder}/{commodity}_*.csv"):
-                os.makedirs(os.path.join(root, folder), exist_ok=True)
-                shutil.copy(path, os.path.join(root, folder))
+                target = os.path.join(root, folder, os.path.basename(path))
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                if folder == "quantagri_tiles" and os.path.exists(target):
+                    new, held = pd.read_csv(path), pd.read_csv(target)
+                    season = new["season_year"].max()
+                    pd.concat([held[held["season_year"] != season], new[new["season_year"] == season]]).sort_values(
+                        ["season_year", "window", "tile"]).to_csv(target, index=False)
+                elif not os.path.exists(target):
+                    shutil.copy(path, target)
 
 
 def merge(artifacts: str, live_dir: str) -> pd.DataFrame:

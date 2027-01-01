@@ -1,10 +1,1 @@
 commodity,region_id,month,r,r2,n_years,p_value,q_value
-wheat,colorado_us,3,0.584,0.341,7,0.224,0.252
-wheat,colorado_us,4,0.81,0.655,7,0.051,0.098
-wheat,colorado_us,5,0.872,0.761,7,0.023,0.073
-wheat,colorado_us,6,0.803,0.645,7,0.054,0.098
-wheat,colorado_us,7,0.749,0.562,7,0.086,0.13
-wheat,kansas_us,3,0.65,0.423,7,0.162,0.208
-wheat,kansas_us,4,0.87,0.756,7,0.024,0.073
-wheat,kansas_us,5,0.988,0.976,8,0.0,0.0
-wheat,kansas_us,6,0.322,0.104,8,0.481,0.481

@@ -1,0 +1,8 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+cotton,north_texas_us,2025,2025,5,May 2025,0.1941,0.2055,0.0109,-0.1422,-0.00175,0.989,2,3
+cotton,north_texas_us,2025,2025,6,Jun 2025,0.1803,0.19,0.0105,-0.1655,0.00033,0.983,2,3
+cotton,north_texas_us,2025,2025,7,Jul 2025,0.2924,0.3116,0.0213,-0.0934,0.00341,0.996,2,3
+cotton,north_texas_us,2025,2025,8,Aug 2025,0.3324,0.3381,0.0217,-0.0606,0.00092,0.999,2,3
+cotton,north_texas_us,2025,2025,9,Sep 2025,0.3464,0.3586,0.0148,-0.0531,-0.00044,0.976,2,3
+cotton,north_texas_us,2025,2025,10,Oct 2025,0.3041,0.3041,0.0093,-0.0809,-0.00185,0.999,1,3
+cotton,north_texas_us,2025,2025,11,Nov 2025,0.2709,0.2709,0.006,-0.1011,-0.00264,0.951,1,3

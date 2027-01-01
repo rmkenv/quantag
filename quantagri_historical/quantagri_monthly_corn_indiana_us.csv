@@ -1,0 +1,6 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+corn,indiana_us,2025,2025,5,May 2025,0.2828,0.2871,0.0097,-0.131,0.00064,0.925,2,3
+corn,indiana_us,2025,2025,6,Jun 2025,0.5196,0.6356,0.018,0.0354,0.01065,0.897,2,3
+corn,indiana_us,2025,2025,7,Jul 2025,0.8061,0.8447,0.0087,0.3494,0.00731,0.851,2,3
+corn,indiana_us,2025,2025,8,Aug 2025,0.8373,0.8593,0.0047,0.3908,-0.00067,0.971,2,3
+corn,indiana_us,2025,2025,9,Sep 2025,0.4941,0.593,0.0105,0.0302,-0.0152,0.985,2,3

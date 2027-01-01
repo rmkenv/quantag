@@ -1,0 +1,6 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+corn,ohio_us,2025,2025,5,May 2025,0.2864,0.294,0.0064,-0.0929,-0.00151,0.543,2,3
+corn,ohio_us,2025,2025,6,Jun 2025,0.4038,0.5108,0.0078,-0.0387,0.00568,0.988,2,3
+corn,ohio_us,2025,2025,7,Jul 2025,0.7583,0.8328,0.0054,0.282,0.01139,0.969,2,3
+corn,ohio_us,2025,2025,8,Aug 2025,0.8254,0.8513,0.0032,0.3725,-0.00051,0.977,2,3
+corn,ohio_us,2025,2025,9,Sep 2025,0.4861,0.6095,0.0103,0.0317,-0.01565,0.971,2,3

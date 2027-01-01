@@ -1,0 +1,6 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+corn,heilongjiang_cn,2025,2025,5,May 2025,0.2114,0.2252,0.0037,-0.1815,0.0015,0.744,2,3
+corn,heilongjiang_cn,2025,2025,6,Jun 2025,0.4276,0.546,0.0086,-0.0527,0.01068,0.763,2,3
+corn,heilongjiang_cn,2025,2025,7,Jul 2025,0.8308,0.8592,0.0043,0.3594,0.01026,0.953,2,3
+corn,heilongjiang_cn,2025,2025,8,Aug 2025,0.8271,0.8561,0.0052,0.3942,-0.00163,0.905,2,3
+corn,heilongjiang_cn,2025,2025,9,Sep 2025,0.6161,0.6889,0.0175,0.1939,-0.00971,0.969,2,3

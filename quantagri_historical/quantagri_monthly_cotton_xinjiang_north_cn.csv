@@ -1,0 +1,6 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+cotton,xinjiang_north_cn,2025,2025,5,May 2025,0.243,0.2881,0.0164,0.017,0.00678,0.994,2,3
+cotton,xinjiang_north_cn,2025,2025,6,Jun 2025,0.5846,0.6729,0.0157,0.2459,0.01262,0.911,2,3
+cotton,xinjiang_north_cn,2025,2025,7,Jul 2025,0.7295,0.7309,0.0214,0.3631,0.00165,0.895,2,3
+cotton,xinjiang_north_cn,2025,2025,8,Aug 2025,0.6994,0.7264,0.0254,0.3346,-0.00168,0.995,2,3
+cotton,xinjiang_north_cn,2025,2025,9,Sep 2025,0.4838,0.5529,0.0229,0.1458,-0.00941,0.936,2,3

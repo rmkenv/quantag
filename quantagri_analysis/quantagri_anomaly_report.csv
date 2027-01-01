@@ -1,1 +1,1 @@
-
+commodity,region_id,season_year,year,month,ndvi_mean,ndvi_se,velocity_mean,coverage,n_composites,hist_mean,hist_seasons,ndvi_zscore,p_value,velocity_zscore,newest,q_value

@@ -1,0 +1,6 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+wheat,colorado_us,2025,2025,3,Mar 2025,0.1983,0.2001,0.0063,-0.1639,0.00028,1.0,2,3
+wheat,colorado_us,2025,2025,4,Apr 2025,0.2541,0.2714,0.0096,-0.1199,0.00198,0.947,2,3
+wheat,colorado_us,2025,2025,5,May 2025,0.277,0.2778,0.0093,-0.0961,0.00021,0.914,2,3
+wheat,colorado_us,2025,2025,6,Jun 2025,0.2368,0.2529,0.0083,-0.1388,-0.00186,1.0,2,3
+wheat,colorado_us,2025,2025,7,Jul 2025,0.2828,0.3042,0.0115,-0.1153,0.00296,0.999,2,3

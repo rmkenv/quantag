@@ -1,7 +1,9 @@
-QuantAgri monthly report, 2027-01-01 20:06 UTC
+QuantAgri monthly report, 2027-01-01 20:28 UTC
 
 Newest complete month
-  No season has been measured with the current method yet.
+  soy/buenos_aires_ar 2026-12: NDVI 0.440, too few past seasons (3 seasons)
+  soy/mato_grosso_br 2026-12: NDVI 0.754, too few past seasons (2 seasons)
+  sugar/sao_paulo_br 2026-12: NDVI 0.599, too few past seasons (2 seasons)
 
 Unusual after correction (q <= 0.1): 0
 

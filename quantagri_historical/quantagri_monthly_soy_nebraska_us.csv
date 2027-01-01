@@ -1,0 +1,8 @@
+commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
+soy,nebraska_us,2025,2025,5,May 2025,0.2273,0.2354,0.0045,-0.2058,0.00093,0.89,2,3
+soy,nebraska_us,2025,2025,6,Jun 2025,0.4888,0.6429,0.0116,-0.0162,0.0122,0.999,2,3
+soy,nebraska_us,2025,2025,7,Jul 2025,0.8396,0.8607,0.0033,0.3646,0.00702,0.956,2,3
+soy,nebraska_us,2025,2025,8,Aug 2025,0.8333,0.8573,0.0086,0.3763,-0.00182,0.927,2,3
+soy,nebraska_us,2025,2025,9,Sep 2025,0.5147,0.6533,0.0123,0.0411,-0.01221,0.885,2,3
+soy,nebraska_us,2025,2025,10,Oct 2025,0.292,0.292,0.005,-0.1533,-0.00657,1.0,1,3
+soy,nebraska_us,2025,2025,11,Nov 2025,0.2432,0.2432,0.004,-0.1561,-0.00309,0.648,1,3

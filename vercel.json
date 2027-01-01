@@ -4,5 +4,5 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "web/.next",
-  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- web package.json package-lock.json vercel.json"
+  "ignoreCommand": "if [ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- web package.json package-lock.json vercel.json 2>/dev/null; then exit 0; else exit 1; fi"
 }

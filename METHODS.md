@@ -37,7 +37,7 @@ Ten seasons cannot support a dozen features or a tree ensemble, so the LightGBM,
 random forest and isolation forest models are gone. In their place:
 
 - **One predictor**: mean NDVI in key months, fixed in advance from crop biology
-  (`KEY_MONTHS`). Choosing the month with the best R² guarantees a good-looking R².
+  (`yield_months` in the region config). Choosing the month with the best R² guarantees a good-looking R².
 - **Detrended target**: yield minus its own linear trend, fitted without the season
   being tested. The trend uses yields from 2000 on where available.
 - **Leave one season out** for every score.

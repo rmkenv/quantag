@@ -22,22 +22,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from quantagri_imagery import WINDOW_DAYS
+from quantagri_commodity_config import COMMODITY_SEASONS
 from quantagri_stats import current_method, month_of, q_values
 
-# (months that set yield, months of green-up for spectral velocity)
-KEY_MONTHS = {
-    ("corn",   "iowa_us"):           ([7, 8], [6, 7]),     # silking and grain fill
-    ("corn",   "illinois_us"):       ([7, 8], [6, 7]),
-    ("soy",    "illinois_us"):       ([8],    [6, 7]),     # pod fill
-    ("soy",    "mato_grosso_br"):    ([12, 1], [11, 12]),
-    ("wheat",  "kansas_us"):         ([4, 5], [3, 4]),     # jointing to heading
-    ("wheat",  "rostov_ru"):         ([5, 6], [4, 5]),
-    ("cotton", "south_texas_us"):    ([6, 7], [5, 6]),     # bloom to boll
-    ("cotton", "north_texas_us"):    ([7, 8], [6, 7]),
-    ("cotton", "xinjiang_tarim_cn"): ([7, 8], [6, 7]),
-    ("cotton", "xinjiang_north_cn"): ([7, 8], [6, 7]),
-}
 MIN_SEASONS  = 8
 MIN_SKILL    = 0.10      # share of squared error removed, against the benchmark
 MAX_Q        = 0.10
@@ -145,7 +132,11 @@ def put(table: pd.DataFrame, i, **values) -> None:
 def scorecard(history, composites, yields, forecasts, live) -> pd.DataFrame:
     history, composites, yields = current_method(history), current_method(composites), sourced(yields)
     rows = []
-    for (commodity, region), (months, greenup) in KEY_MONTHS.items():
+    for season in COMMODITY_SEASONS:
+        if not season.yield_months:
+            continue
+        commodity, region = season.commodity, season.region_id
+        months, greenup = list(season.yield_months), list(season.greenup_months)
         h, c = pick(history, commodity, region), pick(composites, commodity, region)
         y = pick(yields, commodity, region)
         y = y.groupby("year")["official_yield"].last() if len(y) else pd.Series(dtype=float)

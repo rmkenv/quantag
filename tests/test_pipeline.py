@@ -177,9 +177,9 @@ def test_jackknife_error_matches_theory():
 def test_every_region_has_a_boundary_and_key_months():
     for s in COMMODITY_SEASONS:
         assert im.region_geometry(s).area > 0
-        if s.commodity != "sugar":
-            months = {(s.start_month - 1 + i) % 12 + 1 for i in range((s.end_month - s.start_month) % 12 + 1)}
-            assert all(set(m) <= months for m in ym.KEY_MONTHS[s.commodity, s.region_id])
+        months = {(s.start_month - 1 + i) % 12 + 1 for i in range((s.end_month - s.start_month) % 12 + 1)}
+        assert set(s.yield_months) | set(s.greenup_months) <= months
+        assert bool(s.yield_months) == bool(s.greenup_months)
 
 
 # ── Statistics ───────────────────────────────────────────────────────────────

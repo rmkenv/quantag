@@ -48,6 +48,9 @@ class GrowingSeason:
     hemisphere   : str = 'N'
     notes        : str = ''
     boundary     : str = ''     # id in region_boundaries.geojson
+    # Fixed in advance from crop biology, never chosen by correlation
+    yield_months : Tuple[int, ...] = ()   # when yield is set; empty: no yield model
+    greenup_months : Tuple[int, ...] = () # for spectral velocity
 
     def crosses_year(self) -> bool:
         return self.end_month < self.start_month
@@ -67,6 +70,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='corn', region_id='iowa_us', boundary='iowa',
         geometry=(40.5, -96.7, 43.5, -90.1),
         start_month=5, end_month=9, hemisphere='N',
+        yield_months=(7, 8), greenup_months=(6, 7),
         notes=(
             'USDA NASS: Iowa emergence ~wk3 May; black layer maturity ~wk3 Sep. '
             'Harvest Oct–Nov excluded to avoid senescence-litter NDVI contamination.'
@@ -77,6 +81,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='corn', region_id='illinois_us', boundary='illinois',
         geometry=(37.0, -91.5, 42.5, -87.5),
         start_month=5, end_month=9, hemisphere='N',
+        yield_months=(7, 8), greenup_months=(6, 7),
         notes=(
             'Southern Illinois emergence ~wk2 May. Slight southward shift '
             'allows earlier planting vs Iowa.'
@@ -91,6 +96,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='soy', region_id='mato_grosso_br', boundary='mato_grosso',
         geometry=(-18.0, -61.0, -7.0, -50.0),
         start_month=10, end_month=3, hemisphere='S',
+        yield_months=(12, 1), greenup_months=(11, 12),
         notes=(
             'CONAB Safra: planting Oct–Nov, peak vegetative growth Dec–Jan, '
             'harvest Feb–Mar. Crosses calendar year. Safrinha corn not tracked here.'
@@ -101,6 +107,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='soy', region_id='illinois_us', boundary='illinois',
         geometry=(37.0, -91.5, 42.5, -87.5),
         start_month=5, end_month=10, hemisphere='N',
+        yield_months=(8,), greenup_months=(6, 7),
         notes=(
             'USDA NASS: Illinois soy emergence ~wk4 May; R7 maturity ~wk3 Sep; '
             'harvest window Oct included through pod-shatter stage.'
@@ -115,6 +122,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='wheat', region_id='kansas_us', boundary='kansas',
         geometry=(37.0, -102.0, 40.0, -94.6),
         start_month=3, end_month=6, hemisphere='N',
+        yield_months=(4, 5), greenup_months=(3, 4),
         notes=(
             'HRW: planted Sep–Oct, dormancy Nov–Feb excluded. Green-up Mar; '
             'heading Apr–May; physiological maturity Jun. USDA NASS Kansas.'
@@ -125,6 +133,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='wheat', region_id='rostov_ru', boundary='rostov',
         geometry=(45.8, 38.2, 50.2, 44.3),
         start_month=3, end_month=7, hemisphere='N',
+        yield_months=(5, 6), greenup_months=(4, 5),
         notes=(
             'Winter wheat dominant. FAO GAEZ v4: green-up Mar–Apr post snow-melt; '
             'heading May–Jun; harvest Jun–Jul.'
@@ -141,6 +150,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='cotton', region_id='south_texas_us', boundary='texas',
         geometry=(25.8, -106.6, 31.5, -93.5),
         start_month=4, end_month=9, hemisphere='N',
+        yield_months=(6, 7), greenup_months=(5, 6),
         notes=(
             'Lower Rio Grande Valley and coastal plains: earlier thermal '
             'accumulation allows April emergence. USDA NASS: planting Mar–Apr, '
@@ -152,6 +162,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='cotton', region_id='north_texas_us', boundary='texas',
         geometry=(31.5, -106.6, 36.5, -93.5),
         start_month=5, end_month=10, hemisphere='N',
+        yield_months=(7, 8), greenup_months=(6, 7),
         notes=(
             'Lubbock and High Plains: later last-frost date pushes emergence '
             'to mid-May. Boll opening Sep–Oct. Frost risk from Nov onward '
@@ -165,6 +176,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='cotton', region_id='xinjiang_tarim_cn', boundary='xinjiang',
         geometry=(34.3, 73.5, 41.5, 96.4),
         start_month=4, end_month=9, hemisphere='N',
+        yield_months=(7, 8), greenup_months=(6, 7),
         notes=(
             'Tarim Basin oasis agriculture: hot, arid continental climate. '
             'Earlier emergence (April) due to higher GDD accumulation. '
@@ -177,6 +189,7 @@ COMMODITY_SEASONS: List[GrowingSeason] = [
         commodity='cotton', region_id='xinjiang_north_cn', boundary='xinjiang',
         geometry=(41.5, 73.5, 49.2, 96.4),
         start_month=5, end_month=9, hemisphere='N',
+        yield_months=(7, 8), greenup_months=(6, 7),
         notes=(
             'Northern Xinjiang: Turpan Depression and Ili Valley belt. '
             'Later frost-free date delays planting to May. Frost risk from '

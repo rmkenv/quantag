@@ -19,15 +19,19 @@ import sys
 import pandas as pd
 import requests
 
+from quantagri_commodity_config import COMMODITY_SEASONS
+
 URL = "https://quickstats.nass.usda.gov/api/api_GET/"
 FIRST_YEAR = 2000     # a longer record than the imagery steadies the yield trend
 SOURCE = "USDA NASS Quick Stats"
 SERIES = {
-    ("corn",  "iowa_us"):     ("CORN, GRAIN - YIELD, MEASURED IN BU / ACRE", "IA"),
-    ("corn",  "illinois_us"): ("CORN, GRAIN - YIELD, MEASURED IN BU / ACRE", "IL"),
-    ("soy",   "illinois_us"): ("SOYBEANS - YIELD, MEASURED IN BU / ACRE", "IL"),
-    ("wheat", "kansas_us"):   ("WHEAT, WINTER - YIELD, MEASURED IN BU / ACRE", "KS"),
+    "corn":  "CORN, GRAIN - YIELD, MEASURED IN BU / ACRE",
+    "soy":   "SOYBEANS - YIELD, MEASURED IN BU / ACRE",
+    "wheat": "WHEAT, WINTER - YIELD, MEASURED IN BU / ACRE",
 }
+# Whole states only. Part-states such as South Texas must not get a state figure.
+STATES = {"iowa_us": "IA", "illinois_us": "IL", "indiana_us": "IN", "minnesota_us": "MN", "nebraska_us": "NE",
+          "ohio_us": "OH", "kansas_us": "KS", "oklahoma_us": "OK", "colorado_us": "CO"}
 MONTHS = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
 
 
@@ -88,8 +92,11 @@ if __name__ == "__main__":
         yields["source"] = ""
     columns = ["commodity", "region_id", "year", "month", "forecast"]
     forecasts = pd.read_csv(a.forecasts_csv) if os.path.exists(a.forecasts_csv) else pd.DataFrame(columns=columns)
-    for (commodity, region), (desc, state) in SERIES.items():
-        yields, forecasts = update(yields, forecasts, commodity, region, fetch(desc, state, key))
+    for season in COMMODITY_SEASONS:
+        commodity, region = season.commodity, season.region_id
+        if commodity not in SERIES or region not in STATES:
+            continue
+        yields, forecasts = update(yields, forecasts, commodity, region, fetch(SERIES[commodity], STATES[region], key))
         print(f"{commodity}/{region}: updated")
     yields.sort_values(["commodity", "region_id", "year"]).to_csv(a.yields_csv, index=False)
     forecasts.sort_values(["commodity", "region_id", "year", "month"]).to_csv(a.forecasts_csv, index=False)

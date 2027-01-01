@@ -1,133 +1,467 @@
-commodity,region_id,year,official_yield
-corn,illinois_us,2016,197.0
-corn,illinois_us,2017,186.0
-corn,illinois_us,2018,214.0
-corn,illinois_us,2019,181.0
-corn,illinois_us,2020,202.0
-corn,illinois_us,2021,200.0
-corn,illinois_us,2022,197.0
-corn,illinois_us,2023,203.0
-corn,illinois_us,2024,210.0
-corn,illinois_us,2025,0.0
-corn,illinois_us,2026,0.0
-corn,iowa_us,2016,174.6
-corn,iowa_us,2017,176.1
-corn,iowa_us,2018,176.4
-corn,iowa_us,2019,167.5
-corn,iowa_us,2020,181.8
-corn,iowa_us,2021,177.0
-corn,iowa_us,2022,173.3
-corn,iowa_us,2023,174.9
-corn,iowa_us,2024,181.0
-corn,iowa_us,2025,0.0
-corn,iowa_us,2026,0.0
-cotton,north_texas_us,2016,760.0
-cotton,north_texas_us,2017,820.0
-cotton,north_texas_us,2018,700.0
-cotton,north_texas_us,2019,640.0
-cotton,north_texas_us,2020,790.0
-cotton,north_texas_us,2021,680.0
-cotton,north_texas_us,2022,440.0
-cotton,north_texas_us,2023,670.0
-cotton,north_texas_us,2024,630.0
-cotton,north_texas_us,2025,0.0
-cotton,north_texas_us,2026,0.0
-cotton,south_texas_us,2016,810.0
-cotton,south_texas_us,2017,880.0
-cotton,south_texas_us,2018,750.0
-cotton,south_texas_us,2019,690.0
-cotton,south_texas_us,2020,850.0
-cotton,south_texas_us,2021,730.0
-cotton,south_texas_us,2022,490.0
-cotton,south_texas_us,2023,720.0
-cotton,south_texas_us,2024,680.0
-cotton,south_texas_us,2025,0.0
-cotton,south_texas_us,2026,0.0
-cotton,xinjiang_north_cn,2016,1650.0
-cotton,xinjiang_north_cn,2017,1720.0
-cotton,xinjiang_north_cn,2018,1680.0
-cotton,xinjiang_north_cn,2019,1790.0
-cotton,xinjiang_north_cn,2020,1740.0
-cotton,xinjiang_north_cn,2021,1860.0
-cotton,xinjiang_north_cn,2022,1800.0
-cotton,xinjiang_north_cn,2023,1880.0
-cotton,xinjiang_north_cn,2024,1900.0
-cotton,xinjiang_north_cn,2025,0.0
-cotton,xinjiang_north_cn,2026,0.0
-cotton,xinjiang_tarim_cn,2016,1820.0
-cotton,xinjiang_tarim_cn,2017,1910.0
-cotton,xinjiang_tarim_cn,2018,1870.0
-cotton,xinjiang_tarim_cn,2019,1980.0
-cotton,xinjiang_tarim_cn,2020,1930.0
-cotton,xinjiang_tarim_cn,2021,2050.0
-cotton,xinjiang_tarim_cn,2022,1990.0
-cotton,xinjiang_tarim_cn,2023,2080.0
-cotton,xinjiang_tarim_cn,2024,2100.0
-cotton,xinjiang_tarim_cn,2025,0.0
-cotton,xinjiang_tarim_cn,2026,0.0
-soy,illinois_us,2016,54.0
-soy,illinois_us,2017,52.0
-soy,illinois_us,2018,56.0
-soy,illinois_us,2019,47.0
-soy,illinois_us,2020,51.0
-soy,illinois_us,2021,52.0
-soy,illinois_us,2022,51.0
-soy,illinois_us,2023,55.0
-soy,illinois_us,2024,51.7
-soy,illinois_us,2025,0.0
-soy,illinois_us,2026,0.0
-soy,mato_grosso_br,2016,53.9
-soy,mato_grosso_br,2017,57.8
-soy,mato_grosso_br,2018,55.7
-soy,mato_grosso_br,2019,58.0
-soy,mato_grosso_br,2020,51.5
-soy,mato_grosso_br,2021,57.3
-soy,mato_grosso_br,2022,50.7
-soy,mato_grosso_br,2023,59.1
-soy,mato_grosso_br,2024,61.0
-soy,mato_grosso_br,2025,63.0
-soy,mato_grosso_br,2026,63.0
-sugar,sao_paulo_br,2016,72.5
-sugar,sao_paulo_br,2017,73.2
-sugar,sao_paulo_br,2018,69.4
-sugar,sao_paulo_br,2019,71.8
-sugar,sao_paulo_br,2020,75.3
-sugar,sao_paulo_br,2021,65.8
-sugar,sao_paulo_br,2022,68.9
-sugar,sao_paulo_br,2023,74.1
-sugar,sao_paulo_br,2024,72.8
-sugar,sao_paulo_br,2025,74.5
-sugar,sao_paulo_br,2026,74.5
-sugar,uttar_pradesh_in,2016,68.1
-sugar,uttar_pradesh_in,2017,71.3
-sugar,uttar_pradesh_in,2018,70.4
-sugar,uttar_pradesh_in,2019,73.2
-sugar,uttar_pradesh_in,2020,72.8
-sugar,uttar_pradesh_in,2021,74.1
-sugar,uttar_pradesh_in,2022,75.0
-sugar,uttar_pradesh_in,2023,76.2
-sugar,uttar_pradesh_in,2024,77.0
-sugar,uttar_pradesh_in,2025,77.5
-sugar,uttar_pradesh_in,2026,77.5
-wheat,kansas_us,2016,46.0
-wheat,kansas_us,2017,46.0
-wheat,kansas_us,2018,35.0
-wheat,kansas_us,2019,41.0
-wheat,kansas_us,2020,47.0
-wheat,kansas_us,2021,30.0
-wheat,kansas_us,2022,25.0
-wheat,kansas_us,2023,36.0
-wheat,kansas_us,2024,28.0
-wheat,kansas_us,2025,44.0
-wheat,kansas_us,2026,44.0
-wheat,rostov_ru,2016,3.8
-wheat,rostov_ru,2017,4.2
-wheat,rostov_ru,2018,3.5
-wheat,rostov_ru,2019,3.9
-wheat,rostov_ru,2020,4.3
-wheat,rostov_ru,2021,3.6
-wheat,rostov_ru,2022,3.1
-wheat,rostov_ru,2023,3.7
-wheat,rostov_ru,2024,3.9
-wheat,rostov_ru,2025,4.1
-wheat,rostov_ru,2026,4.1
+commodity,region_id,year,official_yield,source
+corn,illinois_us,2000,151.0,USDA NASS Quick Stats
+corn,illinois_us,2001,152.0,USDA NASS Quick Stats
+corn,illinois_us,2002,135.0,USDA NASS Quick Stats
+corn,illinois_us,2003,164.0,USDA NASS Quick Stats
+corn,illinois_us,2004,180.0,USDA NASS Quick Stats
+corn,illinois_us,2005,143.0,USDA NASS Quick Stats
+corn,illinois_us,2006,163.0,USDA NASS Quick Stats
+corn,illinois_us,2007,175.0,USDA NASS Quick Stats
+corn,illinois_us,2008,179.0,USDA NASS Quick Stats
+corn,illinois_us,2009,174.0,USDA NASS Quick Stats
+corn,illinois_us,2010,157.0,USDA NASS Quick Stats
+corn,illinois_us,2011,157.0,USDA NASS Quick Stats
+corn,illinois_us,2012,105.0,USDA NASS Quick Stats
+corn,illinois_us,2013,178.0,USDA NASS Quick Stats
+corn,illinois_us,2014,200.0,USDA NASS Quick Stats
+corn,illinois_us,2015,175.0,USDA NASS Quick Stats
+corn,illinois_us,2016,197.0,USDA NASS Quick Stats
+corn,illinois_us,2017,201.0,USDA NASS Quick Stats
+corn,illinois_us,2018,210.0,USDA NASS Quick Stats
+corn,illinois_us,2019,181.0,USDA NASS Quick Stats
+corn,illinois_us,2020,191.0,USDA NASS Quick Stats
+corn,illinois_us,2021,202.0,USDA NASS Quick Stats
+corn,illinois_us,2022,214.0,USDA NASS Quick Stats
+corn,illinois_us,2023,206.0,USDA NASS Quick Stats
+corn,illinois_us,2024,217.0,USDA NASS Quick Stats
+corn,illinois_us,2025,214.0,USDA NASS Quick Stats
+corn,illinois_us,2026,200.0,USDA NASS Quick Stats
+corn,indiana_us,2000,146.0,USDA NASS Quick Stats
+corn,indiana_us,2001,156.0,USDA NASS Quick Stats
+corn,indiana_us,2002,121.0,USDA NASS Quick Stats
+corn,indiana_us,2003,146.0,USDA NASS Quick Stats
+corn,indiana_us,2004,168.0,USDA NASS Quick Stats
+corn,indiana_us,2005,154.0,USDA NASS Quick Stats
+corn,indiana_us,2006,157.0,USDA NASS Quick Stats
+corn,indiana_us,2007,154.0,USDA NASS Quick Stats
+corn,indiana_us,2008,160.0,USDA NASS Quick Stats
+corn,indiana_us,2009,171.0,USDA NASS Quick Stats
+corn,indiana_us,2010,157.0,USDA NASS Quick Stats
+corn,indiana_us,2011,146.0,USDA NASS Quick Stats
+corn,indiana_us,2012,99.0,USDA NASS Quick Stats
+corn,indiana_us,2013,177.0,USDA NASS Quick Stats
+corn,indiana_us,2014,188.0,USDA NASS Quick Stats
+corn,indiana_us,2015,150.0,USDA NASS Quick Stats
+corn,indiana_us,2016,173.0,USDA NASS Quick Stats
+corn,indiana_us,2017,180.0,USDA NASS Quick Stats
+corn,indiana_us,2018,189.0,USDA NASS Quick Stats
+corn,indiana_us,2019,169.0,USDA NASS Quick Stats
+corn,indiana_us,2020,187.0,USDA NASS Quick Stats
+corn,indiana_us,2021,195.0,USDA NASS Quick Stats
+corn,indiana_us,2022,190.0,USDA NASS Quick Stats
+corn,indiana_us,2023,203.0,USDA NASS Quick Stats
+corn,indiana_us,2024,198.0,USDA NASS Quick Stats
+corn,indiana_us,2025,204.0,USDA NASS Quick Stats
+corn,indiana_us,2026,195.0,USDA NASS Quick Stats
+corn,iowa_us,2000,144.0,USDA NASS Quick Stats
+corn,iowa_us,2001,146.0,USDA NASS Quick Stats
+corn,iowa_us,2002,163.0,USDA NASS Quick Stats
+corn,iowa_us,2003,157.0,USDA NASS Quick Stats
+corn,iowa_us,2004,181.0,USDA NASS Quick Stats
+corn,iowa_us,2005,173.0,USDA NASS Quick Stats
+corn,iowa_us,2006,166.0,USDA NASS Quick Stats
+corn,iowa_us,2007,171.0,USDA NASS Quick Stats
+corn,iowa_us,2008,171.0,USDA NASS Quick Stats
+corn,iowa_us,2009,181.0,USDA NASS Quick Stats
+corn,iowa_us,2010,165.0,USDA NASS Quick Stats
+corn,iowa_us,2011,172.0,USDA NASS Quick Stats
+corn,iowa_us,2012,137.0,USDA NASS Quick Stats
+corn,iowa_us,2013,164.0,USDA NASS Quick Stats
+corn,iowa_us,2014,178.0,USDA NASS Quick Stats
+corn,iowa_us,2015,192.0,USDA NASS Quick Stats
+corn,iowa_us,2016,203.0,USDA NASS Quick Stats
+corn,iowa_us,2017,202.0,USDA NASS Quick Stats
+corn,iowa_us,2018,196.0,USDA NASS Quick Stats
+corn,iowa_us,2019,198.0,USDA NASS Quick Stats
+corn,iowa_us,2020,177.0,USDA NASS Quick Stats
+corn,iowa_us,2021,204.0,USDA NASS Quick Stats
+corn,iowa_us,2022,200.0,USDA NASS Quick Stats
+corn,iowa_us,2023,201.0,USDA NASS Quick Stats
+corn,iowa_us,2024,211.0,USDA NASS Quick Stats
+corn,iowa_us,2025,210.0,USDA NASS Quick Stats
+corn,iowa_us,2026,219.0,USDA NASS Quick Stats
+corn,minnesota_us,2000,145.0,USDA NASS Quick Stats
+corn,minnesota_us,2001,130.0,USDA NASS Quick Stats
+corn,minnesota_us,2002,157.0,USDA NASS Quick Stats
+corn,minnesota_us,2003,146.0,USDA NASS Quick Stats
+corn,minnesota_us,2004,159.0,USDA NASS Quick Stats
+corn,minnesota_us,2005,174.0,USDA NASS Quick Stats
+corn,minnesota_us,2006,161.0,USDA NASS Quick Stats
+corn,minnesota_us,2007,146.0,USDA NASS Quick Stats
+corn,minnesota_us,2008,162.0,USDA NASS Quick Stats
+corn,minnesota_us,2009,174.0,USDA NASS Quick Stats
+corn,minnesota_us,2010,177.0,USDA NASS Quick Stats
+corn,minnesota_us,2011,155.0,USDA NASS Quick Stats
+corn,minnesota_us,2012,165.0,USDA NASS Quick Stats
+corn,minnesota_us,2013,159.0,USDA NASS Quick Stats
+corn,minnesota_us,2014,156.0,USDA NASS Quick Stats
+corn,minnesota_us,2015,188.0,USDA NASS Quick Stats
+corn,minnesota_us,2016,193.0,USDA NASS Quick Stats
+corn,minnesota_us,2017,194.0,USDA NASS Quick Stats
+corn,minnesota_us,2018,182.0,USDA NASS Quick Stats
+corn,minnesota_us,2019,174.0,USDA NASS Quick Stats
+corn,minnesota_us,2020,191.0,USDA NASS Quick Stats
+corn,minnesota_us,2021,177.0,USDA NASS Quick Stats
+corn,minnesota_us,2022,195.0,USDA NASS Quick Stats
+corn,minnesota_us,2023,185.0,USDA NASS Quick Stats
+corn,minnesota_us,2024,174.0,USDA NASS Quick Stats
+corn,minnesota_us,2025,201.0,USDA NASS Quick Stats
+corn,minnesota_us,2026,204.0,USDA NASS Quick Stats
+corn,nebraska_us,2000,126.0,USDA NASS Quick Stats
+corn,nebraska_us,2001,147.0,USDA NASS Quick Stats
+corn,nebraska_us,2002,128.0,USDA NASS Quick Stats
+corn,nebraska_us,2003,146.0,USDA NASS Quick Stats
+corn,nebraska_us,2004,166.0,USDA NASS Quick Stats
+corn,nebraska_us,2005,154.0,USDA NASS Quick Stats
+corn,nebraska_us,2006,152.0,USDA NASS Quick Stats
+corn,nebraska_us,2007,160.0,USDA NASS Quick Stats
+corn,nebraska_us,2008,163.0,USDA NASS Quick Stats
+corn,nebraska_us,2009,179.0,USDA NASS Quick Stats
+corn,nebraska_us,2010,166.0,USDA NASS Quick Stats
+corn,nebraska_us,2011,160.0,USDA NASS Quick Stats
+corn,nebraska_us,2012,142.0,USDA NASS Quick Stats
+corn,nebraska_us,2013,169.0,USDA NASS Quick Stats
+corn,nebraska_us,2014,179.0,USDA NASS Quick Stats
+corn,nebraska_us,2015,185.0,USDA NASS Quick Stats
+corn,nebraska_us,2016,178.0,USDA NASS Quick Stats
+corn,nebraska_us,2017,181.0,USDA NASS Quick Stats
+corn,nebraska_us,2018,192.0,USDA NASS Quick Stats
+corn,nebraska_us,2019,182.0,USDA NASS Quick Stats
+corn,nebraska_us,2020,180.0,USDA NASS Quick Stats
+corn,nebraska_us,2021,194.0,USDA NASS Quick Stats
+corn,nebraska_us,2022,165.0,USDA NASS Quick Stats
+corn,nebraska_us,2023,182.0,USDA NASS Quick Stats
+corn,nebraska_us,2024,188.0,USDA NASS Quick Stats
+corn,nebraska_us,2025,194.0,USDA NASS Quick Stats
+corn,nebraska_us,2026,184.0,USDA NASS Quick Stats
+corn,ohio_us,2000,147.0,USDA NASS Quick Stats
+corn,ohio_us,2001,138.0,USDA NASS Quick Stats
+corn,ohio_us,2002,89.0,USDA NASS Quick Stats
+corn,ohio_us,2003,156.0,USDA NASS Quick Stats
+corn,ohio_us,2004,158.0,USDA NASS Quick Stats
+corn,ohio_us,2005,143.0,USDA NASS Quick Stats
+corn,ohio_us,2006,159.0,USDA NASS Quick Stats
+corn,ohio_us,2007,150.0,USDA NASS Quick Stats
+corn,ohio_us,2008,131.0,USDA NASS Quick Stats
+corn,ohio_us,2009,171.0,USDA NASS Quick Stats
+corn,ohio_us,2010,160.0,USDA NASS Quick Stats
+corn,ohio_us,2011,153.0,USDA NASS Quick Stats
+corn,ohio_us,2012,120.0,USDA NASS Quick Stats
+corn,ohio_us,2013,174.0,USDA NASS Quick Stats
+corn,ohio_us,2014,176.0,USDA NASS Quick Stats
+corn,ohio_us,2015,153.0,USDA NASS Quick Stats
+corn,ohio_us,2016,159.0,USDA NASS Quick Stats
+corn,ohio_us,2017,177.0,USDA NASS Quick Stats
+corn,ohio_us,2018,187.0,USDA NASS Quick Stats
+corn,ohio_us,2019,164.0,USDA NASS Quick Stats
+corn,ohio_us,2020,171.0,USDA NASS Quick Stats
+corn,ohio_us,2021,193.0,USDA NASS Quick Stats
+corn,ohio_us,2022,187.0,USDA NASS Quick Stats
+corn,ohio_us,2023,198.0,USDA NASS Quick Stats
+corn,ohio_us,2024,177.0,USDA NASS Quick Stats
+corn,ohio_us,2025,184.0,USDA NASS Quick Stats
+corn,ohio_us,2026,200.0,USDA NASS Quick Stats
+cotton,north_texas_us,2016,760.0,
+cotton,north_texas_us,2017,820.0,
+cotton,north_texas_us,2018,700.0,
+cotton,north_texas_us,2019,640.0,
+cotton,north_texas_us,2020,790.0,
+cotton,north_texas_us,2021,680.0,
+cotton,north_texas_us,2022,440.0,
+cotton,north_texas_us,2023,670.0,
+cotton,north_texas_us,2024,630.0,
+cotton,north_texas_us,2025,0.0,
+cotton,north_texas_us,2026,0.0,
+cotton,south_texas_us,2016,810.0,
+cotton,south_texas_us,2017,880.0,
+cotton,south_texas_us,2018,750.0,
+cotton,south_texas_us,2019,690.0,
+cotton,south_texas_us,2020,850.0,
+cotton,south_texas_us,2021,730.0,
+cotton,south_texas_us,2022,490.0,
+cotton,south_texas_us,2023,720.0,
+cotton,south_texas_us,2024,680.0,
+cotton,south_texas_us,2025,0.0,
+cotton,south_texas_us,2026,0.0,
+cotton,xinjiang_north_cn,2016,1650.0,
+cotton,xinjiang_north_cn,2017,1720.0,
+cotton,xinjiang_north_cn,2018,1680.0,
+cotton,xinjiang_north_cn,2019,1790.0,
+cotton,xinjiang_north_cn,2020,1740.0,
+cotton,xinjiang_north_cn,2021,1860.0,
+cotton,xinjiang_north_cn,2022,1800.0,
+cotton,xinjiang_north_cn,2023,1880.0,
+cotton,xinjiang_north_cn,2024,1900.0,
+cotton,xinjiang_north_cn,2025,0.0,
+cotton,xinjiang_north_cn,2026,0.0,
+cotton,xinjiang_tarim_cn,2016,1820.0,
+cotton,xinjiang_tarim_cn,2017,1910.0,
+cotton,xinjiang_tarim_cn,2018,1870.0,
+cotton,xinjiang_tarim_cn,2019,1980.0,
+cotton,xinjiang_tarim_cn,2020,1930.0,
+cotton,xinjiang_tarim_cn,2021,2050.0,
+cotton,xinjiang_tarim_cn,2022,1990.0,
+cotton,xinjiang_tarim_cn,2023,2080.0,
+cotton,xinjiang_tarim_cn,2024,2100.0,
+cotton,xinjiang_tarim_cn,2025,0.0,
+cotton,xinjiang_tarim_cn,2026,0.0,
+soy,illinois_us,2000,44.0,USDA NASS Quick Stats
+soy,illinois_us,2001,45.0,USDA NASS Quick Stats
+soy,illinois_us,2002,43.0,USDA NASS Quick Stats
+soy,illinois_us,2003,37.0,USDA NASS Quick Stats
+soy,illinois_us,2004,50.0,USDA NASS Quick Stats
+soy,illinois_us,2005,46.5,USDA NASS Quick Stats
+soy,illinois_us,2006,48.0,USDA NASS Quick Stats
+soy,illinois_us,2007,43.5,USDA NASS Quick Stats
+soy,illinois_us,2008,47.0,USDA NASS Quick Stats
+soy,illinois_us,2009,46.0,USDA NASS Quick Stats
+soy,illinois_us,2010,51.5,USDA NASS Quick Stats
+soy,illinois_us,2011,47.5,USDA NASS Quick Stats
+soy,illinois_us,2012,43.0,USDA NASS Quick Stats
+soy,illinois_us,2013,50.0,USDA NASS Quick Stats
+soy,illinois_us,2014,56.0,USDA NASS Quick Stats
+soy,illinois_us,2015,56.0,USDA NASS Quick Stats
+soy,illinois_us,2016,59.0,USDA NASS Quick Stats
+soy,illinois_us,2017,58.0,USDA NASS Quick Stats
+soy,illinois_us,2018,63.5,USDA NASS Quick Stats
+soy,illinois_us,2019,54.0,USDA NASS Quick Stats
+soy,illinois_us,2020,60.0,USDA NASS Quick Stats
+soy,illinois_us,2021,65.0,USDA NASS Quick Stats
+soy,illinois_us,2022,63.0,USDA NASS Quick Stats
+soy,illinois_us,2023,63.0,USDA NASS Quick Stats
+soy,illinois_us,2024,64.0,USDA NASS Quick Stats
+soy,illinois_us,2025,62.5,USDA NASS Quick Stats
+soy,illinois_us,2026,64.0,USDA NASS Quick Stats
+soy,indiana_us,2000,46.0,USDA NASS Quick Stats
+soy,indiana_us,2001,49.0,USDA NASS Quick Stats
+soy,indiana_us,2002,41.5,USDA NASS Quick Stats
+soy,indiana_us,2003,38.0,USDA NASS Quick Stats
+soy,indiana_us,2004,51.5,USDA NASS Quick Stats
+soy,indiana_us,2005,49.0,USDA NASS Quick Stats
+soy,indiana_us,2006,50.0,USDA NASS Quick Stats
+soy,indiana_us,2007,46.0,USDA NASS Quick Stats
+soy,indiana_us,2008,45.0,USDA NASS Quick Stats
+soy,indiana_us,2009,49.0,USDA NASS Quick Stats
+soy,indiana_us,2010,48.5,USDA NASS Quick Stats
+soy,indiana_us,2011,45.5,USDA NASS Quick Stats
+soy,indiana_us,2012,44.0,USDA NASS Quick Stats
+soy,indiana_us,2013,51.5,USDA NASS Quick Stats
+soy,indiana_us,2014,55.5,USDA NASS Quick Stats
+soy,indiana_us,2015,50.0,USDA NASS Quick Stats
+soy,indiana_us,2016,57.5,USDA NASS Quick Stats
+soy,indiana_us,2017,54.0,USDA NASS Quick Stats
+soy,indiana_us,2018,57.5,USDA NASS Quick Stats
+soy,indiana_us,2019,51.0,USDA NASS Quick Stats
+soy,indiana_us,2020,59.0,USDA NASS Quick Stats
+soy,indiana_us,2021,60.0,USDA NASS Quick Stats
+soy,indiana_us,2022,57.5,USDA NASS Quick Stats
+soy,indiana_us,2023,61.0,USDA NASS Quick Stats
+soy,indiana_us,2024,59.0,USDA NASS Quick Stats
+soy,indiana_us,2025,59.5,USDA NASS Quick Stats
+soy,indiana_us,2026,63.0,USDA NASS Quick Stats
+soy,iowa_us,2000,43.5,USDA NASS Quick Stats
+soy,iowa_us,2001,44.0,USDA NASS Quick Stats
+soy,iowa_us,2002,48.0,USDA NASS Quick Stats
+soy,iowa_us,2003,32.5,USDA NASS Quick Stats
+soy,iowa_us,2004,49.0,USDA NASS Quick Stats
+soy,iowa_us,2005,52.5,USDA NASS Quick Stats
+soy,iowa_us,2006,50.5,USDA NASS Quick Stats
+soy,iowa_us,2007,52.0,USDA NASS Quick Stats
+soy,iowa_us,2008,46.5,USDA NASS Quick Stats
+soy,iowa_us,2009,51.0,USDA NASS Quick Stats
+soy,iowa_us,2010,51.0,USDA NASS Quick Stats
+soy,iowa_us,2011,51.5,USDA NASS Quick Stats
+soy,iowa_us,2012,45.0,USDA NASS Quick Stats
+soy,iowa_us,2013,45.5,USDA NASS Quick Stats
+soy,iowa_us,2014,51.0,USDA NASS Quick Stats
+soy,iowa_us,2015,56.5,USDA NASS Quick Stats
+soy,iowa_us,2016,60.0,USDA NASS Quick Stats
+soy,iowa_us,2017,57.0,USDA NASS Quick Stats
+soy,iowa_us,2018,56.0,USDA NASS Quick Stats
+soy,iowa_us,2019,55.0,USDA NASS Quick Stats
+soy,iowa_us,2020,54.0,USDA NASS Quick Stats
+soy,iowa_us,2021,63.0,USDA NASS Quick Stats
+soy,iowa_us,2022,58.5,USDA NASS Quick Stats
+soy,iowa_us,2023,58.0,USDA NASS Quick Stats
+soy,iowa_us,2024,60.0,USDA NASS Quick Stats
+soy,iowa_us,2025,63.5,USDA NASS Quick Stats
+soy,iowa_us,2026,65.0,USDA NASS Quick Stats
+soy,mato_grosso_br,2016,53.9,
+soy,mato_grosso_br,2017,57.8,
+soy,mato_grosso_br,2018,55.7,
+soy,mato_grosso_br,2019,58.0,
+soy,mato_grosso_br,2020,51.5,
+soy,mato_grosso_br,2021,57.3,
+soy,mato_grosso_br,2022,50.7,
+soy,mato_grosso_br,2023,59.1,
+soy,mato_grosso_br,2024,61.0,
+soy,mato_grosso_br,2025,63.0,
+soy,mato_grosso_br,2026,63.0,
+soy,minnesota_us,2000,41.0,USDA NASS Quick Stats
+soy,minnesota_us,2001,37.0,USDA NASS Quick Stats
+soy,minnesota_us,2002,43.5,USDA NASS Quick Stats
+soy,minnesota_us,2003,32.0,USDA NASS Quick Stats
+soy,minnesota_us,2004,33.0,USDA NASS Quick Stats
+soy,minnesota_us,2005,45.5,USDA NASS Quick Stats
+soy,minnesota_us,2006,44.5,USDA NASS Quick Stats
+soy,minnesota_us,2007,42.5,USDA NASS Quick Stats
+soy,minnesota_us,2008,38.0,USDA NASS Quick Stats
+soy,minnesota_us,2009,40.0,USDA NASS Quick Stats
+soy,minnesota_us,2010,45.0,USDA NASS Quick Stats
+soy,minnesota_us,2011,39.0,USDA NASS Quick Stats
+soy,minnesota_us,2012,43.5,USDA NASS Quick Stats
+soy,minnesota_us,2013,42.0,USDA NASS Quick Stats
+soy,minnesota_us,2014,41.5,USDA NASS Quick Stats
+soy,minnesota_us,2015,50.0,USDA NASS Quick Stats
+soy,minnesota_us,2016,52.0,USDA NASS Quick Stats
+soy,minnesota_us,2017,47.5,USDA NASS Quick Stats
+soy,minnesota_us,2018,49.0,USDA NASS Quick Stats
+soy,minnesota_us,2019,44.0,USDA NASS Quick Stats
+soy,minnesota_us,2020,50.0,USDA NASS Quick Stats
+soy,minnesota_us,2021,47.0,USDA NASS Quick Stats
+soy,minnesota_us,2022,50.0,USDA NASS Quick Stats
+soy,minnesota_us,2023,48.0,USDA NASS Quick Stats
+soy,minnesota_us,2024,45.0,USDA NASS Quick Stats
+soy,minnesota_us,2025,52.5,USDA NASS Quick Stats
+soy,minnesota_us,2026,54.0,USDA NASS Quick Stats
+soy,nebraska_us,2000,38.0,USDA NASS Quick Stats
+soy,nebraska_us,2001,45.5,USDA NASS Quick Stats
+soy,nebraska_us,2002,38.5,USDA NASS Quick Stats
+soy,nebraska_us,2003,40.5,USDA NASS Quick Stats
+soy,nebraska_us,2004,46.0,USDA NASS Quick Stats
+soy,nebraska_us,2005,50.5,USDA NASS Quick Stats
+soy,nebraska_us,2006,50.0,USDA NASS Quick Stats
+soy,nebraska_us,2007,51.0,USDA NASS Quick Stats
+soy,nebraska_us,2008,46.5,USDA NASS Quick Stats
+soy,nebraska_us,2009,54.5,USDA NASS Quick Stats
+soy,nebraska_us,2010,52.5,USDA NASS Quick Stats
+soy,nebraska_us,2011,54.0,USDA NASS Quick Stats
+soy,nebraska_us,2012,41.5,USDA NASS Quick Stats
+soy,nebraska_us,2013,53.5,USDA NASS Quick Stats
+soy,nebraska_us,2014,54.0,USDA NASS Quick Stats
+soy,nebraska_us,2015,58.0,USDA NASS Quick Stats
+soy,nebraska_us,2016,61.0,USDA NASS Quick Stats
+soy,nebraska_us,2017,57.5,USDA NASS Quick Stats
+soy,nebraska_us,2018,58.0,USDA NASS Quick Stats
+soy,nebraska_us,2019,58.5,USDA NASS Quick Stats
+soy,nebraska_us,2020,58.0,USDA NASS Quick Stats
+soy,nebraska_us,2021,63.0,USDA NASS Quick Stats
+soy,nebraska_us,2022,49.0,USDA NASS Quick Stats
+soy,nebraska_us,2023,51.5,USDA NASS Quick Stats
+soy,nebraska_us,2024,57.5,USDA NASS Quick Stats
+soy,nebraska_us,2025,65.5,USDA NASS Quick Stats
+soy,nebraska_us,2026,62.0,USDA NASS Quick Stats
+sugar,sao_paulo_br,2016,72.5,
+sugar,sao_paulo_br,2017,73.2,
+sugar,sao_paulo_br,2018,69.4,
+sugar,sao_paulo_br,2019,71.8,
+sugar,sao_paulo_br,2020,75.3,
+sugar,sao_paulo_br,2021,65.8,
+sugar,sao_paulo_br,2022,68.9,
+sugar,sao_paulo_br,2023,74.1,
+sugar,sao_paulo_br,2024,72.8,
+sugar,sao_paulo_br,2025,74.5,
+sugar,sao_paulo_br,2026,74.5,
+sugar,uttar_pradesh_in,2016,68.1,
+sugar,uttar_pradesh_in,2017,71.3,
+sugar,uttar_pradesh_in,2018,70.4,
+sugar,uttar_pradesh_in,2019,73.2,
+sugar,uttar_pradesh_in,2020,72.8,
+sugar,uttar_pradesh_in,2021,74.1,
+sugar,uttar_pradesh_in,2022,75.0,
+sugar,uttar_pradesh_in,2023,76.2,
+sugar,uttar_pradesh_in,2024,77.0,
+sugar,uttar_pradesh_in,2025,77.5,
+sugar,uttar_pradesh_in,2026,77.5,
+wheat,colorado_us,2000,29.0,USDA NASS Quick Stats
+wheat,colorado_us,2001,33.0,USDA NASS Quick Stats
+wheat,colorado_us,2002,22.0,USDA NASS Quick Stats
+wheat,colorado_us,2003,35.0,USDA NASS Quick Stats
+wheat,colorado_us,2004,27.0,USDA NASS Quick Stats
+wheat,colorado_us,2005,24.0,USDA NASS Quick Stats
+wheat,colorado_us,2006,21.0,USDA NASS Quick Stats
+wheat,colorado_us,2007,39.0,USDA NASS Quick Stats
+wheat,colorado_us,2008,31.0,USDA NASS Quick Stats
+wheat,colorado_us,2009,40.0,USDA NASS Quick Stats
+wheat,colorado_us,2010,43.0,USDA NASS Quick Stats
+wheat,colorado_us,2011,37.0,USDA NASS Quick Stats
+wheat,colorado_us,2012,31.0,USDA NASS Quick Stats
+wheat,colorado_us,2013,25.0,USDA NASS Quick Stats
+wheat,colorado_us,2014,38.0,USDA NASS Quick Stats
+wheat,colorado_us,2015,37.0,USDA NASS Quick Stats
+wheat,colorado_us,2016,48.0,USDA NASS Quick Stats
+wheat,colorado_us,2017,43.0,USDA NASS Quick Stats
+wheat,colorado_us,2018,36.0,USDA NASS Quick Stats
+wheat,colorado_us,2019,49.0,USDA NASS Quick Stats
+wheat,colorado_us,2020,27.0,USDA NASS Quick Stats
+wheat,colorado_us,2021,37.0,USDA NASS Quick Stats
+wheat,colorado_us,2022,25.0,USDA NASS Quick Stats
+wheat,colorado_us,2023,41.0,USDA NASS Quick Stats
+wheat,colorado_us,2024,35.0,USDA NASS Quick Stats
+wheat,colorado_us,2025,38.0,USDA NASS Quick Stats
+wheat,colorado_us,2026,17.0,USDA NASS Quick Stats
+wheat,kansas_us,2000,37.0,USDA NASS Quick Stats
+wheat,kansas_us,2001,40.0,USDA NASS Quick Stats
+wheat,kansas_us,2002,33.0,USDA NASS Quick Stats
+wheat,kansas_us,2003,48.0,USDA NASS Quick Stats
+wheat,kansas_us,2004,37.0,USDA NASS Quick Stats
+wheat,kansas_us,2005,40.0,USDA NASS Quick Stats
+wheat,kansas_us,2006,32.0,USDA NASS Quick Stats
+wheat,kansas_us,2007,33.0,USDA NASS Quick Stats
+wheat,kansas_us,2008,40.0,USDA NASS Quick Stats
+wheat,kansas_us,2009,42.0,USDA NASS Quick Stats
+wheat,kansas_us,2010,45.0,USDA NASS Quick Stats
+wheat,kansas_us,2011,35.0,USDA NASS Quick Stats
+wheat,kansas_us,2012,42.0,USDA NASS Quick Stats
+wheat,kansas_us,2013,38.0,USDA NASS Quick Stats
+wheat,kansas_us,2014,28.0,USDA NASS Quick Stats
+wheat,kansas_us,2015,37.0,USDA NASS Quick Stats
+wheat,kansas_us,2016,57.0,USDA NASS Quick Stats
+wheat,kansas_us,2017,48.0,USDA NASS Quick Stats
+wheat,kansas_us,2018,38.0,USDA NASS Quick Stats
+wheat,kansas_us,2019,52.0,USDA NASS Quick Stats
+wheat,kansas_us,2020,45.0,USDA NASS Quick Stats
+wheat,kansas_us,2021,52.0,USDA NASS Quick Stats
+wheat,kansas_us,2022,37.0,USDA NASS Quick Stats
+wheat,kansas_us,2023,35.0,USDA NASS Quick Stats
+wheat,kansas_us,2024,43.0,USDA NASS Quick Stats
+wheat,kansas_us,2025,51.0,USDA NASS Quick Stats
+wheat,kansas_us,2026,34.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2000,34.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2001,33.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2002,28.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2003,39.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2004,35.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2005,32.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2006,24.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2007,28.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2008,37.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2009,22.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2010,31.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2011,23.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2012,36.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2013,31.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2014,17.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2015,26.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2016,39.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2017,34.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2018,28.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2019,40.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2020,40.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2021,39.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2022,28.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2023,28.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2024,38.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2025,38.0,USDA NASS Quick Stats
+wheat,oklahoma_us,2026,28.0,USDA NASS Quick Stats
+wheat,rostov_ru,2016,3.8,
+wheat,rostov_ru,2017,4.2,
+wheat,rostov_ru,2018,3.5,
+wheat,rostov_ru,2019,3.9,
+wheat,rostov_ru,2020,4.3,
+wheat,rostov_ru,2021,3.6,
+wheat,rostov_ru,2022,3.1,
+wheat,rostov_ru,2023,3.7,
+wheat,rostov_ru,2024,3.9,
+wheat,rostov_ru,2025,4.1,
+wheat,rostov_ru,2026,4.1,

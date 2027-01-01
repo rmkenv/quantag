@@ -40,5 +40,5 @@ jobs:
           git add quantagri_analysis official_yields.csv quantagri_live/quantagri_signal_scorecard.csv
           for f in usda_forecasts.csv county_yields.csv quantagri_weather data/prices/history.csv; do [ -e $f ] && git add $f; done
           git diff --staged --quiet || git commit -m "analysis: weekly $(date -u '+%Y-%m-%d') [skip ci]"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main   # "theirs" is this run's newer output
           git push

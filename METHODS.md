@@ -31,7 +31,7 @@ grows soybeans, and the two used to read the same. USDA's map of a season comes 
 after harvest, so using it would give past seasons something the live season cannot have.
 Every season therefore uses the two maps published before planting:
 
-- corn: soybeans last year, or corn two years running
+- corn: corn two years ago, then soybeans or corn
 - soybeans: corn last year and soybeans the year before
 
 A 180 m cell counts if at least 60% of it is expected to carry the crop. Once the real

@@ -83,7 +83,7 @@ jobs:
           git config user.email "actions@github.com"
           for d in quantagri_live quantagri_tiles quantagri_counties quantagri_panel data/prices data/signals; do [ -d $d ] && git add $d; done
           git diff --staged --quiet || git commit -m "chore: live monitor $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main   # "theirs" is this run's newer output
           git push
       - name: Open an issue for new signals or alerts
         if: steps.signals.outputs.new_signals == 'true' || steps.alerts.outputs.alerts_fired == 'true'

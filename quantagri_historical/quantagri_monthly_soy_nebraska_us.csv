@@ -1,8 +1,0 @@
-commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
-soy,nebraska_us,2024,2024,5,May 2024,0.2236,0.2301,0.005,-0.2123,0.001,0.856,2,4
-soy,nebraska_us,2024,2024,6,Jun 2024,0.4005,0.5195,0.0115,-0.0892,0.00846,0.856,2,4
-soy,nebraska_us,2024,2024,7,Jul 2024,0.7786,0.8413,0.0087,0.2766,0.01011,0.999,2,4
-soy,nebraska_us,2024,2024,8,Aug 2024,0.8365,0.8477,0.0145,0.3722,0.00033,0.91,2,4
-soy,nebraska_us,2024,2024,9,Sep 2024,0.5186,0.6957,0.0169,0.0959,-0.0152,0.919,2,4
-soy,nebraska_us,2024,2024,10,Oct 2024,0.2386,0.2386,0.0042,-0.092,-0.00698,1.0,1,4
-soy,nebraska_us,2024,2024,11,Nov 2024,0.2283,0.2283,0.003,-0.0789,-0.001,0.595,1,4

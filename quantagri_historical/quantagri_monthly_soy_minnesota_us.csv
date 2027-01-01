@@ -1,8 +1,0 @@
-commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
-soy,minnesota_us,2024,2024,5,May 2024,0.2146,0.2257,0.0035,-0.2862,0.00148,0.892,2,4
-soy,minnesota_us,2024,2024,6,Jun 2024,0.3245,0.3838,0.0067,-0.2082,0.00428,0.827,2,4
-soy,minnesota_us,2024,2024,7,Jul 2024,0.6244,0.7177,0.012,0.0754,0.01184,0.979,2,4
-soy,minnesota_us,2024,2024,8,Aug 2024,0.8155,0.8168,0.009,0.3028,0.00274,0.924,2,4
-soy,minnesota_us,2024,2024,9,Sep 2024,0.4769,0.6285,0.016,0.0314,-0.01583,0.976,2,4
-soy,minnesota_us,2024,2024,10,Oct 2024,0.2369,0.2369,0.0051,-0.1589,-0.00572,0.999,1,4
-soy,minnesota_us,2024,2024,11,Nov 2024,0.2287,0.2287,0.0034,-0.151,-0.00072,0.789,1,4

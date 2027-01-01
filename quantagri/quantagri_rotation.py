@@ -9,7 +9,7 @@ seasons and something else for the live one would compare two different
 things, and would use hindsight. So every season, past or live, uses the two
 maps that existed before planting:
 
-    corn       soybeans last year, or corn two years running
+    corn       corn two years ago, then soybeans or corn
     soybeans   corn last year and soybeans the year before
 
 Where the season's own map has since come out, it is used only to report how
@@ -44,7 +44,8 @@ _lock = threading.Lock()
 def expected(crop: str, last: np.ndarray, before: np.ndarray) -> np.ndarray:
     """Fields expected to carry the crop, from the codes of the last two years."""
     corn1, soy1, corn2, soy2 = np.isin(last, CORN), np.isin(last, SOY), np.isin(before, CORN), np.isin(before, SOY)
-    return soy1 | (corn1 & corn2) if crop == "corn" else corn1 & soy2
+    # Soybeans two years running say little: in Ohio most such fields grow them again
+    return corn2 & (soy1 | corn1) if crop == "corn" else soy2 & corn1
 
 
 def download_state(year: int, region_id: str) -> str:

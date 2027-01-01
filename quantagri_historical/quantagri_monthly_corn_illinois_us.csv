@@ -1,6 +1,0 @@
-commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
-corn,illinois_us,2024,2024,5,May 2024,0.2914,0.3025,0.011,-0.2007,0.00206,0.812,2,4.0
-corn,illinois_us,2024,2024,6,Jun 2024,0.5776,0.6849,0.0131,0.0569,0.0122,0.882,2,4.0
-corn,illinois_us,2024,2024,7,Jul 2024,0.8386,0.8392,0.0058,0.413,0.00422,0.86,2,4.0
-corn,illinois_us,2024,2024,8,Aug 2024,0.8166,0.8467,0.0069,0.3679,-0.00139,0.9,2,4.0
-corn,illinois_us,2024,2024,9,Sep 2024,0.5288,0.6554,0.0124,0.0602,-0.01301,0.908,2,4.0

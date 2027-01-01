@@ -83,7 +83,7 @@ def test_live_season_is_predicted_without_its_yield():
 def test_rotation_uses_the_two_years_before():
     corn, soy, grass = 1, 5, 176
     last, before = np.array([soy, corn, corn, grass, soy]), np.array([corn, corn, soy, grass, soy])
-    assert expected("corn", last, before).tolist() == [True, True, False, False, True]
+    assert expected("corn", last, before).tolist() == [True, True, False, False, False]
     assert expected("soy", last, before).tolist() == [False, False, True, False, False]
 
 

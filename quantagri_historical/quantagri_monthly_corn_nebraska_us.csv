@@ -1,6 +1,0 @@
-commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
-corn,nebraska_us,2024,2024,5,May 2024,0.2422,0.2507,0.0031,-0.1937,0.0012,0.866,2,4
-corn,nebraska_us,2024,2024,6,Jun 2024,0.4779,0.617,0.0169,-0.0114,0.0111,0.91,2,4
-corn,nebraska_us,2024,2024,7,Jul 2024,0.7879,0.8079,0.0108,0.3382,0.00611,0.997,2,4
-corn,nebraska_us,2024,2024,8,Aug 2024,0.7802,0.7895,0.0138,0.3266,-0.00117,0.933,2,4
-corn,nebraska_us,2024,2024,9,Sep 2024,0.5455,0.6618,0.0193,0.0939,-0.0115,0.942,2,4

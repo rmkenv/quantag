@@ -1,8 +1,0 @@
-commodity,region_id,season_year,year,month,month_label,ndvi_mean,ndvi_max,ndvi_se,lswi_mean,velocity_mean,coverage,n_composites,method_version
-soy,illinois_us,2024,2024,5,May 2024,0.2757,0.2773,0.0094,-0.1931,0.00028,0.798,2,4.0
-soy,illinois_us,2024,2024,6,Jun 2024,0.4375,0.5228,0.0121,-0.0772,0.00822,0.856,2,4.0
-soy,illinois_us,2024,2024,7,Jul 2024,0.8156,0.8425,0.0095,0.3172,0.00905,0.87,2,4.0
-soy,illinois_us,2024,2024,8,Aug 2024,0.8563,0.872,0.0054,0.3843,-8e-05,0.897,2,4.0
-soy,illinois_us,2024,2024,9,Sep 2024,0.5049,0.6923,0.0088,0.0731,-0.01454,0.98,2,4.0
-soy,illinois_us,2024,2024,10,Oct 2024,0.2396,0.2396,0.0065,-0.1495,-0.00579,1.0,1,4.0
-soy,illinois_us,2024,2024,11,Nov 2024,0.2337,0.2337,0.0046,-0.1402,-0.00056,0.993,1,4.0

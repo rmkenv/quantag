@@ -1,0 +1,36 @@
+{
+  "years_to": 2021,
+  "tests": {
+    "A": {
+      "rows": 357,
+      "years": 12,
+      "baseline_vs_zero": -0.0647,
+      "ndvi_gain": 0.0112,
+      "needed": 0.03,
+      "p": 0.027,
+      "p_holm": 0.081,
+      "passed": false
+    },
+    "B": {
+      "rows": 33,
+      "years": 11,
+      "baseline_vs_zero": 0.5877,
+      "ndvi_gain": -0.0942,
+      "needed": 0.1,
+      "p": 0.594,
+      "p_holm": 0.594,
+      "passed": false
+    },
+    "C": {
+      "rows": 33,
+      "years": 11,
+      "baseline_vs_zero": 0.8833,
+      "ndvi_gain": 0.0144,
+      "needed": 0.1,
+      "p": 0.129,
+      "p_holm": 0.258,
+      "passed": false
+    }
+  },
+  "stage2_opens_for": []
+}
